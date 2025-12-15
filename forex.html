@@ -1,0 +1,1274 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KARMA FOREX | Trade the Future</title>
+  <meta name="description" content="KARMA FX-T - Forex trading with confidence, precision, insights, TradingView charts and 3D market globe." />
+  <meta name="theme-color" content="#071a2a" />
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <style>
+    :root{
+      --gold: #FFD700;
+      --bg-0: #000000;
+      --bg-1: #000000;
+      --glass: rgb(0, 0, 0);
+      --glass-weak: rgb(23, 37, 62);
+      --radius: 14px;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --shadow-lg: 0 10px 40px rgb(5, 17, 73);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1200px;
+    }
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+      background: linear-gradient(120deg, var(--bg-0), var(--bg-1));
+      color: #eaf6f8;
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+    }
+    a {
+      color: var(--accent-1);
+      text-decoration: none;
+    }
+    img {
+      max-width: 100%;
+      display: block;
+    }
+    .container {
+      max-width: var(--max-width);
+      margin: 20px auto;
+      padding: 18px;
+    }
+    header.site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--glass);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.06);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow-lg);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .logo-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      background: #0b1320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+    .brand p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .menu-toggle {
+      background: none;
+      border: 0;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+    }
+    .menu-toggle:focus {
+      outline: 3px solid rgba(0, 255, 208, 0.12);
+    }
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 110;
+      transition: opacity .25s ease;
+      opacity: 0;
+    }
+    .menu-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+    nav.side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 320px;
+      max-width: 80vw;
+      background: var(--glass);
+      padding: 22px;
+      border-left: 2px solid var(--gold);
+      box-shadow: -8px 0 40px rgba(0,0,0,0.85);
+      border-radius: 10px 0 0 10px;
+      transform: translateX(110%);
+      transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+    nav.side-menu.open {
+      transform: translateX(0);
+    }
+    nav.side-menu a {
+      display: block;
+      padding: 12px 10px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.25s ease;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    nav.side-menu a:hover {
+      color: var(--gold);
+      padding-left: 16px;
+      background: rgba(255, 215, 0, 0.08);
+    }
+    nav.side-menu a.active {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border-left: 3px solid var(--gold);
+      padding-left: 13px;
+    }
+    nav.side-menu h4 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    nav.side-menu .small-cta {
+      display: inline-block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      background: var(--gold);
+      color: #081226;
+      font-weight: 800;
+      text-decoration: none;
+      margin-bottom: 12px;
+      transition: opacity .25s ease;
+    }
+    nav.side-menu .small-cta:hover {
+      opacity: 0.85;
+    }
+    .side-menu .dropdown {
+      margin-top: 4px;
+    }
+    .dropdown-toggle {
+      background: none;
+      border: none;
+      width: 100%;
+      text-align: left;
+      padding: 10px 0;
+      color: var(--muted);
+      font-size: 15px;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .dropdown-content {
+      display: none;
+      flex-direction: column;
+      padding-left: 18px;
+    }
+    .dropdown:hover .dropdown-content {
+      display: flex;
+    }
+    .menu-footer {
+      margin-top: 18px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255,255,255,0.07);
+    }
+    .hero {
+      position: relative;
+      padding: 8vw 2vw 3vw 2vw;
+      min-height: 420px;
+      overflow: hidden;
+      border-bottom: 2px solid rgba(255, 218, 9, 0.871);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      opacity: 0.26;
+      filter: brightness(.7) saturate(.95);
+      transition: transform 0.6s ease, filter 0.4s ease;
+      pointer-events: none;
+    }
+    .hero:hover .hero-bg {
+      transform: scale(1.06);
+      filter: brightness(0.85) saturate(1.1);
+    }
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      background: linear-gradient(180deg, var(--glass), rgb(10, 20, 38));
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 0 60px 6px rgba(255, 217, 0, 0.382);
+      backdrop-filter: blur(6px);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+    .hero:hover .hero-card {
+      transform: translateY(-3px);
+      box-shadow: 0 0 70px 8px rgba(255, 217, 0, 0.45);
+    }
+    .hero-card h2 {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin: 0;
+      color: var(--gold);
+    }
+    .hero-card .subtitle {
+      font-family: var(--font-title);
+      background: linear-gradient(90deg, var(--gold) 10%, #25355c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 12px;
+    }
+    .hero-card p {
+      color: #e9f7f8;
+      line-height: 1.45;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #081226;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 800;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+    .hero-gallery {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-top: 20px;
+      justify-content: center;
+    }
+    .hero-gallery > * {
+      width: 180px;
+      height: 110px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 2px solid rgba(255, 215, 0, 0.18);
+      box-shadow: 0 6px 18px rgba(0,0,0,0.45);
+      transition:
+        transform .35s ease,
+        box-shadow .35s ease,
+        filter .35s ease,
+        border-color .35s ease;
+      cursor: pointer;
+    }
+    .hero-gallery > *:hover {
+      transform: scale(1.08) translateY(-4px);
+      filter: brightness(1.1) saturate(1.05);
+      border-color: rgba(255, 215, 0, 0.55);
+      box-shadow: 0 10px 26px rgba(0,0,0,0.55),
+                  0 0 28px rgba(255, 215, 0, 0.35);
+    }
+    .market-globe {
+      padding: 3.2rem 2vw 2rem 2vw;
+      text-align: center;
+    }
+    .market-globe h2 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      margin: 0 0 18px;
+    }
+    .market-globe-flex {
+      display: flex;
+      gap: 18px;
+      align-items: flex-start;
+      justify-content: center;
+      max-width: 1400px;
+      margin: 0 auto;
+      flex-wrap: wrap;
+    }
+    #globe-container {
+      width: 100%;
+      max-width: 820px;
+      height: 380px;
+      border-radius: var(--radius);
+      background: #0b0f14;
+      box-shadow: 0 0 30px rgba(255,215,0,0.06);
+      overflow: hidden;
+    }
+    .market-globe-sidebar {
+      min-width: 280px;
+      max-width: 360px;
+      padding: 16px;
+      border-radius: 12px;
+      background: var(--glass-weak);
+      box-shadow: 0 6px 18px rgba(255,215,0,0.05);
+      backdrop-filter: blur(6px);
+      text-align: left;
+    }
+    .market-globe-sidebar h3 {
+      color: var(--gold);
+      margin-top: 0;
+      font-family: var(--font-title);
+    }
+    .market-globe-sidebar ul {
+      margin: 8px 0 12px;
+      padding-left: 1rem;
+      color: var(--muted);
+    }
+    .market-globe-sidebar marquee {
+      background: #071026;
+      color: var(--gold);
+      padding: 6px;
+      border-radius: 6px;
+      margin-bottom: 10px;
+      display: block;
+    }
+    .features {
+      padding: 50px 20px;
+      background: radial-gradient(
+          circle at center,
+          rgba(20, 19, 16, 0.835) 0%,
+          rgba(255, 215, 0, 0.10) 35%,
+          rgba(10, 10, 10, 1) 100%
+      );
+      border-radius: 20px;
+      box-shadow:
+          0 0 40px rgba(70, 64, 29, 0.35),
+          0 0 80px rgba(255, 200, 0, 0.15);
+      position: relative;
+    }
+    .features-logo {
+      width: 32px;
+      height: 32px;
+      margin-right: 10px;
+      vertical-align: middle;
+    }
+    .features h2 {
+      font-family: 'Poppins', sans-serif;
+      font-size: clamp(1.6rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 30px;
+      display: flex;
+      align-items: center;
+    }
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 25px;
+    }
+    .feature-item {
+      background: linear-gradient(145deg, #111111, #1a1a1a);
+      border-radius: 15px;
+      padding: 25px;
+      box-shadow: 0 8px 25px rgba(0,0,0,0.5);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+    .feature-item:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(255,215,0,0.3);
+    }
+    .feature-icon {
+      font-size: 2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+    }
+    .feature-item h3 {
+      font-size: clamp(1.1rem, 2vw, 1.3rem);
+      color: #fff;
+      margin-bottom: 8px;
+    }
+    .feature-item p.muted {
+      color: rgba(255,255,255,0.75);
+      font-size: clamp(0.85rem, 1.5vw, 0.95rem);
+      line-height: 1.5;
+    }
+    @media (max-width: 768px) {
+      .features {
+        padding: 40px 15px;
+      }
+      .feature-grid {
+        gap: 20px;
+      }
+    }
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        color: #eaf6f8;
+        font-size: 0.95rem;
+    }
+    thead th {
+        background: linear-gradient(90deg, var(--accent-1), var(--accent-2));
+        color: #041226;
+        padding: 12px;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+    td {
+        padding: 12px 10px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        text-align: center;
+    }
+    :root{
+      --gold: #ffd700;
+      --glass-bg: rgba(255, 215, 0, 0.06);
+      --dark-1: #0b0b0b;
+      --dark-2: #141414;
+    }
+    #premium-market-section {
+      position: relative;
+      padding: 36px;
+      margin: 30px 0;
+      border-radius: 16px;
+      background: linear-gradient(180deg, rgba(10,10,10,0.9), rgba(6,6,6,0.95));
+      box-shadow:
+        inset 0 0 80px rgba(255,215,0,0.04),
+        0 0 40px rgba(255,215,0,0.08);
+      overflow: hidden;
+      z-index: 1;
+    }
+    .market-content {
+      position: relative;
+      z-index: 2;
+      backdrop-filter: blur(6px) saturate(1.05);
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(0,0,0,0.18));
+      border-radius: 12px;
+      padding: 18px;
+      border: 1px solid rgba(255,215,0,0.06);
+    }
+    .section-title {
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:var(--gold);
+      font-family: 'Poppins', sans-serif;
+      font-weight:600;
+      margin-bottom:14px;
+      position:relative;
+    }
+    .section-title::after{
+      content:'';
+      position:absolute;
+      left:0; bottom:-6px;
+      height:4px;
+      width:0%;
+      border-radius:4px;
+      background: linear-gradient(90deg, var(--gold), rgba(255,215,0,0.1));
+      animation: goldLine 1.6s ease forwards;
+    }
+    @keyframes goldLine { to { width: 48%; } }
+    .section-logo { width:34px;height:34px; }
+    .market-table-wrapper { margin-top:6px; overflow:auto; border-radius:10px; }
+    .market-table {
+      width:100%;
+      min-width:720px;
+      border-collapse:collapse;
+      background: linear-gradient(180deg, #0f0f0f, #121212);
+      color:#fff;
+      border-radius:10px;
+      table-layout:fixed;
+    }
+    .market-table thead th {
+      text-align:left;
+      padding:12px 16px;
+      color: var(--gold);
+      font-weight:700;
+      font-size:0.9rem;
+      border-bottom:1px solid rgba(255,215,0,0.08);
+    }
+    .market-table td {
+      padding:12px 16px;
+      color: #eaeaea;
+      border-bottom:1px solid rgba(255,255,255,0.03);
+      vertical-align:middle;
+      font-size:0.92rem;
+      white-space:nowrap;
+    }
+    .market-table tr:hover td {
+      background: rgba(255,215,0,0.03);
+    }
+    .news {
+      max-width: 920px;
+      margin: 18px auto;
+      padding: 12px;
+      background: rgba(6, 8, 12, 0.6);
+      border-radius: 10px;
+      border: 1px solid rgba(0, 255, 153, 0.04);
+    }
+    .news-item {
+      padding: 8px 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+    }
+    .news-item:last-child {
+      border-bottom: none;
+    }
+    .news-item a {
+      color: var(--accent-1);
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .news-item a:hover {
+      color: var(--gold);
+      text-decoration: underline;
+    }
+    .news-time {
+      color: var(--muted);
+      font-size: 0.85rem;
+      white-space: nowrap;
+    }
+    #photo-booth-section {
+      padding: 2rem 1.2rem;
+      border-top: 2px solid rgba(255, 215, 0, 0.04);
+      text-align: center;
+    }
+    #photo-booth-section h2 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      margin-bottom: 1rem;
+    }
+    #gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      max-width: 1100px;
+      margin: 12px auto;
+      padding-bottom: 1rem;
+    }
+    .photo {
+      width: 100%;
+      height: 160px;
+      object-fit: cover;
+      border-radius: 8px;
+      border: 2px solid rgba(255, 215, 0, 0.08);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+      box-shadow: 0 0 12px rgba(0, 0, 0, 0.45);
+    }
+    .photo:hover {
+      transform: scale(1.05);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.3), 0 6px 18px rgba(0, 0, 0, 0.55);
+      border-color: rgba(255, 215, 0, 0.4);
+    }
+    footer.site-footer {
+      background: transparent;
+      padding: 22px 18px;
+      color: var(--muted);
+      text-align: center;
+      border-top: 1px solid rgba(255, 255, 255, 0.03);
+      margin-top: 2rem;
+    }
+    .social-links {
+      margin: 12px 0;
+    }
+    .social-links a {
+      color: var(--gold);
+      margin: 0 6px;
+      font-size: 1.3rem;
+      transition: transform 0.25s ease, color 0.25s ease;
+    }
+    .social-links a:hover {
+      color: var(--accent-1);
+      transform: translateY(-3px);
+    }
+    footer.site-footer p {
+      margin-top: 12px;
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+    .muted {
+      color: var(--muted);
+    }
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+    @media (max-width: 900px) {
+      .hero-card {
+        padding: 18px;
+      }
+      .market-globe-flex {
+        flex-direction: column;
+      }
+      #globe-container {
+        height: 260px;
+      }
+    }
+    @media (max-width: 600px) {
+      header.site-header {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .menu-toggle {
+        align-self: flex-end;
+      }
+    }
+    .change-up { color: #00ff9d; font-weight:700; }
+    .change-down { color: #ff6868; font-weight:700; }
+    .arrow-up { color:#00ff9d; margin-left:8px; transform: translateY(-1px); }
+    .arrow-down { color:#ff6868; margin-left:8px; transform: translateY(1px); }
+    .sparkline-cell { width:120px; padding:8px 12px; }
+    .sparkline-svg { width:100%; height:36px; display:block; }
+    .loading-cell { padding:22px; color: rgba(255,255,255,0.7); text-align:center; }
+    .market-news { margin-top:18px; padding:12px 14px; border-left:3px solid var(--gold); background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(0,0,0,0.08)); border-radius:8px; color:rgba(255,255,255,0.86); }
+    .market-box-grid{ display:grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap:14px; margin-top:12px; }
+    .market-box{ background: linear-gradient(145deg,#0f0f0f,#161616); padding:12px; border-radius:10px; border:1px solid rgba(255,215,0,0.06); box-shadow:0 6px 18px rgba(0,0,0,0.45); transition:transform .28s ease, box-shadow .28s ease; }
+    .market-box:hover{ transform: translateY(-6px); box-shadow:0 18px 40px rgba(255,215,0,0.12); }
+    @media (max-width: 900px) {
+      .market-table { min-width:640px; }
+    }
+    @media (max-width: 640px) {
+      #premium-market-section { padding:18px; }
+      .market-table { min-width:520px; font-size:0.88rem; }
+      .sparkline-cell { width:100px; }
+      .section-title::after { width: 34%; }
+    }
+    @keyframes priceBlinkGreen {
+      0% { color:#00ff9d; filter: drop-shadow(0 0 6px rgba(0,255,157,0.65)); }
+      50% { color:#b9ffdf; filter: drop-shadow(0 0 10px rgba(0,255,157,0.85)); }
+      100% { color:#00ff9d; filter: drop-shadow(0 0 6px rgba(0,255,157,0.65)); }
+    }
+    @keyframes priceBlinkRed {
+      0% { color:#ff6868; filter: drop-shadow(0 0 6px rgba(255,104,104,0.55)); }
+      50% { color:#ffc1c1; filter: drop-shadow(0 0 10px rgba(255,104,104,0.75)); }
+      100% { color:#ff6868; filter: drop-shadow(0 0 6px rgba(255,104,104,0.55)); }
+    }
+    .price-up { animation: priceBlinkGreen .8s ease; color:#00ff9d !important; }
+    .price-down { animation: priceBlinkRed .8s ease; color:#ff6868 !important; }
+    .muted { color: rgba(255,255,255,0.7); }
+    .section-subtitle { color: var(--gold); display:flex; align-items:center; gap:8px; margin-top:18px; }
+    .sub-logo{ width:28px;height:28px; }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="brand">
+      <div class="logo-img" aria-hidden="true"><img src="images/karma-logo.jpeg" alt="" style="width:56px;height:56px;display:block;object-fit:contain" loading="lazy"></div>
+      <div>
+        <h1>KARMA FOREX</h1>
+        <p class="muted">where bold moves meets big rewards</p>
+      </div>
+    </div>
+    <div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebar-menu" title="Open menu">☰</button>
+    </div>
+  </header>
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <script src="inc-side-menu.js"></script>
+  <!-- Authentication modal (blocks access until authenticated) -->
+  <div id="authModal" aria-hidden="false" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center;z-index:130;backdrop-filter:blur(6px);">
+    <div style="width:100%;max-width:520px;background:linear-gradient(180deg,rgba(7,12,20,0.96),rgba(6,6,8,0.98));border:1px solid rgba(255,215,0,0.06);padding:22px;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,0.7);">
+      <h2 style="margin:0 0 8px;color:var(--gold);font-family:var(--font-title)">Welcome to KARMA FOREX</h2>
+      <p class="muted">Please register or login to access live market data. Accounts persist so you stay signed in next time.</p>
+      <div style="display:flex;gap:10px;margin-top:12px;">
+        <button id="showLogin" class="btn-primary" style="flex:1;background:var(--accent-1);color:#031223">Login</button>
+        <button id="showSignup" class="btn-primary" style="flex:1;">Register</button>
+      </div>
+      <div id="authForm" style="margin-top:14px"></div>
+      <div style="margin-top:12px;color:var(--muted);font-size:0.85rem">We use secure JWT tokens. Your password is hashed on the server.</div>
+    </div>
+  </div>
+  <main>
+    <section class="hero" aria-labelledby="hero-title">
+      <img src="images/hero-bg.jpg" alt="" class="hero-bg" loading="lazy" />
+      <article class="hero-card">
+        <h2 id="hero-title">Trade the Future with KARMA FOREX</h2>
+        <div class="subtitle">Precision. Insight. Execution.</div>
+        <p>
+          Master the markets with lightning-fast charts, crystal-clear signals, and real-time global data — built for traders who move with confidence.
+          Join a powerhouse community of winners, unlock daily challenges, pro-level training paths, and battle-tested strategies that turn insight into consistent profits.
+          Your edge starts here.
+          Join our community to improve your execution, risk controls and market intuition.
+          We provide educational pathways, challenges and institutional-grade tooling — designed for traders who want consistent, repeatable results.
+        </p>
+        <a class="btn-primary" href="platform.html" role="button">Trade Now</a>
+        <div class="hero-gallery" aria-hidden="false" aria-label="Gallery">
+          <img src="https://i.pinimg.com/736x/76/59/63/765963e721000e1432ca3cd347b189fc.jpg" alt="Traders in action" loading="lazy">
+          <img src="https://i.pinimg.com/736x/ac/78/ee/ac78eeac46a011016a50e4c6cb299728.jpg" alt="Winning team" loading="lazy">
+          <img src="https://i.pinimg.com/736x/d2/1a/60/d21a60e046368a443450bf3820e21127.jpg" alt="Winning team" loading="lazy">
+          <img src="https://i.pinimg.com/736x/40/a5/23/40a5231a3246730d8f2b12c4f8dd9439.jpg" alt="Market Globe" loading="lazy">
+        </div>
+      </article>
+    </section>
+    <section class="market-globe" aria-labelledby="globe-title">
+      <h2 id="globe-title">
+        <img src="images/karma-logo.jpeg" alt="KarmaFX Logo"
+             style="width:34px;height:34px;margin-right:10px;vertical-align:middle">
+        Market Globe
+      </h2>
+      <div class="tradingview-widget-container" style="margin: 10px 0 20px 0;">
+        <div id="tv-ticker-1" class="tradingview-widget-container__widget"></div>
+
+        <script id="tv-ticker-config" type="application/json">
+        {
+          "symbols": [
+            { "proName": "FX:EURUSD", "title": "EUR/USD" },
+            { "proName": "FX:XAUUSD", "title": "Gold" },
+            { "proName": "FX:GBPUSD", "title": "GBP/USD" },
+            { "proName": "DJCFD:US30", "title": "US30" },
+            { "proName": "CRYPTO:BTCUSD", "title": "BTC/USD" }
+          ],
+          "showSymbolLogo": true,
+          "colorTheme": "dark",
+          "isTransparent": true,
+          "displayMode": "adaptive",
+          "locale": "en"
+        }
+        </script>
+
+        <script type="text/javascript">
+        (function(){
+          try{
+            var cfgEl = document.getElementById('tv-ticker-config');
+            if(!cfgEl) return;
+            var cfg = JSON.parse(cfgEl.textContent || cfgEl.innerText || '{}');
+            cfg.container_id = 'tv-ticker-1';
+            var s = document.createElement('script');
+            s.src = 'https://s3.tradingview.com/external-embedding/embed-widget-ticker-tape.js';
+            s.async = true;
+            s.onload = function(){ try{ if(window.TradingView) new TradingView.widget(cfg); }catch(e){} };
+            cfgEl.parentNode.appendChild(s);
+          }catch(e){}
+        })();
+        </script>
+      </div>
+      <div class="market-globe-flex">
+        <div id="globe-container" aria-hidden="false"
+             role="img" aria-label="Market globe visualization"></div>
+        <aside class="market-globe-sidebar" aria-labelledby="globe-sidebar-title">
+          <h3 id="globe-sidebar-title">Market Snapshot</h3>
+          <marquee behavior="scroll" scrollamount="4" aria-hidden="true">
+            Live pricing • Multi-venue liquidity • Audit-ready reporting
+          </marquee>
+          <h4 class="muted">Currency Strength</h4>
+          <div id="currencyStrength" class="muted">Loading...</div>
+          <hr />
+          <h4 class="muted">Sessions</h4>
+          <ul>
+            <li>Tokyo — Asia open</li>
+            <li>London — European session</li>
+            <li>New York — US session</li>
+          </ul>
+          <p class="pro-tip muted" style="margin-top:8px">
+            <strong>Pro tip:</strong> Use our liquidity maps to find best fills across venues.
+          </p>
+        </aside>
+      </div>
+    </section>
+    <section class="features" aria-labelledby="features-title">
+      <h2 id="features-title">
+        <img src="images/karma-logo.jpeg" alt="Karma FX-T Logo" class="features-logo">
+        Why KARMA FX-T?
+      </h2>
+      <div class="feature-grid" role="list">
+        <div class="feature-item" role="listitem">
+          <div class="feature-icon"><i class="fas fa-robot"></i></div>
+          <h3>AI Trade Assistant</h3>
+          <p class="muted">Receive personalized trade suggestions with risk-aware signals, powered by AI analytics.</p>
+        </div>
+        <div class="feature-item" role="listitem">
+          <div class="feature-icon"><i class="fas fa-globe"></i></div>
+          <h3>3D Market Visualization</h3>
+          <p class="muted">Interactive globe showing real-time liquidity flow, market heatmaps, and session highlights.</p>
+        </div>
+        <div class="feature-item" role="listitem">
+          <div class="feature-icon"><i class="fas fa-chart-line"></i></div>
+          <h3>AR Charting</h3>
+          <p class="muted">Augmented reality visualizations for mobile and desktop traders, enhancing decision-making.</p>
+        </div>
+        <div class="feature-item" role="listitem">
+          <div class="feature-icon"><i class="fas fa-graduation-cap"></i></div>
+          <h3>Education & Mentorship</h3>
+          <p class="muted">Hands-on mentorship and advanced strategy programs for all skill levels.</p>
+        </div>
+        <div class="feature-item" role="listitem">
+          <div class="feature-icon"><i class="fas fa-trophy"></i></div>
+          <h3>Trading Challenges</h3>
+          <p class="muted">Compete with others, learn actively, and climb the global leaderboard.</p>
+        </div>
+      </div>
+    </section>
+    <!-- Market Sentiment & Performance Dashboard -->
+    <section id="market-sentiment-section" style="background: linear-gradient(135deg, rgba(255,215,0,0.05), rgba(0,255,209,0.03)); border: 1px solid rgba(255,215,0,0.1); border-radius: 16px; padding: 28px; margin: 30px 0;">
+      <h2 class="section-title" style="margin-bottom: 20px;">
+        <i class="fas fa-heartbeat" style="color: var(--gold); margin-right: 10px;"></i> Market Sentiment & Performance
+      </h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 16px; margin-bottom: 20px;">
+        <div style="background: rgba(0,0,0,0.4); border-left: 4px solid var(--gold); padding: 16px; border-radius: 8px;">
+          <div style="color: var(--muted); font-size: 0.85rem; margin-bottom: 6px;">Market Sentiment</div>
+          <div style="font-size: 1.4rem; color: var(--gold); font-weight: 700; font-family: 'Orbitron', sans-serif;" id="sentimentValue">—</div>
+          <div style="color: #00ff9d; font-size: 0.8rem; margin-top: 6px;" id="sentimentDesc">Analyzing...</div>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); border-left: 4px solid var(--accent-1); padding: 16px; border-radius: 8px;">
+          <div style="color: var(--muted); font-size: 0.85rem; margin-bottom: 6px;">Volatility Index</div>
+          <div style="font-size: 1.4rem; color: var(--accent-1); font-weight: 700; font-family: 'Orbitron', sans-serif;" id="volatilityValue">—</div>
+          <div style="color: var(--muted); font-size: 0.8rem; margin-top: 6px;" id="volatilityDesc">Calculating...</div>
+        </div>
+        <div style="background: rgba(0,0,0,0.4); border-left: 4px solid #00aaff; padding: 16px; border-radius: 8px;">
+          <div style="color: var(--muted); font-size: 0.85rem; margin-bottom: 6px;">Global Trading Vol.</div>
+          <div style="font-size: 1.4rem; color: #00aaff; font-weight: 700; font-family: 'Orbitron', sans-serif;" id="volumeValue">—</div>
+          <div style="color: var(--muted); font-size: 0.8rem; margin-top: 6px;" id="volumeDesc">Loading...</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Premium Alerts Section -->
+    <section id="alerts-section" style="background: linear-gradient(135deg, rgba(0,255,209,0.04), rgba(0,170,255,0.03)); border: 1px solid rgba(0,255,209,0.12); border-radius: 16px; padding: 28px; margin: 30px 0;">
+      <h2 class="section-title" style="margin-bottom: 20px;">
+        <i class="fas fa-bell" style="color: var(--gold); margin-right: 10px;"></i> Active Trading Alerts
+      </h2>
+      <div id="alertsContainer" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 14px;">
+        <div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(0,255,157,0.2); padding: 14px; border-radius: 8px;">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px;">
+            <span style="color: var(--accent-1); font-weight: 600; font-size: 0.9rem;">Loading alerts...</span>
+            <span style="background: rgba(0,255,157,0.2); color: var(--accent-1); padding: 4px 8px; border-radius: 4px; font-size: 0.7rem;">LIVE</span>
+          </div>
+          <div style="color: var(--muted); font-size: 0.85rem;">Refreshing real-time alerts...</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="premium-market-section" class="market-section" aria-labelledby="market-title">
+      <h2 id="market-title" class="section-title">
+        <img src="images/karma-logo.jpeg" alt="Karma Logo" class="section-logo">
+        Live Market Rates (Real-Time)
+      </h2>
+      <canvas id="marketParticles" aria-hidden="true" style="position:absolute; inset:0; z-index:0; pointer-events:none;"></canvas>
+      <div class="market-content" role="region" aria-label="Live forex table area">
+        <div class="market-table-wrapper" role="table" aria-describedby="market-title">
+          <table class="market-table" aria-label="Live forex rates">
+            <thead>
+              <tr>
+                <th scope="col">Pair</th>
+                <th scope="col">Bid</th>
+                <th scope="col">Ask</th>
+                <th scope="col">Spread</th>
+                <th scope="col">Change</th>
+                <th scope="col">Time</th>
+              </tr>
+            </thead>
+            <tbody id="forexData" role="rowgroup">
+              <tr><td colspan="6" class="loading-cell">Loading live forex data…</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <div class="market-news" id="forexNews" aria-live="polite">
+          <div class="muted">Loading news...</div>
+        </div>
+        <div class="market-subsection">
+          <h3 class="section-subtitle">
+            <img src="images/karma-logo.jpeg" alt="Karma Logo" class="sub-logo"> Commodities (Live)
+          </h3>
+          <div id="commoditiesContainer" class="market-box-grid" aria-live="polite">
+          </div>
+        </div>
+        <div class="market-subsection">
+          <h3 class="section-subtitle" style="margin-top:18px">
+            <img src="images/karma-logo.jpeg" alt="Karma Logo" class="sub-logo"> Cryptocurrencies (Real-Time)
+          </h3>
+          <div id="cryptoContainer" class="market-box-grid" aria-live="polite">
+          </div>
+        </div>
+      </div>
+    </section>
+    <section id="photo-booth-section" aria-labelledby="photo-title">
+      <h2 id="photo-title" class="section-title"><img src="images/karma-logo.jpeg" alt="Karma Logo" style="width:28px;height:28px"> KARMA FOREX PHOTO BOOT</h2>
+      <div id="gallery">
+        <img class="photo" src="https://i.pinimg.com/736x/ef/40/6d/ef406d0600e96e75185d4f8e23c3c663.jpg" alt="Community gathering" loading="lazy">
+        <img class="photo" src="https://i.pinimg.com/736x/c8/7c/9d/c87c9d8367024cdac5a1d0498954af6f.jpg" alt="Trading session" loading="lazy">
+        <img class="photo" src="https://i.pinimg.com/736x/0c/ca/81/0cca81c65da91a06c8c0bbc23bc892fc.jpg" alt="Market globe" loading="lazy">
+        <img class="photo" src="https://i.pinimg.com/1200x/65/c6/c3/65c6c3f37c1301b13a7517c4724a4f44.jpg" alt="Mentorship" loading="lazy">
+        <img class="photo" src="https://i.pinimg.com/474x/99/6d/5c/996d5cf05a78501723dbe49a315fea22.jpg" alt="C.E.O" loading="lazy">
+        <img class="photo" src="https://i.pinimg.com/736x/92/1d/c5/921dc54a7b26c76a4d121eb539fc5941.jpg" alt="C.E.O" loading="lazy">
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer" role="contentinfo">
+    <div class="container footer-content">
+      <p>© <span id="year">2025</span> KARMA FX-T. All rights reserved.</p>
+      <div class="social-links" aria-hidden="false">
+        <a href="#" aria-label="Twitter">Twitter</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+      <p class="muted">Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a></p>
+    </div>
+  </footer>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r134/three.min.js" integrity="sha512-..." crossorigin="anonymous" referrerpolicy="no-referrer" defer></script>
+  <script src="theme-toggle.js"></script>
+  <script>
+    (function(){
+      'use strict';
+      const forexBody = document.getElementById('forexData');
+      const commoditiesContainer = document.getElementById('commoditiesContainer');
+      const cryptoContainer = document.getElementById('cryptoContainer');
+      const newsDiv = document.getElementById('forexNews');
+      const currencyStrengthDiv = document.getElementById('currencyStrength');
+      const yearEl = document.getElementById('year');
+      const authModal = document.getElementById('authModal');
+      const authFormContainer = document.getElementById('authForm');
+      const showLoginBtn = document.getElementById('showLogin');
+      const showSignupBtn = document.getElementById('showSignup');
+      if(yearEl) yearEl.textContent = new Date().getFullYear();
+
+      // API base: same origin in production; fallback to localhost for dev
+      const API_BASE = (location.hostname === 'localhost' || location.hostname === '127.0.0.1') ? 'http://localhost:3000' : '';
+
+      // Auth helpers
+      function getToken(){ return localStorage.getItem('authToken') || localStorage.getItem('karma_jwt') || localStorage.getItem('karma_user_token_v2'); }
+      function setAuth(token, user){ if(token){ localStorage.setItem('authToken', token); localStorage.setItem('karma_jwt', token); localStorage.setItem('karma_user_token_v2', token); } if(user) localStorage.setItem('currentUser', JSON.stringify(user)); }
+      function clearAuth(){ localStorage.removeItem('authToken'); localStorage.removeItem('karma_jwt'); localStorage.removeItem('karma_user_token_v2'); localStorage.removeItem('currentUser'); }
+      function isAuthenticated(){ return !!getToken(); }
+
+      // Render simple auth forms
+      function renderAuthForm(mode){
+        authFormContainer.innerHTML = '';
+        const form = document.createElement('form');
+        form.style.display = 'grid'; form.style.gap = '8px';
+        form.onsubmit = async (e) => { e.preventDefault(); if(mode === 'login') await submitLogin(form); else await submitSignup(form); };
+        if(mode === 'signup'){
+          form.innerHTML = `
+            <input name="username" required placeholder="Username" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf6f8">
+            <input name="email" type="email" required placeholder="Email" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf6f8">
+            <input name="password" type="password" required placeholder="Password (min 6 chars)" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf6f8">
+            <div style="display:flex;gap:8px;"><button class="btn-primary" type="submit">Create account</button></div>
+          `;
+        } else {
+          form.innerHTML = `
+            <input name="email" type="email" required placeholder="Email" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf6f8">
+            <input name="password" type="password" required placeholder="Password" style="padding:8px;border-radius:8px;border:1px solid rgba(255,255,255,0.06);background:transparent;color:#eaf6f8">
+            <div style="display:flex;gap:8px;"><button class="btn-primary" type="submit">Login</button></div>
+          `;
+        }
+        authFormContainer.appendChild(form);
+      }
+
+      async function submitSignup(form){
+        try{
+          const body = { username: form.username.value.trim(), email: form.email.value.trim(), password: form.password.value };
+          const res = await fetch(`${API_BASE}/api/auth/signup`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+          let j = null;
+          try { j = await res.json(); } catch(e) { j = { raw: await res.text() }; }
+          if(!res.ok){
+            console.warn('Signup response error', res.status, j);
+            alert(`Signup failed: (${res.status}) ${j.error || j.message || j.raw || 'See console for details'}`);
+            return;
+          }
+          console.log('Signup success response', j);
+          setAuth(j.token, j.user);
+          hideAuthModal();
+          startRealtime();
+        }catch(err){ console.error('Signup error', err); alert('Signup failed: '+(err && err.message ? err.message : 'See console')); }
+      }
+
+      async function submitLogin(form){
+        try{
+          const body = { email: form.email.value.trim(), password: form.password.value };
+          const res = await fetch(`${API_BASE}/api/auth/login`, { method:'POST', headers:{'Content-Type':'application/json'}, body: JSON.stringify(body) });
+          let j = null;
+          try { j = await res.json(); } catch(e) { j = { raw: await res.text() }; }
+          if(!res.ok){
+            console.warn('Login response error', res.status, j);
+            alert(`Login failed: (${res.status}) ${j.error || j.message || j.raw || 'See console for details'}`);
+            return;
+          }
+          console.log('Login success response', j);
+          setAuth(j.token, j.user);
+          hideAuthModal();
+          startRealtime();
+        }catch(err){ console.error('Login error', err); alert('Login failed: '+(err && err.message ? err.message : 'See console')) ; }
+      }
+
+      function showAuthModal(){ authModal.style.display = 'flex'; authModal.setAttribute('aria-hidden','false'); }
+      function hideAuthModal(){ authModal.style.display = 'none'; authModal.setAttribute('aria-hidden','true'); }
+
+      showLoginBtn.addEventListener('click', () => renderAuthForm('login'));
+      showSignupBtn.addEventListener('click', () => renderAuthForm('signup'));
+
+      // Rendering functions
+      function renderForex(rows){
+        if(!Array.isArray(rows) || rows.length === 0){ forexBody.innerHTML = '<tr><td colspan="6" class="loading-cell">No data</td></tr>'; return; }
+        forexBody.innerHTML = '';
+        rows.forEach(item => {
+          const tr = document.createElement('tr');
+          const symbol = item.symbol || item.pair || item.ticker || 'N/A';
+          const bid = item.bid ?? item.price ?? 0;
+          const ask = item.ask ?? (Number(bid) + 0.0001);
+          const change = item.change ?? item.changesPercentage ?? 0;
+          const time = item.time || new Date().toLocaleTimeString();
+          tr.innerHTML = `
+            <td class="pair-cell" style="font-weight:600; color:var(--accent-1)">${symbol}</td>
+            <td class="bid">${Number(bid).toFixed(5)}</td>
+            <td class="ask">${Number(ask).toFixed(5)}</td>
+            <td class="change ${change >= 0 ? 'change-up' : 'change-down'}" style="color: ${change >= 0 ? '#00ff9d' : '#ff6868'}">${(change >= 0 ? '+' : '')}${Number(change).toFixed(2)}%</td>
+            <td>${change >= 0 ? '▲' : '▼'}</td>
+            <td class="time" style="font-size:0.85rem">${time}</td>
+          `;
+          forexBody.appendChild(tr);
+        });
+      }
+
+      function renderCommodities(list){
+        commoditiesContainer.innerHTML = '';
+        if(!Array.isArray(list) || list.length === 0){ commoditiesContainer.innerHTML = '<div class="market-box">No data</div>'; return; }
+        list.forEach(it => {
+          const card = document.createElement('div'); card.className = 'market-box';
+          const label = it.label || it.name || it.symbol || 'Item';
+          const rate = it.rate ?? it.price ?? 0;
+          const change = it.change ?? 0;
+          const color = change >= 0 ? '#90ee90' : '#ff8b8b';
+          card.innerHTML = `<div class="pair" style="color:var(--accent-1); font-weight:600">${label}</div><div class="price" style="color:${color}; font-weight:700; font-size:1.1rem">${typeof rate === 'number' ? '$'+Number(rate).toFixed(2) : rate}</div><div class="muted" style="margin-top:6px; color:${color}">${change>=0?'+':''}${Number(change).toFixed(2)}%</div>`;
+          commoditiesContainer.appendChild(card);
+        });
+      }
+
+      function renderCrypto(list){
+        cryptoContainer.innerHTML = '';
+        if(!Array.isArray(list) || list.length === 0){ cryptoContainer.innerHTML = '<div class="market-box">No data</div>'; return; }
+        list.forEach(asset => {
+          const card = document.createElement('div'); card.className = 'market-box';
+          const symbol = (asset.symbol || asset.id || 'COIN').toUpperCase();
+          const price = asset.price ?? asset.current_price ?? 0;
+          const change = asset.change ?? asset.price_change_percentage_24h ?? 0;
+          const color = change >= 0 ? '#90ee90' : '#ff8b8b';
+          card.innerHTML = `<div class="pair" style="color:var(--accent-1); font-weight:600">${symbol}/USD</div><div class="price" style="color:${color}; font-weight:700; font-size:1.1rem">$${Number(price).toLocaleString('en-US', {maximumFractionDigits:2})}</div><div class="muted" style="margin-top:6px; color:${color}">${change>=0?'+':''}${Number(change).toFixed(2)}%</div>`;
+          cryptoContainer.appendChild(card);
+        });
+      }
+
+      function renderNews(list){
+        newsDiv.innerHTML = '';
+        if(!Array.isArray(list) || list.length === 0){ newsDiv.innerHTML = '<div class="muted">No news</div>'; return; }
+        list.forEach(a => {
+          const div = document.createElement('div'); div.className = 'news-item';
+          const timeStr = a.time || new Date().toLocaleTimeString();
+          div.innerHTML = `<a href="${a.url||'#'}" target="_blank" rel="noopener noreferrer" style="flex:1; color:var(--accent-1); font-weight:600; text-decoration:none">${a.title||'News'}</a><span class="news-time" style="color:var(--muted);font-size:0.8rem;margin-left:8px">${timeStr}</span>`;
+          newsDiv.appendChild(div);
+        });
+      }
+
+      // Fetching functions (include Authorization header when available)
+      function authHeaders(){ const t = getToken(); return t ? { 'Authorization': 'Bearer '+t } : {}; }
+
+      async function updateForex(){
+        try{
+          const res = await fetch(`${API_BASE}/api/forex`, { headers: { ...authHeaders() } });
+          if(!res.ok) throw new Error('forex fetch failed');
+          const data = await res.json(); renderForex(data);
+        }catch(e){ console.error('updateForex', e); forexBody.innerHTML = '<tr><td colspan="6" class="loading-cell">Unable to load live forex data</td></tr>'; }
+      }
+
+      async function updateCommodities(){ try{ const res = await fetch(`${API_BASE}/api/commodities`, { headers: {...authHeaders()} }); if(!res.ok) throw new Error('commod fetch'); const data = await res.json(); renderCommodities(data); } catch(e){ console.error(e); commoditiesContainer.innerHTML = '<div class="market-box">Unable to load</div>'; } }
+
+      async function updateCrypto(){ try{ const res = await fetch(`${API_BASE}/api/crypto`, { headers:{...authHeaders()} }); if(!res.ok) throw new Error('crypto fetch'); const data = await res.json(); renderCrypto(data); } catch(e){ console.error(e); cryptoContainer.innerHTML = '<div class="market-box">Unable to load</div>'; } }
+
+      async function updateNews(){ try{ const res = await fetch(`${API_BASE}/api/news?limit=8`, { headers:{...authHeaders()} }); if(!res.ok) throw new Error('news fetch'); const data = await res.json(); renderNews(data); } catch(e){ console.error(e); newsDiv.innerHTML = '<div class="muted">Unable to load news</div>'; } }
+
+      // Analytics helpers
+      function updateCurrencyStrength(){ try{ const rows = Array.from(document.querySelectorAll('#forexData tr')); if(!rows.length){ currencyStrengthDiv.textContent='—'; return; } let best={pair:'—',val:0}; rows.forEach(tr=>{ const pair=tr.querySelector('.pair-cell')?.textContent||''; const ch=parseFloat(tr.querySelector('.change')?.textContent)||0; if(Math.abs(ch)>best.val){ best={pair, val:Math.abs(ch)}; } }); currencyStrengthDiv.textContent = best.pair? `${best.pair} (${best.val.toFixed(2)}%)` : '—'; }catch(e){ currencyStrengthDiv.textContent='—'; } }
+
+      function calculateMarketSentiment(){ try{ const rows=Array.from(document.querySelectorAll('#forexData tr')); if(!rows.length) return; let b=0,s=0; rows.forEach(tr=>{ const ch=parseFloat(tr.querySelector('.change')?.textContent)||0; if(ch>0.5) b++; else if(ch<-0.5) s++; }); const sv=document.getElementById('sentimentValue'); const sd=document.getElementById('sentimentDesc'); if(b>s){ sv.textContent='BULLISH'; sv.style.color='#00ff9d'; sd.textContent=`${b} pairs climbing, ${s} declining`; sd.style.color='#00ff9d'; } else if(s>b){ sv.textContent='BEARISH'; sv.style.color='#ff6868'; sd.textContent=`${s} pairs falling, ${b} climbing`; sd.style.color='#ff6868'; } else { sv.textContent='NEUTRAL'; sv.style.color='#FFD700'; sd.textContent='Mixed market signals'; sd.style.color='#eefaff'; } }catch(e){}
+      }
+
+      function calculateVolatility(){ try{ const rows=Array.from(document.querySelectorAll('#forexData tr')); if(!rows.length) return; const vols=rows.map(tr=>Math.abs(parseFloat(tr.querySelector('.change')?.textContent)||0)); const avg=(vols.reduce((a,b)=>a+b,0)/vols.length)||0; const vv=document.getElementById('volatilityValue'); const vd=document.getElementById('volatilityDesc'); vv.textContent = avg.toFixed(2)+'%'; vv.style.color = avg>1.5? '#ff6868' : avg>0.8? '#FFD700' : '#00ff9d'; vd.textContent = avg>1.5? '⚠️ HIGH - Increased market movement' : avg>0.8? '📊 MODERATE - Normal trading conditions' : '✓ LOW - Stable market environment'; }catch(e){}
+      }
+
+      function generateTradingAlerts(){ try{ const container=document.getElementById('alertsContainer'); const rows=Array.from(document.querySelectorAll('#forexData tr')); const alerts=[]; rows.forEach(tr=>{ const pair=tr.querySelector('.pair-cell')?.textContent||''; const ch=parseFloat(tr.querySelector('.change')?.textContent)||0; if(ch>1.0) alerts.push({pair,type:'BUY',change:ch,color:'#00ff9d'}); else if(ch<-1.0) alerts.push({pair,type:'SELL',change:ch,color:'#ff6868'}); }); if(alerts.length===0){ container.innerHTML = '<div style="background: rgba(0,0,0,0.3); border: 1px solid rgba(0,255,157,0.2); padding: 14px; border-radius: 8px; text-align: center;"><div style="color: var(--muted); font-size: 0.9rem;">No active signals - Markets stable</div></div>'; return; } container.innerHTML=''; alerts.slice(0,6).forEach(a=>{ const d=document.createElement('div'); d.style.background='rgba(0,0,0,0.3)'; d.style.border=`1px solid ${a.color}33`; d.style.padding='14px'; d.style.borderRadius='8px'; d.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;"><span style="color:${a.color};font-weight:700">${a.pair}</span><span style="background:${a.color}33;color:${a.color};padding:4px 12px;border-radius:20px;font-size:0.75rem;font-weight:700">${a.type}</span></div><div style="color:var(--muted);font-size:0.85rem;margin-bottom:6px;">Live signal</div><div style="color:${a.color};font-weight:600">Change: ${a.change>0?'+':''}${a.change.toFixed(2)}%</div>`; container.appendChild(d); }); }catch(e){console.error(e);} }
+
+      // Update all
+      async function updateAll(){ await Promise.allSettled([ updateForex(), updateCommodities(), updateCrypto(), updateNews() ]); updateCurrencyStrength(); calculateMarketSentiment(); calculateVolatility(); generateTradingAlerts(); }
+
+      // Real-time strategy: try WebSocket first, fall back to frequent polling
+      const realtimeState = {
+        ws: null,
+        pollHandle: null,
+        histories: {}, // { symbol: [price,...] }
+        pollInterval: 1000,
+        lastUpdate: 0,
+        connected: false
+      };
+
+      // Connection status badge
+      (function injectStatusBadge(){
+        const b = document.createElement('div');
+        b.id = 'realtimeStatus';
+        b.style.position = 'fixed';
+        b.style.right = '14px';
+        b.style.bottom = '14px';
+        b.style.zIndex = '9999';
+        b.style.padding = '8px 10px';
+        b.style.borderRadius = '10px';
+        b.style.background = 'rgba(0,0,0,0.6)';
+        b.style.color = '#fff';
+        b.style.fontWeight = '700';
+        b.style.fontSize = '12px';
+        b.style.boxShadow = '0 6px 18px rgba(0,0,0,0.6)';
+        b.textContent = 'Realtime: disconnected';
+        document.body.appendChild(b);
+      })();
+
+      function setStatus(text, color){ const el = document.getElementById('realtimeStatus'); if(!el) return; el.textContent = 'Realtime: '+text; el.style.background = color || 'rgba(0,0,0,0.6)'; }
+
+      function ensureHistory(symbol){ if(!symbol) return; if(!realtimeState.histories[symbol]) realtimeState.histories[symbol]=[]; return realtimeState.histories[symbol]; }
+
+      function addPriceToHistory(symbol, price){ const h = ensureHistory(symbol); if(!h) return; h.push(Number(price)||0); if(h.length>30) h.shift(); }
+
+      function sparklineSVG(data){ if(!Array.isArray(data)||data.length===0) return ''; const w=120,h=30; const max=Math.max(...data), min=Math.min(...data); const range=(max-min)||1; const step=w/(data.length-1); const pts=data.map((v,i)=>`${(i*step).toFixed(2)},${(h-((v-min)/range*h)).toFixed(2)}`); return `<svg class="sparkline-svg" viewBox="0 0 ${w} ${h}" preserveAspectRatio="none"><polyline points="${pts.join(' ')}" fill="none" stroke="#00ffd1" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round" /></svg>`; }
+
+      // Enhanced renderForex: include sparkline and update histories
+      function renderForex(rows){
+        if(!Array.isArray(rows) || rows.length === 0){ forexBody.innerHTML = '<tr><td colspan="6" class="loading-cell">No data</td></tr>'; return; }
+        forexBody.innerHTML = '';
+        rows.forEach(item => {
+          const tr = document.createElement('tr');
+          const symbol = item.symbol || item.pair || item.ticker || 'N/A';
+          const bid = Number(item.bid ?? item.price ?? 0);
+          const ask = Number(item.ask ?? (bid + 0.0001));
+          const change = Number(item.change ?? item.changesPercentage ?? 0);
+          const time = item.time || new Date().toLocaleTimeString();
+          addPriceToHistory(symbol, bid);
+          const hist = ensureHistory(symbol) || [];
+          const spark = sparklineSVG(hist);
+          tr.innerHTML = `
+            <td class="pair-cell" style="font-weight:600; color:var(--accent-1); display:flex; align-items:center; gap:8px">${symbol}<div style="width:120px;">${spark}</div></td>
+            <td class="bid">${Number(bid).toFixed(5)}</td>
+            <td class="ask">${Number(ask).toFixed(5)}</td>
+            <td class="spread">${(Math.abs(ask-bid)).toFixed(5)}</td>
+            <td class="change ${change >= 0 ? 'change-up' : 'change-down'}" style="color: ${change >= 0 ? '#00ff9d' : '#ff6868'}">${(change >= 0 ? '+' : '')}${Number(change).toFixed(2)}%</td>
+            <td class="time" style="font-size:0.85rem">${time}</td>
+          `;
+          forexBody.appendChild(tr);
+        });
+      }
+
+      async function startPolling(){
+        if(realtimeState.pollHandle) return;
+        setStatus('polling', 'linear-gradient(90deg,#223344,#003322)');
+        await updateAll();
+        realtimeState.pollHandle = setInterval(async ()=>{ try{ await updateAll(); } catch(e){ console.error('poll error',e); } }, realtimeState.pollInterval);
+      }
+
+      function stopPolling(){ if(realtimeState.pollHandle){ clearInterval(realtimeState.pollHandle); realtimeState.pollHandle=null; } }
+
+      // Attempt WebSocket connection to server (if server exposes it). If fails, fall back to polling.
+      function startWebSocket(){
+        const base = (API_BASE && API_BASE.startsWith('http')) ? API_BASE.replace(/^http/, 'ws') : (location.origin.replace(/^http/, 'ws'));
+        const url = `${base.replace(/\/$/, '')}/ws/markets`;
+        try{
+          realtimeState.ws = new WebSocket(url);
+        }catch(e){ console.warn('WS create failed', e); startPolling(); return; }
+
+        realtimeState.ws.onopen = () => { realtimeState.connected=true; setStatus('connected', 'linear-gradient(90deg,#004400,#006644)'); stopPolling(); };
+        realtimeState.ws.onclose = () => { realtimeState.connected=false; setStatus('disconnected', 'rgba(80,20,20,0.9)'); realtimeState.ws=null; startPolling(); };
+        realtimeState.ws.onerror = (e) => { console.warn('WS error', e); };
+        realtimeState.ws.onmessage = (ev) => {
+          try{
+            const msg = JSON.parse(ev.data);
+            // Expect messages: { type: 'forex', data: [...] }
+            if(msg.type === 'forex' && Array.isArray(msg.data)){
+              renderForex(msg.data);
+              updateCurrencyStrength(); calculateMarketSentiment(); calculateVolatility(); generateTradingAlerts();
+            } else if(msg.type === 'commodities'){
+              renderCommodities(msg.data||[]);
+            } else if(msg.type === 'crypto'){
+              renderCrypto(msg.data||[]);
+            } else if(msg.type === 'news'){
+              renderNews(msg.data||[]);
+            }
+          }catch(e){ console.error('WS message parse', e, ev.data); }
+        };
+      }
+
+      function startRealtime(){
+        // If user sets override (useful for testing different backend ports)
+        const override = localStorage.getItem('API_BASE_OVERRIDE');
+        if(override) {
+          console.log('Using API_BASE override', override);
+          // temporarily override API_BASE within this scope by setting a global var
+          window.__API_BASE_OVERRIDE = override;
+        }
+        // Try WebSocket first, otherwise polling
+        try{ startWebSocket(); } catch(e){ console.warn('startRealtime ws failed', e); startPolling(); }
+      }
+
+      // DOM & menu handlers
+      document.addEventListener('DOMContentLoaded', ()=>{
+        const menuToggle = document.getElementById('menuToggle');
+        const menuOverlay = document.getElementById('menuOverlay');
+        function getSide(){ return document.getElementById('sidebar-menu') || document.querySelector('nav.side-menu'); }
+        function openMenu(){ const s=getSide(); if(!s) return; s.classList.add('open'); s.setAttribute('aria-hidden','false'); menuOverlay.classList.add('open'); menuOverlay.hidden=false; menuToggle.setAttribute('aria-expanded','true'); }
+        function closeMenu(){ const s=getSide(); if(!s) return; s.classList.remove('open'); s.setAttribute('aria-hidden','true'); menuOverlay.classList.remove('open'); menuOverlay.hidden=true; menuToggle.setAttribute('aria-expanded','false'); }
+        menuToggle.addEventListener('click', e=>{ e.stopPropagation(); const s=getSide(); if(!s) return; s.classList.contains('open')?closeMenu():openMenu(); });
+        menuOverlay.addEventListener('click', closeMenu);
+
+        // Start auth flow
+        if(isAuthenticated()){
+          // verify token quickly
+          (async ()=>{
+            try{
+              const token = getToken();
+              const res = await fetch(`${API_BASE}/api/auth/verify`, { method:'POST', headers: Object.assign({'Content-Type':'application/json'}, token?{'Authorization':'Bearer '+token}:{}) });
+              if(res.ok){ hideAuthModal(); startRealtime(); } else { renderAuthForm('login'); showAuthModal(); }
+            }catch(e){ renderAuthForm('login'); showAuthModal(); }
+          })();
+        } else { renderAuthForm('login'); showAuthModal(); }
+      });
+
+      // Keep globe init as-is (lazy load THREE handled earlier)
+      (function initGlobe(){ const container=document.getElementById('globe-container'); if(!container) return; const attempt=()=>{ if(window.THREE){ try{ if(container._renderer){ container._cleanup && container._cleanup(); } const width=container.clientWidth; const height=container.clientHeight; const scene=new THREE.Scene(); const camera=new THREE.PerspectiveCamera(45,width/height,0.1,1000); const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true}); renderer.setPixelRatio(Math.min(window.devicePixelRatio,2)); renderer.setSize(width,height); container.appendChild(renderer.domElement); const geometry=new THREE.SphereGeometry(1.6,48,48); const material=new THREE.MeshStandardMaterial({ color:0x223366, metalness:0.3, roughness:0.6, emissive:0x002244, emissiveIntensity:0.2 }); const sphere=new THREE.Mesh(geometry,material); scene.add(sphere); const light1=new THREE.DirectionalLight(0xffd700,1.2); light1.position.set(5,5,5); scene.add(light1); const light2=new THREE.AmbientLight(0xffffff,0.4); scene.add(light2); camera.position.z=4.2; function onResize(){ const w=container.clientWidth,h=container.clientHeight; renderer.setSize(w,h); camera.aspect=w/h; camera.updateProjectionMatrix(); } window.addEventListener('resize',onResize); let last=0; function animate(t){ const dt=(t-last)*0.001; last=t; sphere.rotation.y += 0.2*dt; renderer.render(scene,camera); container._frameId = requestAnimationFrame(animate); } container._renderer=renderer; container._scene=scene; container._camera=camera; container._frameId=requestAnimationFrame(animate); container._cleanup = ()=>{ cancelAnimationFrame(container._frameId); window.removeEventListener('resize', onResize); try{ renderer.dispose(); container._renderer=null; }catch(e){} }; }catch(e){ console.warn('Globe init error',e); } } else setTimeout(attempt,300); }; attempt(); })();
+    })();
+  </script>
+</body>
+</html>
+

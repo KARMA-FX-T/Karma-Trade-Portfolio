@@ -1,0 +1,18 @@
+{
+  "version": 2,
+  "routes": [
+    { "handle": "filesystem" },
+    { "src": "/(.*)", "dest": "/index.html" }
+  ]
+}
+{
+  "version": 2,
+  "builds": [
+    { "src": "API/*.js", "use": "@vercel/node" },
+    { "src": "server.js", "use": "@vercel/node" }
+  ],
+  "routes": [
+    { "src": "/api/(.*)", "dest": "/API/$1.js" },
+    { "src": "/uploads/(.*)", "dest": "/public/uploads/$1" }
+  ]
+}

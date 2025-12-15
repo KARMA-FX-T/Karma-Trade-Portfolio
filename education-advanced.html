@@ -1,0 +1,706 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Advanced Strategies | KARMA FX-T | Master complex trading techniques, risk management, and professional-level strategies.">
+  <title>Advanced Strategies | KARMA FX-T Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512,..." crossorigin="anonymous" />
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg-dark: #000000;
+      --bg-secondary: #0a0a0a;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --text-primary: #ffffff;
+      --text-secondary: #b0c4de;
+      --shadow-lg: 0 10px 40px rgba(5, 17, 73, 0.6);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1400px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, var(--bg-dark), #0f0f1e);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent-1); text-decoration: none; transition: color 0.25s ease; }
+    a:hover { color: var(--gold); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      object-fit: contain;
+    }
+
+    .site-title {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 110;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .menu-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 300px;
+      background: rgba(10, 10, 10, 0.95);
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      transform: translateX(110%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+    }
+
+    .side-menu a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .side-menu a:hover {
+      color: var(--gold);
+      padding-left: 16px;
+      background: rgba(255, 215, 0, 0.08);
+    }
+
+    .side-menu a.active {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border-left: 3px solid var(--gold);
+      padding-left: 13px;
+    }
+
+    .side-menu h4 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-1);
+    }
+
+    .breadcrumb span {
+      color: var(--text-secondary);
+    }
+
+    .page-hero {
+      position: relative;
+      padding: 50px 40px;
+      margin-bottom: 40px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.1), inset 0 0 80px rgba(255, 215, 0, 0.02);
+      overflow: hidden;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--gold);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(20, 20, 35, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.06);
+      border-radius: 14px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    section h2 {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    section h2 i {
+      font-size: 2rem;
+    }
+
+    .strategy-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .strategy-card {
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(0, 255, 209, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      transition: all 0.35s ease;
+    }
+
+    .strategy-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 12px 40px rgba(255, 215, 0, 0.15);
+    }
+
+    .strategy-icon {
+      font-size: 2.5rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .strategy-name {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .strategy-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .difficulty {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--gold);
+      padding: 4px 12px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .info-box {
+      padding: 24px;
+      background: rgba(0, 255, 209, 0.08);
+      border-left: 4px solid var(--accent-1);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+    }
+
+    .info-box strong {
+      color: var(--accent-1);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .content-box {
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .content-box h4 {
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .content-box p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .content-box ul {
+      margin-left: 20px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .content-box li {
+      margin-bottom: 8px;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      margin-right: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .social-links {
+      margin: 14px 0;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .social-links a {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: var(--gold);
+    }
+
+    footer p {
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 14px; }
+      section { padding: 24px; }
+      .page-hero { padding: 30px 20px; }
+      .strategy-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 10px 14px; }
+      .site-title { font-size: 1.1rem; }
+      section h2 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" />
+      <h1><span class="site-title">KARMA FX-T</span></h1>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <nav class="side-menu" id="sidebar-menu">
+    <div style="padding-bottom: 20px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Trading</h4>
+      <a href="forex.html"><i class="fas fa-chart-line"></i> Forex Markets</a>
+      <a href="bot.html"><i class="fas fa-robot"></i> Trading Bot</a>
+      <a href="platform.html"><i class="fas fa-layer-group"></i> Trading Platform</a>
+      <a href="platform-features.html"><i class="fas fa-star"></i> Platform Features</a>
+      <a href="platform-tools.html"><i class="fas fa-wrench"></i> Trading Tools</a>
+      <a href="analysis.html"><i class="fas fa-chart-bar"></i> Market Analysis</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Education</h4>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education Center</a>
+      <a href="education-basics.html"><i class="fas fa-seedling"></i> Trading Basics</a>
+      <a href="education-advanced.html" class="active"><i class="fas fa-rocket"></i> Advanced Strategies</a>
+      <a href="education-mentorship.html"><i class="fas fa-users"></i> Mentorship Program</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Community</h4>
+      <a href="community.html"><i class="fas fa-comments"></i> Community</a>
+    </div>
+
+    <div style="padding: 20px 0;">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Premium</h4>
+      <a href="luxury.html"><i class="fas fa-gem"></i> KARMA Premium</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <span>→</span>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education</a>
+      <span>→</span>
+      <span><i class="fas fa-rocket"></i> Advanced Strategies</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+      <h1><i class="fas fa-rocket"></i> Advanced Trading Strategies</h1>
+      <p>
+        Take your trading to the next level. Master advanced techniques, risk management strategies, and professional-level market analysis.
+        Learn from institutional traders about the strategies that generate consistent profits.
+      </p>
+    </section>
+
+    <!-- Prerequisites -->
+    <section>
+      <h2><i class="fas fa-exclamation-triangle"></i> Prerequisites</h2>
+      <div class="info-box">
+        <strong>⚠️ Recommended Background</strong>
+        This course is designed for traders who have completed Trading Basics or have equivalent experience. You should understand pips, lots, orders, and basic risk management.
+      </div>
+    </section>
+
+    <!-- Advanced Strategies -->
+    <section>
+      <h2><i class="fas fa-chess"></i> Trading Strategies You'll Master</h2>
+      
+      <div class="strategy-grid">
+        <div class="strategy-card">
+          <i class="fas fa-wave-square strategy-icon"></i>
+          <div class="strategy-name">Swing Trading</div>
+          <div class="strategy-desc">Capitalize on market swings lasting days to weeks. Learn to identify momentum and ride trends for maximum profit.</div>
+          <span class="difficulty">🔴 Intermediate</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-random strategy-icon"></i>
+          <div class="strategy-name">Scalping</div>
+          <div class="strategy-desc">Execute rapid trades for small profits. Master the art of trading multiple small wins throughout the day.</div>
+          <span class="difficulty">🔴 Advanced</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-bullseye strategy-icon"></i>
+          <div class="strategy-name">Range Trading</div>
+          <div class="strategy-desc">Trade markets that consolidate between support and resistance. Buy low, sell high in ranging markets.</div>
+          <span class="difficulty">🟡 Intermediate</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-arrow-up strategy-icon"></i>
+          <div class="strategy-name">Breakout Trading</div>
+          <div class="strategy-desc">Trade price breakouts from consolidation zones. Learn to identify false vs. real breakouts with professional techniques.</div>
+          <span class="difficulty">🟡 Intermediate</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-layer-group strategy-icon"></i>
+          <div class="strategy-name">Multi-Timeframe Analysis</div>
+          <div class="strategy-desc">Combine multiple timeframes for better trade entries. Master the professional technique of macro-to-micro analysis.</div>
+          <span class="difficulty">🟡 Intermediate</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-chart-line strategy-icon"></i>
+          <div class="strategy-name">Correlation Trading</div>
+          <div class="strategy-desc">Trade correlated instruments together. Understand instrument relationships for hedging and diversified positions.</div>
+          <span class="difficulty">🔴 Advanced</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-microchip strategy-icon"></i>
+          <div class="strategy-name">Algorithmic Trading</div>
+          <div class="strategy-desc">Automate your trading strategies. Learn programming basics and implement trading bots for 24/7 trading.</div>
+          <span class="difficulty">🔴 Advanced</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-balance-scale strategy-icon"></i>
+          <div class="strategy-name">Advanced Risk Management</div>
+          <div class="strategy-desc">Portfolio optimization, position sizing algorithms, and risk metrics. Protect capital like professional institutions.</div>
+          <span class="difficulty">🔴 Advanced</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-newspaper strategy-icon"></i>
+          <div class="strategy-name">News Trading</div>
+          <div class="strategy-desc">Trade economic news and events. Learn to anticipate market reactions and profit from volatility spikes.</div>
+          <span class="difficulty">🟡 Intermediate</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-object-group strategy-icon"></i>
+          <div class="strategy-name">Arbitrage Strategies</div>
+          <div class="strategy-desc">Find price discrepancies between markets. Execute risk-free or low-risk arbitrage for consistent returns.</div>
+          <span class="difficulty">🔴 Advanced</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-sliders-h strategy-icon"></i>
+          <div class="strategy-name">Options Trading</div>
+          <div class="strategy-desc">Master options for leverage and defined risk. Learn straddles, strangles, and spreads for advanced strategies.</div>
+          <span class="difficulty">🔴 Advanced</span>
+        </div>
+
+        <div class="strategy-card">
+          <i class="fas fa-crosshairs strategy-icon"></i>
+          <div class="strategy-name">Confluence Analysis</div>
+          <div class="strategy-desc">Combine multiple technical indicators for high-probability setups. Master the professional art of finding confluence zones.</div>
+          <span class="difficulty">🟡 Intermediate</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Course Content -->
+    <section>
+      <h2><i class="fas fa-list"></i> What's Included in Advanced Strategies</h2>
+      
+      <div class="content-box">
+        <h4><i class="fas fa-film"></i> Video Lessons (24+ hours)</h4>
+        <p>
+          In-depth video tutorials covering each strategy. See real trading examples, backtesting, and live trading demonstrations.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-code"></i> Trading Systems & Code</h4>
+        <ul>
+          <li>✓ Ready-to-use trading system files</li>
+          <li>✓ Python/JavaScript code for algorithmic trading</li>
+          <li>✓ TradingView Pine Script indicators</li>
+          <li>✓ Backtesting templates and guides</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-chart-bar"></i> Real-World Case Studies</h4>
+        <p>
+          Analyze 50+ real trading examples showing entry points, risk management, and actual P&L results.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-users"></i> Live Trading Sessions</h4>
+        <p>
+          Join bi-weekly live trading sessions where instructors trade in real-time and answer your questions.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-book"></i> Advanced Reading Materials</h4>
+        <ul>
+          <li>✓ Research papers on quantitative trading</li>
+          <li>✓ Market microstructure analysis</li>
+          <li>✓ Institutional trading techniques</li>
+          <li>✓ Risk management frameworks</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Professional Requirements -->
+    <section>
+      <h2><i class="fas fa-briefcase"></i> Professional Trading Requirements</h2>
+      
+      <div class="content-box">
+        <h4><i class="fas fa-check"></i> Risk Management Mastery</h4>
+        <p>
+          Never risk more than 2% of your account on a single trade. Learn position sizing, Kelly Criterion, and portfolio optimization.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-brain"></i> Emotional Discipline</h4>
+        <p>
+          Psychology separates profitable traders from the rest. Master fear, greed, and learn to execute your strategy without emotion.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-chart-area"></i> Backtesting & Analysis</h4>
+        <p>
+          Test strategies on historical data before risking real capital. Learn to analyze win rates, drawdowns, and profitability metrics.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-record-vinyl"></i> Journaling & Tracking</h4>
+        <p>
+          Keep detailed trading records. Analyze your trades to identify patterns and continuously improve your performance.
+        </p>
+      </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section style="background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 100, 0, 0.08)); text-align: center;">
+      <h2 style="justify-content: center;"><i class="fas fa-rocket"></i> Level Up Your Trading</h2>
+      <p style="text-align: center; font-size: 1.05rem; margin-bottom: 24px; color: var(--text-secondary);">
+        Master advanced strategies and join the elite group of professional traders.
+      </p>
+      <button class="btn-primary" onclick="alert('📈 Advanced course enrollment coming soon! Prepare for professional trading.')">Enroll Now</button>
+      <a href="education-basics.html" class="btn-primary">← Trading Basics</a>
+      <a href="education-mentorship.html" class="btn-primary">Mentorship →</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 KARMA FX-T. All rights reserved. | Education Center</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+      <p>Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a> | Learn Trading Since 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sideMenu = document.getElementById('sidebar-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      const openMenu = () => {
+        sideMenu?.classList.add('open');
+        menuOverlay?.classList.add('open');
+      };
+
+      const closeMenu = () => {
+        sideMenu?.classList.remove('open');
+        menuOverlay?.classList.remove('open');
+      };
+
+      menuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sideMenu?.classList.contains('open') ? closeMenu() : openMenu();
+      });
+
+      menuOverlay?.addEventListener('click', closeMenu);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      sideMenu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+    });
+  </script>
+  <script src="inc-side-menu.js"></script>
+</body>
+</html>

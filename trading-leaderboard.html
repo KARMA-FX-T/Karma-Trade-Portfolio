@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trading Leaderboard - KARMA FX-T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg-dark: #000000;
+      --bg-secondary: #0a0a0a;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --text-primary: #ffffff;
+      --text-secondary: #b0c4de;
+      --shadow-lg: 0 10px 40px rgba(5, 17, 73, 0.6);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1200px;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html, body { height: 100%; background: linear-gradient(135deg, var(--bg-dark), #0f0f1e); color: var(--text-primary); font-family: var(--font-body); overflow-x: hidden; }
+    a { color: var(--accent-1); text-decoration: none; transition: color 0.25s ease; }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+    .logo { display: flex; align-items: center; gap: 14px; }
+    .logo img { width: 48px; height: 48px; border-radius: 8px; border: 2px solid var(--gold); object-fit: contain; }
+    .site-title { font-family: var(--font-title); font-size: 1.4rem; color: var(--gold); letter-spacing: 1px; }
+    .menu-toggle { background: none; border: none; color: var(--gold); font-size: 1.6rem; cursor: pointer; padding: 8px; border-radius: 8px; transition: all 0.25s ease; }
+    .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.7); backdrop-filter: blur(4px); z-index: 110; opacity: 0; transition: opacity 0.25s ease; }
+    .menu-overlay.open { display: block; opacity: 1; }
+    .side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 320px;
+      max-width: 80vw;
+      background: rgba(10, 10, 10, 0.95);
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      transform: translateX(110%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+    .side-menu.open { transform: translateX(0); }
+    .side-menu a { display: block; padding: 12px 10px; color: var(--text-secondary); font-weight: 600; transition: all 0.25s ease; border-radius: 6px; margin-bottom: 4px; }
+    .side-menu a:hover { color: var(--gold); padding-left: 16px; background: rgba(255, 215, 0, 0.08); }
+    .side-menu a.active { color: var(--gold); background: rgba(255, 215, 0, 0.12); border-left: 3px solid var(--gold); padding-left: 13px; }
+    .side-menu h4 { font-family: var(--font-title); color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; font-weight: 700; }
+    /* Main Content */
+    main { max-width: var(--max-width); margin: 0 auto; padding: 40px 20px; }
+    .leaderboard-hero { text-align: center; margin-bottom: 40px; }
+    .leaderboard-hero h1 { font-family: var(--font-title); font-size: 2.5rem; color: var(--gold); margin-bottom: 12px; letter-spacing: 1px; }
+    .leaderboard-hero p { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 24px; }
+    /* Filters */
+    .filter-bar { display: flex; gap: 12px; margin-bottom: 24px; flex-wrap: wrap; }
+    .filter-bar select { padding: 10px 14px; background: rgba(0, 0, 0, 0.4); border: 1px solid rgba(255, 215, 0, 0.12); border-radius: 8px; color: var(--text-primary); cursor: pointer; }
+    .filter-bar select:focus { outline: none; border-color: var(--gold); }
+    /* Leaderboard Container */
+    .leaderboard-wrapper { overflow-x: auto; }
+    .leaderboard-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(20, 20, 35, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.06);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+    }
+    .leaderboard-table thead { background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(0, 170, 255, 0.1)); }
+    .leaderboard-table th { padding: 16px; text-align: left; font-weight: 700; color: var(--gold); border-bottom: 2px solid rgba(255, 215, 0, 0.1); font-size: 0.9rem; letter-spacing: 0.5px; }
+    .leaderboard-table td { padding: 16px; border-bottom: 1px solid rgba(255, 255, 255, 0.03); color: var(--text-secondary); font-size: 0.95rem; }
+    .leaderboard-table tbody tr { transition: all 0.25s ease; }
+    .leaderboard-table tbody tr:hover { background: rgba(255, 215, 0, 0.04); }
+    .rank-1 { background: rgba(255, 215, 0, 0.08) !important; }
+    .rank-2 { background: rgba(192, 192, 192, 0.06) !important; }
+    .rank-3 { background: rgba(205, 127, 50, 0.06) !important; }
+    .medal { font-size: 1.4rem; margin-right: 8px; }
+    .rank-num { font-weight: 700; color: var(--gold); width: 40px; }
+    .trader-name { font-weight: 600; color: var(--muted); }
+    .roi-positive { color: #00ff9d; font-weight: 700; }
+    .roi-negative { color: #ff6868; font-weight: 700; }
+    .win-rate { color: var(--accent-1); }
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 16px; margin-bottom: 40px; }
+    .stat-card { background: linear-gradient(145deg, rgba(20, 30, 60, 0.8), rgba(10, 10, 20, 0.6)); padding: 24px; border: 1px solid rgba(255, 215, 0, 0.08); border-radius: 12px; text-align: center; box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5); }
+    .stat-value { font-family: var(--font-title); font-size: 1.8rem; color: var(--gold); margin-bottom: 8px; }
+    .stat-label { color: var(--text-secondary); font-size: 0.85rem; }
+    /* Empty State */
+    .empty-state { text-align: center; padding: 60px 20px; }
+    .empty-state i { font-size: 4rem; color: rgba(255, 215, 0, 0.3); margin-bottom: 16px; display: block; }
+    .empty-state p { color: var(--text-secondary); font-size: 1.1rem; }
+    .empty-state a { display: inline-block; margin-top: 16px; padding: 12px 28px; background: var(--gold); color: #030303; font-weight: 800; border-radius: 10px; }
+    /* Footer */
+    footer { background: rgba(0, 0, 0, 0.6); border-top: 2px solid rgba(255, 215, 0, 0.08); padding: 30px 20px; text-align: center; margin-top: 60px; }
+    footer p { margin: 8px 0; font-size: 0.9rem; color: var(--text-secondary); }
+    @media (max-width: 768px) {
+      main { padding: 20px; }
+      .leaderboard-hero h1 { font-size: 1.8rem; }
+      .filter-bar { flex-direction: column; }
+      .filter-bar select { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" />
+      <h1 class="site-title">KARMA FX-T</h1>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <nav class="side-menu" id="sidebar-menu" aria-label="Sidebar Navigation"></nav>
+
+  <main>
+    <div class="leaderboard-hero">
+      <h1>🏆 Trading Challenge Leaderboard</h1>
+      <p>Top traders competing for glory and exclusive rewards</p>
+    </div>
+
+    <div class="stats-grid" id="stats-grid">
+      <div class="stat-card">
+        <div class="stat-value" id="total-traders">0</div>
+        <div class="stat-label">Total Traders</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="active-challenges">0</div>
+        <div class="stat-label">Active Challenges</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="total-profit">$0</div>
+        <div class="stat-label">Total Profit</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value" id="avg-roi">0%</div>
+        <div class="stat-label">Avg ROI</div>
+      </div>
+    </div>
+
+    <div class="filter-bar">
+      <select id="challenge-filter" onchange="filterLeaderboard()">
+        <option value="">All Challenges</option>
+        <option value="24h-sprint">24H Profit Sprint</option>
+        <option value="weekly-top">Weekly Top Trader</option>
+        <option value="risk-master">Risk Control Master</option>
+        <option value="volatility">Volatility Trader</option>
+        <option value="global">Global Currency</option>
+      </select>
+      <select id="sort-filter" onchange="sortLeaderboard()">
+        <option value="roi">Sort by ROI (High to Low)</option>
+        <option value="profit">Sort by Profit</option>
+        <option value="winrate">Sort by Win Rate</option>
+        <option value="trades">Sort by Trade Count</option>
+      </select>
+    </div>
+
+    <div class="leaderboard-wrapper">
+      <table class="leaderboard-table">
+        <thead>
+          <tr>
+            <th style="width: 60px;">Rank</th>
+            <th>Trader Name</th>
+            <th>Challenge</th>
+            <th>Acc Balance</th>
+            <th>Profit</th>
+            <th>ROI</th>
+            <th>Trades</th>
+            <th>Win Rate</th>
+            <th>Registered</th>
+          </tr>
+        </thead>
+        <tbody id="leaderboard-body">
+          <tr>
+            <td colspan="9" style="text-align: center; padding: 40px; color: rgba(255, 215, 0, 0.5);">
+              <i class="fas fa-trophy"></i> No traders registered yet. <a href="trading-challenge-register.html" style="color: var(--gold);">Join now</a>!
+            </td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <div style="margin-top: 40px; text-align: center;">
+      <a href="trading-challenge-register.html" class="btn-primary" style="display: inline-block; padding: 14px 32px; background: var(--gold); color: #030303; font-weight: 800; border: none; border-radius: 10px; cursor: pointer; transition: all 0.25s ease; font-size: 0.95rem;">
+        <i class="fas fa-rocket"></i> Register for Challenge
+      </a>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 KARMA FX-T. All rights reserved. | Live Trading Leaderboard</p>
+    <p>Rankings update automatically. Compete fairly and trade responsibly.</p>
+  </footer>
+
+  <script src="theme-toggle.js"></script>
+  <script>
+    const DB_KEY = 'karma_challenge_registrations';
+
+    function getRegistrations() {
+      try {
+        return JSON.parse(localStorage.getItem(DB_KEY) || '[]');
+      } catch (e) {
+        return [];
+      }
+    }
+
+    function getMedalIcon(rank) {
+      if (rank === 1) return '🥇';
+      if (rank === 2) return '🥈';
+      if (rank === 3) return '🥉';
+      return rank;
+    }
+
+    function formatDate(isoString) {
+      const d = new Date(isoString);
+      return d.toLocaleDateString() + ' ' + d.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+    }
+
+    function renderLeaderboard(registrations) {
+      const tbody = document.getElementById('leaderboard-body');
+      if (registrations.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" style="text-align: center; padding: 40px; color: rgba(255, 215, 0, 0.5);"><i class="fas fa-trophy"></i> No traders registered yet. <a href="trading-challenge-register.html" style="color: var(--gold);">Join now</a>!</td></tr>';
+        updateStats([]);
+        return;
+      }
+
+      tbody.innerHTML = registrations.map((trader, idx) => {
+        const rank = idx + 1;
+        const medal = getMedalIcon(rank);
+        const roiClass = trader.roi >= 0 ? 'roi-positive' : 'roi-negative';
+        const rankClass = rank === 1 ? 'rank-1' : rank === 2 ? 'rank-2' : rank === 3 ? 'rank-3' : '';
+        
+        return `
+          <tr class="${rankClass}">
+            <td class="rank-num">${medal}</td>
+            <td class="trader-name">${trader.name}</td>
+            <td>${trader.challenge.replace('-', ' ').toUpperCase()}</td>
+            <td>$${trader.currentBalance.toLocaleString()}</td>
+            <td class="${trader.profit >= 0 ? 'roi-positive' : 'roi-negative'}">$${trader.profit.toLocaleString()}</td>
+            <td class="${roiClass}">${(trader.roi > 0 ? '+' : '')}${trader.roi.toFixed(2)}%</td>
+            <td>${trader.trades}</td>
+            <td class="win-rate">${trader.winRate.toFixed(1)}%</td>
+            <td>${formatDate(trader.registered)}</td>
+          </tr>
+        `;
+      }).join('');
+
+      updateStats(registrations);
+    }
+
+    function updateStats(registrations) {
+      const total = registrations.length;
+      const challenges = new Set(registrations.map(r => r.challenge)).size;
+      const totalProfit = registrations.reduce((sum, r) => sum + r.profit, 0);
+      const avgROI = total > 0 ? registrations.reduce((sum, r) => sum + r.roi, 0) / total : 0;
+
+      document.getElementById('total-traders').textContent = total;
+      document.getElementById('active-challenges').textContent = challenges;
+      document.getElementById('total-profit').textContent = '$' + totalProfit.toLocaleString();
+      document.getElementById('avg-roi').textContent = (avgROI > 0 ? '+' : '') + avgROI.toFixed(2) + '%';
+    }
+
+    function filterLeaderboard() {
+      const challenge = document.getElementById('challenge-filter').value;
+      let traders = getRegistrations();
+      
+      if (challenge) {
+        traders = traders.filter(t => t.challenge === challenge);
+      }
+
+      sortBySelection(traders);
+    }
+
+    function sortLeaderboard() {
+      sortBySelection(getRegistrations());
+    }
+
+    function sortBySelection(traders) {
+      const sort = document.getElementById('sort-filter').value;
+      
+      if (sort === 'roi') {
+        traders.sort((a, b) => b.roi - a.roi);
+      } else if (sort === 'profit') {
+        traders.sort((a, b) => b.profit - a.profit);
+      } else if (sort === 'winrate') {
+        traders.sort((a, b) => b.winRate - a.winRate);
+      } else if (sort === 'trades') {
+        traders.sort((a, b) => b.trades - a.trades);
+      }
+
+      renderLeaderboard(traders);
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sideMenu = document.getElementById('sidebar-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      function openMenu() {
+        sideMenu.classList.add('open');
+        menuOverlay.classList.add('open');
+      }
+
+      function closeMenu() {
+        sideMenu.classList.remove('open');
+        menuOverlay.classList.remove('open');
+      }
+
+      menuToggle.addEventListener('click', () => {
+        sideMenu.classList.contains('open') ? closeMenu() : openMenu();
+      });
+      menuOverlay.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+      sideMenu.querySelectorAll('a').forEach(link => link.addEventListener('click', closeMenu));
+
+      // Initialize
+      renderLeaderboard(getRegistrations());
+
+      // Auto-refresh every 60 seconds
+      setInterval(() => {
+        renderLeaderboard(getRegistrations());
+      }, 60000);
+    });
+
+    // Listen for changes from other tabs
+    window.addEventListener('storage', (e) => {
+      if (e.key === DB_KEY) {
+        renderLeaderboard(getRegistrations());
+      }
+    });
+  </script>
+</body>
+</html>

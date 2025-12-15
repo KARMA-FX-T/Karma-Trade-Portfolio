@@ -1,0 +1,849 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KARMA FX-T Professional Trading Platform | Real-time forex, crypto, and commodities with advanced charting, AI insights, and institutional-grade tools.">
+  <title>Professional Trading Platform | KARMA FX-T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512-..." crossorigin="anonymous" />
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg-dark: #000000;
+      --bg-secondary: #0a0a0a;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --text-primary: #ffffff;
+      --text-secondary: #b0c4de;
+      --shadow-lg: 0 10px 40px rgba(5, 17, 73, 0.6);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1400px;
+    }
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, var(--bg-dark), #0f0f1e);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+    a { color: var(--accent-1); text-decoration: none; transition: color 0.25s ease; }
+    a:hover { color: var(--gold); }
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      object-fit: contain;
+    }
+    .site-title {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+    .menu-toggle:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+    /* Side Navigation */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 110;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+    .menu-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+    .side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 300px;
+      background: rgba(10, 10, 10, 0.95);
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      transform: translateX(110%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+    .side-menu.open {
+      transform: translateX(0);
+    }
+    .side-menu a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+    .side-menu a:hover {
+      color: var(--gold);
+      padding-left: 16px;
+      background: rgba(255, 215, 0, 0.08);
+    }
+    .side-menu a.active {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border-left: 3px solid var(--gold);
+      padding-left: 13px;
+    }
+    .side-menu h4 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+    .dropdown { position: relative; }
+    .dropdown-content {
+      display: none;
+      flex-direction: column;
+      padding-left: 20px;
+      background: rgba(255, 215, 0, 0.04);
+      border-radius: 6px;
+      margin: 4px 0;
+    }
+    .dropdown:hover .dropdown-content {
+      display: flex;
+    }
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+    }
+    /* Hero Section */
+    .platform-hero {
+      position: relative;
+      padding: 60px 40px;
+      margin-bottom: 40px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.1), inset 0 0 80px rgba(255, 215, 0, 0.02);
+      overflow: hidden;
+    }
+    .platform-hero-content h2 {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      color: var(--gold);
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+    .platform-hero-content img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+    }
+    .platform-hero-content p {
+      font-size: 1.1rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      margin-bottom: 24px;
+      max-width: 600px;
+    }
+    /* Buttons */
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 12px 28px;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+    }
+    .btn-primary {
+      background: var(--gold);
+      color: #030303;
+    }
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgb(92, 8, 8);
+    }
+    .btn-secondary {
+      background: rgba(255, 215, 0, 0.1);
+      color: var(--gold);
+      border: 2px solid var(--gold);
+    }
+    .btn-secondary:hover {
+      background: rgba(255, 215, 0, 0.15);
+    }
+    /* Sections */
+    section {
+      margin-bottom: 40px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(20, 20, 35, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.06);
+      border-radius: 14px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+    }
+    section h3 {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-family: var(--font-title);
+      font-size: 1.5rem;
+      color: var(--gold);
+      margin-bottom: 24px;
+      letter-spacing: 0.5px;
+    }
+    section img {
+      width: 36px;
+      height: 36px;
+      border-radius: 6px;
+    }
+    /* AI Section */
+    .ai-assistant {
+      background: linear-gradient(145deg, rgba(0, 255, 209, 0.08), rgba(0, 170, 255, 0.06));
+      border-color: rgba(0, 255, 209, 0.2);
+    }
+    #ai-suggestions {
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.4);
+      border-left: 4px solid var(--accent-1);
+      border-radius: 8px;
+      font-size: 1.05rem;
+      line-height: 1.6;
+      color: var(--muted);
+      margin-bottom: 20px;
+      min-height: 80px;
+      display: flex;
+      align-items: center;
+    }
+    /* Real-Time Ticker */
+    .real-time-ticker {
+      background: rgba(0, 0, 0, 0.6);
+      padding: 12px 0;
+      border-radius: 10px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+    .ticker-tape {
+      display: flex;
+      animation: ticker 60s linear infinite;
+      white-space: nowrap;
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      color: var(--gold);
+    }
+    .ticker-item {
+      margin-right: 40px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+    @keyframes ticker {
+      0% { transform: translateX(100%); }
+      100% { transform: translateX(-100%); }
+    }
+    .ai-analysis {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .signal-details {
+      background: rgba(0, 0, 0, 0.4);
+      padding: 16px;
+      border-radius: 8px;
+      border-left: 4px solid var(--accent-1);
+      margin-top: 12px;
+    }
+    .signal-details h5 {
+      color: var(--accent-1);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+    /* Feature Grid */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      padding: 40px !important;
+      background: linear-gradient(135deg, rgba(10, 20, 40, 0.8), rgba(15, 15, 30, 0.6)) !important;
+    }
+    .feature-item {
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(20, 30, 60, 0.8), rgba(10, 10, 20, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.08);
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.35s ease;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+    }
+    .feature-item:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 12px 40px rgba(255, 215, 0, 0.15);
+    }
+    .feature-item i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 12px;
+      display: block;
+    }
+    .feature-item b {
+      display: block;
+      font-size: 1.1rem;
+      color: var(--text-primary);
+      margin-bottom: 10px;
+    }
+    .feature-item div {
+      font-size: 0.95rem;
+      color: var(--text-secondary);
+      line-height: 1.5;
+    }
+    /* Market Data Section */
+    .market-data {
+      overflow-x: auto;
+    }
+    .market-table {
+      width: 100%;
+      border-collapse: collapse;
+      background: rgba(0, 0, 0, 0.3);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .market-table thead {
+      background: linear-gradient(90deg, rgba(255, 215, 0, 0.15), rgba(0, 170, 255, 0.1));
+    }
+    .market-table th {
+      padding: 14px 16px;
+      text-align: left;
+      font-weight: 700;
+      color: var(--gold);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.1);
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+    }
+    .market-table td {
+      padding: 14px 16px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.03);
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+    }
+    .market-table tr:hover td {
+      background: rgba(255, 215, 0, 0.04);
+    }
+    .change-up { color: #00ff9d; font-weight: 700; }
+    .change-down { color: #ff6868; font-weight: 700; }
+    /* Challenge Zone */
+    .challenge-zone {
+      background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 100, 0, 0.08)) !important;
+      border-color: rgba(255, 215, 0, 0.2) !important;
+    }
+    .challenge-zone-list {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 16px;
+      margin-bottom: 24px;
+    }
+    .challenge-item {
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.4);
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 10px;
+      text-align: center;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.25s ease;
+    }
+    .challenge-item:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.3);
+      transform: translateY(-3px);
+    }
+    /* TradingView Container */
+    .tradingview-container {
+      background: rgba(0, 0, 0, 0.5) !important;
+      padding: 20px !important;
+      border-radius: 12px;
+      margin-bottom: 40px;
+    }
+    #tradingview_chart {
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+    .footer-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+    .social-links {
+      margin: 14px 0;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+    .social-links a {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+    .social-links a:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: var(--gold);
+    }
+    footer p {
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+    /* Real-time Updates Animation */
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.7; }
+    }
+    .updating {
+      animation: pulse 0.8s ease infinite;
+    }
+    @keyframes flashGreen {
+      0% { color: #00ff9d; filter: drop-shadow(0 0 8px rgba(0, 255, 157, 0.8)); }
+      50% { color: #b9ffdf; }
+      100% { color: #00ff9d; }
+    }
+    @keyframes flashRed {
+      0% { color: #ff6868; filter: drop-shadow(0 0 8px rgba(255, 104, 104, 0.8)); }
+      50% { color: #ffc1c1; }
+      100% { color: #ff6868; }
+    }
+    .price-up { animation: flashGreen 0.6s ease; }
+    .price-down { animation: flashRed 0.6s ease; }
+    @media (max-width: 768px) {
+      main { padding: 14px; }
+      section { padding: 24px; }
+      .platform-hero { padding: 30px 20px; }
+      .feature-grid { grid-template-columns: 1fr; }
+      .challenge-zone-list { grid-template-columns: repeat(2, 1fr); }
+    }
+    @media (max-width: 480px) {
+      header { padding: 10px 14px; }
+      .site-title { font-size: 1.1rem; }
+      section h3 { font-size: 1.2rem; }
+      .platform-hero-content p { font-size: 0.95rem; }
+      .challenge-zone-list { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo">
+      <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" />
+      <h1><span class="site-title">KARMA FX-T</span></h1>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+  </header>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <nav class="side-menu" id="sidebar-menu">
+    <div style="padding-bottom: 20px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Challenges</h4>
+      <a href="trading-challenge-register.html"><i class="fas fa-rocket"></i> Register Challenge</a>
+      <a href="trading-leaderboard.html"><i class="fas fa-trophy"></i> Leaderboard</a>
+    </div>
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Trading</h4>
+      <a href="forex.html"><i class="fas fa-chart-line"></i> Forex Markets</a>
+      <a href="bot.html"><i class="fas fa-robot"></i> Trading Bot</a>
+      <a href="platform.html" class="active"><i class="fas fa-layer-group"></i> Trading Platform</a>
+      <a href="platform-features.html"><i class="fas fa-star"></i> Platform Features</a>
+      <a href="platform-tools.html"><i class="fas fa-wrench"></i> Trading Tools</a>
+      <a href="analysis.html"><i class="fas fa-chart-bar"></i> Market Analysis</a>
+      <a href="trade-journal.html"><i class="fas fa-book"></i> Trade Journal</a>
+    </div>
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Education</h4>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education Center</a>
+      <a href="education-basics.html"><i class="fas fa-seedling"></i> Trading Basics</a>
+      <a href="education-advanced.html"><i class="fas fa-rocket"></i> Advanced Strategies</a>
+      <a href="education-mentorship.html"><i class="fas fa-users"></i> Mentorship Program</a>
+    </div>
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Community</h4>
+      <a href="community.html"><i class="fas fa-comments"></i> Community</a>
+    </div>
+    <div style="padding: 20px 0;">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Premium</h4>
+      <a href="luxury.html"><i class="fas fa-gem"></i> KARMA Premium</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </nav>
+  <main>
+    <!-- Hero Section -->
+    <section class="platform-hero">
+      <div class="platform-hero-content">
+        <h2>
+          <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" />
+          Professional Trading Platform
+        </h2>
+        <p>
+          Access institutional-grade trading tools with <strong>real-time market data</strong>, advanced charting powered by <strong>TradingView</strong>, and AI-driven trade insights.
+          Trade forex, cryptocurrencies, and commodities with precision and confidence.
+        </p>
+        <a href="#live-markets" class="btn-primary">📊 View Live Markets</a>
+      </div>
+    </section>
+
+    <!-- Real-Time Ticker -->
+    <section class="real-time-ticker">
+      <div class="ticker-container">
+        <div class="ticker-tape" id="ticker-tape">
+          <!-- Dynamic content will be added via JavaScript -->
+        </div>
+      </div>
+    </section>
+
+    <!-- AI Trade Assistant -->
+    <section class="ai-assistant">
+      <h3>
+        <i class="fas fa-robot"></i> AI Trade Intelligence
+      </h3>
+      <div class="ai-analysis">
+        <div class="ai-signal">
+          <h4><i class="fas fa-chart-line"></i> Current Signal</h4>
+          <p id="ai-suggestion" class="updating">Loading AI insights...</p>
+          <div class="signal-details" id="signal-details">
+            <!-- Dynamic AI analysis (e.g., RSI, MACD, Support/Resistance) -->
+          </div>
+        </div>
+        <button id="refresh-ai" class="btn-secondary">🔄 Refresh AI Analysis</button>
+      </div>
+    </section>
+
+    <!-- Feature Highlights -->
+    <section class="feature-grid">
+      <div class="feature-item">
+        <i class="fas fa-bolt"></i>
+        <b>Lightning-Fast Execution</b>
+        <div>Trade at institutional speeds with ultra-low latency and maximum liquidity access.</div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-chart-line"></i>
+        <b>TradingView Integration</b>
+        <div>Advanced charting tools with unlimited indicators, real-time quotes, and drawing tools.</div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-brain"></i>
+        <b>AI Market Analysis</b>
+        <div>Intelligent trade recommendations based on technical analysis and market conditions.</div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-users"></i>
+        <b>Community Signals</b>
+        <div>Share and receive real-time trading signals from our expert community of traders.</div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-lock"></i>
+        <b>Institutional Security</b>
+        <div>Bank-grade encryption, two-factor authentication, and cold storage asset protection.</div>
+      </div>
+      <div class="feature-item">
+        <i class="fas fa-trophy"></i>
+        <b>Trading Challenges</b>
+        <div>Compete in weekly challenges, climb leaderboards, and win exclusive rewards.</div>
+      </div>
+    </section>
+
+    <!-- TradingView Chart -->
+    <section class="tradingview-container" style="padding: 0 !important; background: transparent !important; border: none !important; box-shadow: none !important;">
+      <h3><i class="fas fa-chart-candlestick"></i> Advanced Charting</h3>
+      <div id="tradingview_chart" style="border-radius: 12px; overflow: hidden; width: 100%; height: 700px; background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(20, 20, 35, 0.6)); border: 1px solid rgba(255, 215, 0, 0.06); box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);"></div>
+      <script type="text/javascript" src="https://s3.tradingview.com/tv.js"></script>
+      <script type="text/javascript">
+        new TradingView.widget({
+          "autosize": false,
+          "width": "100%",
+          "height": 700,
+          "symbol": "FX:EURUSD",
+          "interval": "60",
+          "timezone": "Etc/UTC",
+          "theme": "dark",
+          "style": "1",
+          "toolbar_bg": "#f1f3f6",
+          "enable_publishing": false,
+          "hide_side_toolbar": false,
+          "allow_symbol_change": true,
+          "studies": ["RSI@tv-basicstudies", "MACD@tv-basicstudies", "Stochastic@tv-basicstudies"],
+          "container_id": "tradingview_chart",
+          "withdateranges": true
+        });
+      </script>
+    </section>
+
+    <!-- Live Market Data -->
+    <section id="live-markets" class="market-data">
+      <h3><i class="fas fa-globe"></i> Live Market Rates</h3>
+      <div style="overflow-x: auto; border-radius: 10px;">
+        <table class="market-table">
+          <thead>
+            <tr>
+              <th>Instrument</th>
+              <th>Bid</th>
+              <th>Ask</th>
+              <th>24h Change</th>
+              <th>Trend</th>
+              <th>Last Update</th>
+            </tr>
+          </thead>
+          <tbody id="live-data-body">
+            <tr>
+              <td colspan="6" style="text-align: center; padding: 24px; color: #999;">
+                <i class="fas fa-spinner fa-spin"></i> Loading real-time data...
+              </td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Challenge Zone -->
+    <section class="challenge-zone">
+      <h3><i class="fas fa-trophy"></i> Trading Challenges</h3>
+      <div class="challenge-zone-list">
+        <div class="challenge-item">🏆 24H Profit Sprint</div>
+        <div class="challenge-item">👑 Weekly Top Trader</div>
+        <div class="challenge-item">🚀 Risk Control Master</div>
+        <div class="challenge-item">🤖 AI vs Human</div>
+        <div class="challenge-item">💎 Volatility Trader</div>
+        <div class="challenge-item">🌍 Global Currency</div>
+      </div>
+      <button class="btn-primary" id="challenge-btn" style="width: 100%; margin-top: 20px;" onclick="window.location.href='trading-challenge-register.html';">Join a Challenge Now</button>
+      <div style="margin-top: 16px; padding: 16px; background: rgba(255, 215, 0, 0.08); border-radius: 8px; border-left: 4px solid var(--gold); color: var(--text-secondary);">
+        <i class="fas fa-info-circle"></i> Compete against traders worldwide. Leaderboards update every hour. Top 3 winners earn real rewards!
+      </div>
+    </section>
+  </main>
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 KARMA FX-T. All rights reserved. | Professional Trading Platform</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+      <p>Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a> | Secure Trading Since 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    'use strict';
+    // Configuration: Replace with your real API keys
+    const FOREX_API_KEY = 'YOUR_FOREX_API_KEY'; // e.g., Alpha Vantage
+    const FOREX_API_URL = `https://www.alphavantage.co/query?function=FX_INTRADAY&from_symbol=EUR&to_symbol=USD&interval=5min&apikey=${FOREX_API_KEY}`;
+
+    // Fetch real-time forex data
+    async function fetchForexData() {
+      try {
+        const response = await fetch(FOREX_API_URL);
+        if (!response.ok) throw new Error('Failed to fetch forex data');
+        const data = await response.json();
+        return data;
+      } catch (error) {
+        console.error('Error fetching forex data:', error);
+        return null;
+      }
+    }
+
+    // Update the ticker tape with live prices
+    function updateTickerTape(data) {
+      const tickerTape = document.getElementById('ticker-tape');
+      if (!data) {
+        tickerTape.innerHTML = '<div class="ticker-item">⚠️ Failed to load live data</div>';
+        return;
+      }
+      const lastPrice = data['Time Series FX (5min)'] ? Object.values(data['Time Series FX (5min)'])[0] : null;
+      if (lastPrice) {
+        tickerTape.innerHTML = `
+          <div class="ticker-item">
+            <strong>EUR/USD:</strong> ${lastPrice['1. open']} | ${lastPrice['4. close']} △${((lastPrice['4. close'] - lastPrice['1. open']) / lastPrice['1. open'] * 100).toFixed(2)}%
+          </div>
+        `;
+      }
+    }
+
+    // Mock AI Analysis: Replace with your backend API
+    async function fetchAIAnalysis() {
+      try {
+        // Simulate AI analysis (replace with real backend API)
+        const mockAnalysis = {
+          signal: "💡 EUR/USD: RSI oversold (30.2). Consider long entry if MACD crosses above signal line.",
+          details: {
+            rsi: "30.20",
+            macd: "0.12",
+            supportResistance: "Support at 1.0800, Resistance at 1.0950"
+          }
+        };
+        return mockAnalysis;
+      } catch (error) {
+        console.error('Error fetching AI analysis:', error);
+        return { signal: 'Unable to load AI analysis. Try again later.' };
+      }
+    }
+
+    // Update AI suggestions
+    async function updateAIInsights() {
+      const aiDiv = document.getElementById('ai-suggestion');
+      const signalDetails = document.getElementById('signal-details');
+      aiDiv.classList.add('updating');
+      aiDiv.textContent = 'Loading AI insights...';
+
+      const analysis = await fetchAIAnalysis();
+      aiDiv.textContent = analysis.signal || 'No signal available.';
+
+      if (analysis.details) {
+        signalDetails.innerHTML = `
+          <h5><i class="fas fa-info-circle"></i> Analysis Details</h5>
+          <p><strong>RSI:</strong> ${analysis.details.rsi || 'N/A'}</p>
+          <p><strong>MACD:</strong> ${analysis.details.macd || 'N/A'}</p>
+          <p><strong>Support/Resistance:</strong> ${analysis.details.supportResistance || 'N/A'}</p>
+        `;
+      }
+
+      aiDiv.classList.remove('updating');
+    }
+
+    // Load live forex data
+    async function loadLiveMarkets() {
+      const tbody = document.getElementById('live-data-body');
+      tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px;"><i class="fas fa-spinner fa-spin"></i> Loading data...</td></tr>';
+
+      try {
+        const forexData = await fetchForexData();
+        updateTickerTape(forexData);
+
+        // Mock data for demo (replace with real API calls)
+        const mockPairs = [
+          { symbol: 'EUR/USD', bid: 1.0850, ask: 1.0852, change: '+0.15%', trend: '▲', time: new Date().toLocaleTimeString() },
+          { symbol: 'GBP/USD', bid: 1.2780, ask: 1.2783, change: '-0.08%', trend: '▼', time: new Date().toLocaleTimeString() },
+          { symbol: 'USD/JPY', bid: 110.45, ask: 110.47, change: '+0.03%', trend: '▲', time: new Date().toLocaleTimeString() },
+          { symbol: 'BTC/USD', bid: 63850, ask: 63870, change: '+0.45%', trend: '▲', time: new Date().toLocaleTimeString() },
+          { symbol: 'ETH/USD', bid: 3450, ask: 3455, change: '+0.80%', trend: '▲', time: new Date().toLocaleTimeString() },
+          { symbol: 'XAU/USD', bid: 2050, ask: 2052, change: '+0.20%', trend: '▲', time: new Date().toLocaleTimeString() }
+        ];
+
+        tbody.innerHTML = '';
+        mockPairs.forEach(pair => {
+          const tr = document.createElement('tr');
+          tr.innerHTML = `
+            <td><strong>${pair.symbol}</strong></td>
+            <td>${pair.bid}</td>
+            <td>${pair.ask}</td>
+            <td class="${pair.change.includes('+') ? 'change-up' : 'change-down'}">${pair.change}</td>
+            <td>${pair.trend}</td>
+            <td>${pair.time}</td>
+          `;
+          tbody.appendChild(tr);
+        });
+      } catch (err) {
+        console.error('Market data fetch failed:', err);
+        tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; padding: 20px; color: #ff6868;">Unable to load market data. Please try again.</td></tr>';
+      }
+    }
+
+    // Navigation
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sideMenu = document.getElementById('sidebar-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      const openMenu = () => {
+        sideMenu?.classList.add('open');
+        menuOverlay?.classList.add('open');
+      };
+      const closeMenu = () => {
+        sideMenu?.classList.remove('open');
+        menuOverlay?.classList.remove('open');
+      };
+
+      menuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sideMenu?.classList.contains('open') ? closeMenu() : openMenu();
+      });
+      menuOverlay?.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+      sideMenu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Initialize
+      loadLiveMarkets();
+      updateAIInsights();
+      document.getElementById('refresh-ai')?.addEventListener('click', updateAIInsights);
+
+      // Auto-update every 30 seconds
+      setInterval(async () => {
+        const data = await fetchForexData();
+        updateTickerTape(data);
+      }, 30000);
+
+      setInterval(updateAIInsights, 60000);
+    });
+  </script>
+  <script src="inc-side-menu.js"></script>
+</body>
+</html>

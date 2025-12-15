@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Trade Journal - KARMA FX-T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root{
+      --gold: #FFD700;
+      --bg-0: #000000;
+      --bg-1: #000000;
+      --glass: rgb(0, 0, 0);
+      --glass-weak: rgb(23, 37, 62);
+      --radius: 14px;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --shadow-lg: 0 10px 40px rgb(5, 17, 73);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1200px;
+      --card: rgba(18,24,34,0.86);
+    }
+    * { box-sizing: border-box; }
+    html, body { height: 100%; margin: 0; background: linear-gradient(120deg, var(--bg-0), var(--bg-1)); color: #eaf6f8; font-family: var(--font-body); }
+    a { color: var(--accent-1); text-decoration: none; }
+    header.site-header { position: sticky; top: 0; z-index: 120; display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 18px; background: var(--glass); border-bottom: 2px solid rgba(255, 215, 0, 0.06); backdrop-filter: blur(6px); box-shadow: var(--shadow-lg); }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .logo-img { width: 64px; height: 64px; border-radius: 10px; border: 2px solid var(--gold); background: #0b1320; display: flex; align-items: center; justify-content: center; }
+    .logo-img a { display: flex; align-items: center; justify-content: center; width: 100%; height: 100%; }
+    .logo-img img { width: 56px; height: 56px; object-fit: contain; border-radius: 8px; }
+    .brand h1 { margin: 0; font-family: var(--font-title); font-size: 1.1rem; color: var(--gold); }
+    .brand p { margin: 0; font-size: 0.85rem; color: var(--muted); }
+    .menu-toggle { background: none; border: 0; color: var(--gold); font-size: 1.5rem; cursor: pointer; padding: 6px; border-radius: 8px; }
+    .menu-toggle:focus { outline: 3px solid rgba(0, 255, 208, 0.12); }
+    .menu-overlay { display: none; position: fixed; inset: 0; background: rgba(0, 0, 0, 0.65); backdrop-filter: blur(2px); z-index: 110; transition: opacity .25s ease; opacity: 0; }
+    .menu-overlay.open { display: block; opacity: 1; }
+    nav.side-menu { position: fixed; right: 0; top: 0; height: 100vh; width: 320px; max-width: 80vw; background: var(--glass); padding: 22px; border-left: 2px solid var(--gold); box-shadow: -8px 0 40px rgba(0,0,0,0.85); border-radius: 10px 0 0 10px; transform: translateX(110%); transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1); z-index: 115; overflow-y: auto; backdrop-filter: blur(8px); }
+    nav.side-menu.open { transform: translateX(0); }
+    nav.side-menu a { display: block; padding: 12px 10px; font-weight: 600; color: var(--muted); transition: all 0.25s ease; border-radius: 6px; margin-bottom: 4px; }
+    nav.side-menu a:hover { color: var(--gold); padding-left: 16px; background: rgba(255, 215, 0, 0.08); }
+    nav.side-menu a.active { color: var(--gold); background: rgba(255, 215, 0, 0.12); border-left: 3px solid var(--gold); padding-left: 13px; }
+    nav.side-menu h4 { font-family: var(--font-title); color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; font-weight: 700; }
+    .journal-container { max-width: 1100px; margin: 100px auto 40px; padding: 20px; }
+    .journal-header { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 20px; }
+    .journal-form { background: var(--card); padding: 16px; border-radius: 12px; border: 1px solid rgba(255,255,255,0.06); box-shadow: var(--shadow-lg); }
+    .journal-grid { display: grid; grid-template-columns: 1fr 360px; gap: 20px; }
+    .entries { display: grid; gap: 14px; }
+    .entry { background: var(--card); padding: 12px; border-radius: 10px; border: 1px solid rgba(255,255,255,0.06); }
+    .entry img { max-width: 100%; height: auto; border-radius: 6px; display: block; }
+    .small { font-size: 0.9rem; color: var(--muted); }
+    .file-preview { display: flex; gap: 10px; align-items: center; }
+    .file-preview img { width: 120px; height: 80px; object-fit: cover; border-radius: 6px; }
+    .stat-card { background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01)); border-radius: 10px; padding: 8px 14px; border: 1px solid rgba(255,255,255,0.06); color: var(--muted); display: inline-block; }
+    .stat-card .value { font-weight: 700; font-size: 1.25rem; color: var(--gold); }
+    .stat-card .label { font-size: 0.85rem; color: var(--muted); }
+    .journal-form input, .journal-form select, .journal-form textarea { background: transparent; color: inherit; padding: 8px; border-radius: 6px; border: 1px solid rgba(255,255,255,0.06); width: 100%; }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <div class="logo-img"><a href="index.html"><img src="images/karma-logo.jpeg" alt="KARMA FX-T logo" /></a></div>
+      <div>
+        <h1>Trade Journal</h1>
+        <p class="muted">Record trades, upload before/after photos and journal your decisions.</p>
+      </div>
+    </div>
+    <div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebarMenu">☰</button>
+    </div>
+  </header>
+
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <nav id="sidebarMenu" class="side-menu" aria-label="Sidebar Navigation"></nav>
+
+  <main class="journal-container">
+    <div class="journal-header">
+      <div>
+        <h2 style="margin:0">Your Trade Journal</h2>
+        <div class="small">Keep track of trades, attach images and write notes.</div>
+      </div>
+      <div>
+        <div class="stat-card">
+          <div class="value" id="tj-count">0</div>
+          <div class="label">Total Entries</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="journal-grid">
+      <section>
+        <form id="journalForm" class="journal-form" onsubmit="return false;">
+          <div style="display:flex; gap:10px; align-items:center; margin-bottom:10px;">
+            <input type="text" id="tj-title" placeholder="Trade title (e.g. EURUSD breakout)" style="flex:1;">
+            <select id="tj-outcome">
+              <option value="win">Win</option>
+              <option value="loss">Loss</option>
+              <option value="breakeven">Break-even</option>
+            </select>
+          </div>
+
+          <label class="small">Before trade image</label>
+          <input type="file" id="tj-before" accept="image/*" />
+
+          <label class="small" style="margin-top:8px">After trade image</label>
+          <input type="file" id="tj-after" accept="image/*" />
+
+          <div class="file-preview" id="tj-preview" style="margin-top:8px"></div>
+
+          <label class="small" style="margin-top:12px">Journal notes</label>
+          <textarea id="tj-notes" rows="6"></textarea>
+
+          <div style="display:flex; gap:8px; margin-top:12px;">
+            <button class="btn-primary" id="tj-save">Save Entry</button>
+            <button class="btn-danger" id="tj-clear">Clear Form</button>
+          </div>
+        </form>
+      </section>
+
+      <aside>
+        <div class="settings-card" style="margin-bottom:16px;">
+          <h2><i class="fas fa-filter"></i> Filters</h2>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <select id="tj-filter" style="flex:1;padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06)">
+              <option value="all">All</option>
+              <option value="win">Wins</option>
+              <option value="loss">Losses</option>
+              <option value="breakeven">Break-even</option>
+            </select>
+            <input id="tj-search" placeholder="Search title/notes" style="padding:8px;border-radius:6px;border:1px solid rgba(255,255,255,0.06)">
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <h2><i class="fas fa-cloud-upload-alt"></i> Export / Import</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn-primary" id="tj-export">Export JSON</button>
+            <input type="file" id="tj-import-file" accept="application/json">
+          </div>
+        </div>
+      </aside>
+    </div>
+
+    <section style="margin-top:24px">
+      <h3 style="margin-bottom:12px">Entries</h3>
+      <div class="entries" id="tj-entries"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>© 2025 KARMA FX-T. All rights reserved.</p>
+  </footer>
+
+  <script src="theme-toggle.js"></script>
+  <script>
+    // Sidebar open/close behavior (matches forex.html and other pages)
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.getElementById('menuToggle');
+      const sideMenu = document.getElementById('sidebarMenu') || document.querySelector('nav.side-menu');
+      const menuOverlay = document.getElementById('menuOverlay');
+      if (!menuToggle || !sideMenu || !menuOverlay) return;
+
+      function openMenu() {
+        sideMenu.classList.add('open');
+        sideMenu.setAttribute('aria-hidden', 'false');
+        menuOverlay.classList.add('open');
+        menuOverlay.hidden = false;
+        menuToggle.setAttribute('aria-expanded', 'true');
+      }
+
+      function closeMenu() {
+        sideMenu.classList.remove('open');
+        sideMenu.setAttribute('aria-hidden', 'true');
+        menuOverlay.classList.remove('open');
+        menuOverlay.hidden = true;
+        menuToggle.setAttribute('aria-expanded', 'false');
+      }
+
+      menuToggle.addEventListener('click', (e) => { e.stopPropagation(); sideMenu.classList.contains('open') ? closeMenu() : openMenu(); });
+      menuOverlay.addEventListener('click', closeMenu);
+      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeMenu(); });
+
+      // ensure links close menu
+      sideMenu.querySelectorAll('a').forEach(a => a.addEventListener('click', closeMenu));
+    });
+  </script>
+  <script>
+    // Simple client-side trade journal using localStorage
+    const TJK = 'trade_journal_entries';
+
+    function readEntries() {
+      try { return JSON.parse(localStorage.getItem(TJK) || '[]'); } catch(e){ return []; }
+    }
+
+    function writeEntries(entries){ localStorage.setItem(TJK, JSON.stringify(entries)); window.dispatchEvent(new Event('tradeJournalUpdated')); }
+
+    function updateCount(){ const c = readEntries().length; document.getElementById('tj-count').textContent = c; localStorage.setItem('tj_last_update', Date.now()); }
+
+    function renderEntries(){
+      const container = document.getElementById('tj-entries');
+      const filter = document.getElementById('tj-filter').value;
+      const q = (document.getElementById('tj-search').value||'').toLowerCase();
+      const entries = readEntries().slice().reverse();
+      container.innerHTML = '';
+      entries.forEach((e, idx) => {
+        if(filter !== 'all' && e.outcome !== filter) return;
+        if(q && !(e.title.toLowerCase().includes(q) || e.notes.toLowerCase().includes(q))) return;
+        const el = document.createElement('div'); el.className='entry';
+        el.innerHTML = `
+          <div style="display:flex;justify-content:space-between;align-items:center;">
+            <strong>${e.title || 'Untitled'}</strong>
+            <small class="small">${new Date(e.created).toLocaleString()} • ${e.outcome}</small>
+          </div>
+          <div style="display:flex;gap:10px;margin-top:8px;">
+            <div style="flex:1">
+              ${e.before ? `<img src="${e.before}" alt="before">` : ''}
+            </div>
+            <div style="flex:1">
+              ${e.after ? `<img src="${e.after}" alt="after">` : ''}
+            </div>
+          </div>
+          <p class="small" style="margin-top:8px">${(e.notes||'').replace(/\n/g,'<br>')}</p>
+          <div style="display:flex;gap:8px;margin-top:8px;">
+            <button class="btn-danger" data-idx="${entries.length-1-idx}" onclick="deleteEntry(event)">Delete</button>
+          </div>
+        `;
+        container.appendChild(el);
+      });
+    }
+
+    function deleteEntry(ev){
+      const idx = parseInt(ev.currentTarget.dataset.idx,10);
+      const entries = readEntries();
+      if(isNaN(idx) || idx<0 || idx>=entries.length) return;
+      if(!confirm('Delete this entry?')) return;
+      entries.splice(idx,1);
+      writeEntries(entries);
+      updateCount(); renderEntries();
+    }
+
+    async function toBase64(file){
+      return new Promise((res, rej)=>{
+        const fr = new FileReader(); fr.onload = () => res(fr.result); fr.onerror = rej; fr.readAsDataURL(file);
+      });
+    }
+
+    document.getElementById('tj-before').addEventListener('change', async (e)=>{
+      const file = e.target.files[0];
+      const prev = document.getElementById('tj-preview'); prev.innerHTML='';
+      if(file){ const b = await toBase64(file); const img = document.createElement('img'); img.src=b; prev.appendChild(img); prev.dataset.before=b; }
+    });
+
+    document.getElementById('tj-after').addEventListener('change', async (e)=>{
+      const file = e.target.files[0];
+      const prev = document.getElementById('tj-preview');
+      if(file){ const a = await toBase64(file); const img = document.createElement('img'); img.src=a; prev.appendChild(img); prev.dataset.after=a; }
+    });
+
+    document.getElementById('tj-save').addEventListener('click', async ()=>{
+      const title = document.getElementById('tj-title').value.trim();
+      const notes = document.getElementById('tj-notes').value.trim();
+      const outcome = document.getElementById('tj-outcome').value;
+      const prev = document.getElementById('tj-preview');
+      const before = prev.dataset.before || null; const after = prev.dataset.after || null;
+      const entries = readEntries();
+      entries.push({ title, notes, outcome, before, after, created: Date.now() });
+      writeEntries(entries);
+      // reset
+      document.getElementById('journalForm').reset(); prev.innerHTML=''; prev.dataset.before=''; prev.dataset.after='';
+      updateCount(); renderEntries();
+      alert('Saved trade entry');
+    });
+
+    document.getElementById('tj-clear').addEventListener('click', ()=>{ if(confirm('Clear form?')){ document.getElementById('journalForm').reset(); document.getElementById('tj-preview').innerHTML=''; } });
+
+    document.getElementById('tj-filter').addEventListener('change', renderEntries);
+    document.getElementById('tj-search').addEventListener('input', renderEntries);
+
+    document.getElementById('tj-export').addEventListener('click', ()=>{
+      const entries = readEntries();
+      const blob = new Blob([JSON.stringify(entries, null, 2)], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a'); a.href = url; a.download = `trade-journal-${Date.now()}.json`; a.click(); URL.revokeObjectURL(url);
+    });
+
+    document.getElementById('tj-import-file').addEventListener('change', async (e)=>{
+      const f = e.target.files[0]; if(!f) return; const text = await f.text();
+      try{ const imported = JSON.parse(text); if(Array.isArray(imported)){ writeEntries(imported); updateCount(); renderEntries(); alert('Import successful'); } else alert('Invalid file'); }catch(er){ alert('Invalid JSON'); }
+    });
+
+    // react to storage events (other tabs) and custom event
+    window.addEventListener('storage', (e)=>{ if(e.key === TJK || e.key === 'tj_last_update') { updateCount(); renderEntries(); } });
+    window.addEventListener('tradeJournalUpdated', ()=>{ updateCount(); renderEntries(); });
+
+    // init
+    updateCount(); renderEntries();
+  </script>
+</body>
+</html>

@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KARMA FX-T Education Center | Learn trading from basics to advanced strategies with professional mentorship and curated trading books.">
+  <title>Education Center | KARMA FX-T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512,..." crossorigin="anonymous" />
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg-dark: #000000;
+      --bg-secondary: #0a0a0a;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --text-primary: #ffffff;
+      --text-secondary: #b0c4de;
+      --shadow-lg: 0 10px 40px rgba(5, 17, 73, 0.6);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1400px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, var(--bg-dark), #0f0f1e);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent-1); text-decoration: none; transition: color 0.25s ease; }
+    a:hover { color: var(--gold); }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      object-fit: contain;
+    }
+
+    .site-title {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    /* Side Navigation */
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 110;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .menu-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 300px;
+      background: rgba(10, 10, 10, 0.95);
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      transform: translateX(110%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+    }
+
+    .side-menu a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .side-menu a:hover {
+      color: var(--gold);
+      padding-left: 16px;
+      background: rgba(255, 215, 0, 0.08);
+    }
+
+    .side-menu a.active {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border-left: 3px solid var(--gold);
+      padding-left: 13px;
+    }
+
+    .side-menu h4 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    /* Hero Section */
+    .page-hero {
+      position: relative;
+      padding: 50px 40px;
+      margin-bottom: 40px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.1), inset 0 0 80px rgba(255, 215, 0, 0.02);
+      overflow: hidden;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--gold);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    /* Subsection Grid */
+    .subsection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 28px;
+      margin-bottom: 40px;
+    }
+
+    .subsection-card {
+      padding: 32px;
+      background: linear-gradient(145deg, rgba(0, 255, 209, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 14px;
+      transition: all 0.35s ease;
+      text-align: center;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .subsection-card:hover {
+      transform: translateY(-10px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 15px 50px rgba(255, 215, 0, 0.2);
+    }
+
+    .subsection-card i {
+      font-size: 3rem;
+      color: var(--gold);
+      margin-bottom: 16px;
+      display: block;
+    }
+
+    .subsection-card h3 {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+      letter-spacing: 0.5px;
+    }
+
+    .subsection-card p {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 20px;
+    }
+
+    .card-badge {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--gold);
+      padding: 6px 14px;
+      border-radius: 20px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    /* Section */
+    section {
+      margin-bottom: 40px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(20, 20, 35, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.06);
+      border-radius: 14px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    section h2 {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    section h2 i {
+      font-size: 2rem;
+    }
+
+    /* Features Grid */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-bottom: 30px;
+    }
+
+    .feature-box {
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .feature-box:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .feature-box i {
+      font-size: 2rem;
+      color: var(--accent-1);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .feature-box h4 {
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .feature-box p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    /* Books Grid */
+    .books-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+      margin-top: 30px;
+    }
+
+    .book-card {
+      padding: 20px;
+      background: linear-gradient(145deg, rgba(20, 30, 60, 0.8), rgba(10, 10, 20, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .book-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 215, 0, 0.25);
+      box-shadow: 0 12px 35px rgba(255, 215, 0, 0.12);
+    }
+
+    .book-icon {
+      font-size: 3.5rem;
+      margin-bottom: 14px;
+      color: var(--gold);
+    }
+
+    .book-title {
+      color: var(--text-primary);
+      font-weight: 700;
+      margin-bottom: 8px;
+      font-size: 0.95rem;
+    }
+
+    .book-author {
+      color: var(--accent-1);
+      font-size: 0.85rem;
+      margin-bottom: 10px;
+    }
+
+    .book-desc {
+      color: var(--text-secondary);
+      font-size: 0.85rem;
+      line-height: 1.4;
+      margin-bottom: 12px;
+    }
+
+    .book-tag {
+      display: inline-block;
+      background: rgba(0, 255, 209, 0.1);
+      color: var(--accent-1);
+      padding: 4px 10px;
+      border-radius: 12px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      margin-top: 8px;
+    }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-1);
+      transition: color 0.25s ease;
+    }
+
+    .breadcrumb a:hover {
+      color: var(--gold);
+    }
+
+    .breadcrumb span {
+      color: var(--text-secondary);
+    }
+
+    /* Button */
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    /* Footer */
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .social-links {
+      margin: 14px 0;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .social-links a {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: var(--gold);
+    }
+
+    footer p {
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 14px; }
+      section { padding: 24px; }
+      .page-hero { padding: 30px 20px; }
+      .subsection-grid { grid-template-columns: 1fr; }
+      .books-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 10px 14px; }
+      .site-title { font-size: 1.1rem; }
+      section h2 { font-size: 1.3rem; }
+      .books-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" />
+      <h1><span class="site-title">KARMA FX-T</span></h1>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <nav class="side-menu" id="sidebar-menu">
+    <div style="padding-bottom: 20px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Trading</h4>
+      <a href="forex.html"><i class="fas fa-chart-line"></i> Forex Markets</a>
+      <a href="bot.html"><i class="fas fa-robot"></i> Trading Bot</a>
+      <a href="platform.html"><i class="fas fa-layer-group"></i> Trading Platform</a>
+      <a href="platform-features.html"><i class="fas fa-star"></i> Platform Features</a>
+      <a href="platform-tools.html"><i class="fas fa-wrench"></i> Trading Tools</a>
+      <a href="analysis.html"><i class="fas fa-chart-bar"></i> Market Analysis</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Education</h4>
+      <a href="education.html" class="active"><i class="fas fa-book-open"></i> Education Center</a>
+      <a href="education-basics.html"><i class="fas fa-seedling"></i> Trading Basics</a>
+      <a href="education-advanced.html"><i class="fas fa-rocket"></i> Advanced Strategies</a>
+      <a href="education-mentorship.html"><i class="fas fa-users"></i> Mentorship Program</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Community</h4>
+      <a href="community.html"><i class="fas fa-comments"></i> Community</a>
+    </div>
+
+    <div style="padding: 20px 0;">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Premium</h4>
+      <a href="luxury.html"><i class="fas fa-gem"></i> KARMA Premium</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="page-hero">
+      <h1><i class="fas fa-graduation-cap"></i> Education Center</h1>
+      <p>
+        Master the art and science of trading with our comprehensive education platform. From foundational concepts to advanced strategies, 
+        learn from industry experts and access curated trading books from the world's best authors.
+      </p>
+    </section>
+
+    <!-- Subsection Navigation -->
+    <section>
+      <h2><i class="fas fa-book"></i> Learning Paths</h2>
+      <div class="subsection-grid">
+        <div class="subsection-card" onclick="location.href='education-basics.html';">
+          <i class="fas fa-seedling"></i>
+          <h3>Trading Basics</h3>
+          <p>Start your trading journey with fundamental concepts, market mechanics, and essential trading principles.</p>
+          <span class="card-badge">Beginner</span>
+        </div>
+        <div class="subsection-card" onclick="location.href='education-advanced.html';">
+          <i class="fas fa-rocket"></i>
+          <h3>Advanced Strategies</h3>
+          <p>Master complex trading techniques, risk management, and professional-level strategic analysis.</p>
+          <span class="card-badge">Intermediate/Advanced</span>
+        </div>
+        <div class="subsection-card" onclick="location.href='education-mentorship.html';">
+          <i class="fas fa-users"></i>
+          <h3>Mentorship Program</h3>
+          <p>Learn directly from experienced traders through personalized coaching and real-world trading insights.</p>
+          <span class="card-badge">Professional</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Learn With Us -->
+    <section>
+      <h2><i class="fas fa-lightbulb"></i> Why Learn With KARMA FX-T?</h2>
+      <div class="features-grid">
+        <div class="feature-box">
+          <i class="fas fa-chart-line"></i>
+          <h4>Real-Time Markets</h4>
+          <p>Practice with live market data and execute trades in real-time conditions while learning.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-brain"></i>
+          <h4>Expert Mentors</h4>
+          <p>Get guidance from professional traders with 10+ years of institutional experience.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-book"></i>
+          <h4>Curated Resources</h4>
+          <p>Access hand-picked trading books, research papers, and exclusive market analysis.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-trophy"></i>
+          <h4>Practical Challenges</h4>
+          <p>Participate in trading competitions and earn certificates as you progress.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-users"></i>
+          <h4>Community Support</h4>
+          <p>Connect with thousands of traders, share strategies, and grow together.</p>
+        </div>
+        <div class="feature-box">
+          <i class="fas fa-lock"></i>
+          <h4>Secure Learning</h4>
+          <p>Learn at your own pace with secure, encrypted access to all educational materials.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recommended Trading Books -->
+    <section>
+      <h2><i class="fas fa-library"></i> Recommended Trading Books</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 30px;">
+        Expand your knowledge with industry-leading books on forex trading, cryptocurrency, finance, and risk management.
+      </p>
+      <div class="books-grid">
+        <div class="book-card">
+          <div class="book-icon">📖</div>
+          <div class="book-title">A Random Walk Down Wall Street</div>
+          <div class="book-author">Burton G. Malkiel</div>
+          <div class="book-desc">Comprehensive guide to investment theory and market behavior analysis.</div>
+          <span class="book-tag">Finance Theory</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📕</div>
+          <div class="book-title">Market Wizards</div>
+          <div class="book-author">Jack D. Schwager</div>
+          <div class="book-desc">Interview-based insights from the world's most successful traders and investors.</div>
+          <span class="book-tag">Trading Psychology</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📗</div>
+          <div class="book-title">Technical Analysis of the Financial Markets</div>
+          <div class="book-author">John J. Murphy</div>
+          <div class="book-desc">The definitive guide to chart patterns, indicators, and technical trading strategies.</div>
+          <span class="book-tag">Technical Analysis</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📙</div>
+          <div class="book-title">Currency Trading for Dummies</div>
+          <div class="book-author">Brian Dolan</div>
+          <div class="book-desc">Beginner-friendly introduction to forex markets, pairs, and trading mechanics.</div>
+          <span class="book-tag">Forex Basics</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📔</div>
+          <div class="book-title">Naked Economics</div>
+          <div class="book-author">Charles Wheelan</div>
+          <div class="book-desc">Economic principles explained simply for traders and market participants.</div>
+          <span class="book-tag">Economics</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📓</div>
+          <div class="book-title">The Intelligent Investor</div>
+          <div class="book-author">Benjamin Graham</div>
+          <div class="book-desc">Classic investment philosophy and value investing principles from the master.</div>
+          <span class="book-tag">Investment Strategy</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📕</div>
+          <div class="book-title">Fooled by Randomness</div>
+          <div class="book-author">Nassim Nicholas Taleb</div>
+          <div class="book-desc">Risk management and understanding randomness in financial markets.</div>
+          <span class="book-tag">Risk Management</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📗</div>
+          <div class="book-title">The Bitcoin Standard</div>
+          <div class="book-author">Saifedean Ammous</div>
+          <div class="book-desc">Deep dive into cryptocurrency economics and blockchain technology fundamentals.</div>
+          <span class="book-tag">Cryptocurrency</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📙</div>
+          <div class="book-title">Mastering the Market Cycle</div>
+          <div class="book-author">Howard Marks</div>
+          <div class="book-desc">Understanding market cycles and macro trends for strategic trading decisions.</div>
+          <span class="book-tag">Market Analysis</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📔</div>
+          <div class="book-title">The New Market Wizards</div>
+          <div class="book-author">Jack D. Schwager</div>
+          <div class="book-desc">Updated interviews with modern trading legends and their proven systems.</div>
+          <span class="book-tag">Trading Systems</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📓</div>
+          <div class="book-title">Cryptoassets</div>
+          <div class="book-author">Chris Burniske & Jack Tatar</div>
+          <div class="book-desc">Investment guide to digital currencies and blockchain-based assets.</div>
+          <span class="book-tag">Digital Assets</span>
+        </div>
+
+        <div class="book-card">
+          <div class="book-icon">📕</div>
+          <div class="book-title">Trading in the Zone</div>
+          <div class="book-author">Mark Douglas</div>
+          <div class="book-desc">Master trading psychology, discipline, and the mental game of successful trading.</div>
+          <span class="book-tag">Psychology</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section style="background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 100, 0, 0.08)); text-align: center;">
+      <h2 style="justify-content: center;"><i class="fas fa-rocket"></i> Ready to Start Learning?</h2>
+      <p style="text-align: center; font-size: 1.05rem; margin-bottom: 24px; color: var(--text-secondary);">
+        Choose your learning path and begin your journey to trading mastery today.
+      </p>
+      <a href="education-basics.html" class="btn-primary">Start Trading Basics</a>
+      <a href="education-advanced.html" class="btn-primary" style="margin-left: 10px;">View Advanced Strategies</a>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 KARMA FX-T. All rights reserved. | Education Center</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+      <p>Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a> | Learn Trading Since 2025</p>
+    </div>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sideMenu = document.getElementById('sidebar-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      const openMenu = () => {
+        sideMenu?.classList.add('open');
+        menuOverlay?.classList.add('open');
+      };
+
+      const closeMenu = () => {
+        sideMenu?.classList.remove('open');
+        menuOverlay?.classList.remove('open');
+      };
+
+      menuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sideMenu?.classList.contains('open') ? closeMenu() : openMenu();
+      });
+
+      menuOverlay?.addEventListener('click', closeMenu);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      sideMenu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+    });
+  </script>
+  <script src="inc-side-menu.js"></script>
+</body>
+</html>

@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Products — Karma Trade Portfolio</title>
+  <meta name="description" content="Products: Karma FX Core, Macro Commodities, Crypto Alpha — institutional-grade execution, risk and data products." />
+  <meta name="theme-color" content="#041026">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+
+  <!-- Self-contained professional styles to ensure page always renders correctly -->
+  <style>
+    :root{
+      --bg-0:#041026;
+      --bg-1:#071a2a;
+      --card: rgba(18,24,34,0.94);
+      --muted:#9fb6bf;
+      --accent:#00ffd0;
+      --accent-2:#00aaff;
+      --gold:#FFD700;
+      --glass: rgba(12,18,28,0.62);
+      --glass-border: 1px solid rgba(255,255,255,0.04);
+      --radius:12px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.55);
+      --max-w:1200px;
+      --gap:18px;
+      color-scheme: dark;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg-0),var(--bg-1));color:#eaf6f8;-webkit-font-smoothing:antialiased}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:var(--max-w);margin:24px auto;padding:20px}
+
+    /* Header */
+    header.header{display:flex;align-items:center;justify-content:space-between;padding:14px;background:var(--glass);border-radius:12px;border:var(--glass-border);box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .logo{width:56px;height:56px;border-radius:10px;border:2px solid var(--gold);background:#081823;display:flex;align-items:center;justify-content:center;font-family:Orbitron;color:var(--gold);font-weight:800}
+    .brand .meta .title{font-family:Orbitron;color:var(--gold);font-size:1.05rem}
+    .brand .meta .tag{color:var(--muted);font-size:0.9rem}
+    nav.main-nav{display:flex;gap:12px;align-items:center}
+
+    .btn{border:0;border-radius:10px;padding:8px 12px;font-weight:700;cursor:pointer;background:transparent;color:inherit}
+    .btn-primary{background:var(--gold);color:#081226}
+    .btn-ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#eaf6f8}
+
+    /* Hero */
+    .hero{display:flex;gap:20px;align-items:flex-start;margin-top:20px}
+    .hero-card{flex:1;padding:26px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:var(--glass-border);box-shadow:var(--shadow)}
+    .hero-card h1{margin:0;font-size:2rem;color:var(--gold)}
+    .hero-card p.lead{margin-top:12px;color:var(--muted);font-size:1.02rem;max-width:70%}
+    .hero-actions{margin-top:18px;display:flex;gap:12px;flex-wrap:wrap}
+
+    /* Product feature grid */
+    .products-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .product{padding:20px;border-radius:12px;background:var(--card);border:var(--glass-border);box-shadow:var(--shadow);transition:transform .18s,box-shadow .18s}
+    .product:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+    .product .head{display:flex;align-items:center;gap:12px}
+    .product .icon{width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#041226;font-weight:800;font-family:Orbitron}
+    .product h3{margin:10px 0 6px 0}
+    .product p{margin:0;color:var(--muted)}
+
+    .product .features{margin-top:12px;display:flex;flex-direction:column;gap:8px}
+    .feature-row{display:flex;justify-content:space-between;gap:10px;align-items:center}
+
+    /* Integrations / Tech */
+    .integrations{margin-top:20px;padding:16px;border-radius:12px;background:linear-gradient(120deg,#071a24,#061527);border:1px solid rgba(255,255,255,0.03)}
+    .logos{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+
+    /* Pricing / CTA */
+    .pricing{display:flex;gap:12px;margin-top:22px;flex-wrap:wrap}
+    .plan{flex:1;min-width:220px;padding:16px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.02);text-align:center}
+    .plan .price{font-weight:800;font-size:1.1rem;margin-top:8px;color:var(--gold)}
+
+    /* Deep-dive sections */
+    .deep{margin-top:26px;display:grid;grid-template-columns:1fr 360px;gap:18px}
+    .deep .doc{padding:18px;border-radius:12px;background:var(--card);border:var(--glass-border);box-shadow:var(--shadow)}
+    .deep .aside{padding:16px;border-radius:12px;background:linear-gradient(120deg,#071b2a,#0a2340);color:#eaf6f8}
+
+    /* FAQ */
+    .faq{margin-top:22px}
+    .faq-item{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);margin-bottom:8px}
+
+    footer.site-footer{margin-top:28px;color:var(--muted);text-align:center;padding:12px}
+
+    /* Responsive */
+    @media (max-width:1060px){
+      .products-grid{grid-template-columns:1fr}
+      .hero-card p.lead{max-width:100%}
+      .deep{grid-template-columns:1fr}
+    }
+
+    /* Utility */
+    .muted{color:var(--muted)}
+    .strong{font-weight:800}
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <header class="header" role="banner" aria-label="Karma header">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">KT</div>
+        <div class="meta">
+          <div class="title">Karma Trade Portfolio</div>
+          <div class="tag">Products • Execution • Risk • Data</div>
+        </div>
+      </div>
+
+      <nav class="main-nav" role="navigation" aria-label="Primary">
+        <a class="btn btn-ghost" href="index.html">Overview</a>
+        <a class="btn btn-ghost" href="solution.html">Solutions</a>
+        <a class="btn btn-primary" href="#contact">Contact Sales</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="products-title">
+      <div class="hero-card" role="region">
+        <h1 id="products-title">Products built for institutional trading teams</h1>
+        <p class="lead">Modular products for execution, portfolio orchestration, risk and research — integrate the pieces you need and keep the rest. Designed for low latency execution, audit-ready reporting, and scalable research workflows.</p>
+
+        <div class="hero-actions">
+          <a class="btn btn-primary" href="#plans">Get pricing</a>
+          <a class="btn btn-ghost" href="#integrations">Integrations</a>
+          <a class="btn btn-ghost" href="#deepdive">Deep dive</a>
+        </div>
+
+        <!-- Product overview grid -->
+        <div class="products-grid" aria-hidden="false">
+          <article class="product" aria-labelledby="prod-fx">
+            <div class="head">
+              <div class="icon">FX</div>
+              <div>
+                <h3 id="prod-fx">Karma FX Core</h3>
+                <p class="muted">Enterprise FX engine: multi-bank connectivity, algos, and centralized hedging controls.</p>
+              </div>
+            </div>
+            <div class="features">
+              <div class="feature-row"><div class="muted">Connectivity</div><div class="strong">Multi-bank, Swap providers</div></div>
+              <div class="feature-row"><div class="muted">Algos</div><div class="strong">TWAP, VWAP, Smart routing</div></div>
+              <div class="feature-row"><div class="muted">Compliance</div><div class="strong">Pre-trade limits, audit logs</div></div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px">
+              <button class="btn btn-primary" onclick="openContact('Karma FX Core')">Request demo</button>
+              <button class="btn btn-ghost" onclick="openDocs('fx')">Docs</button>
+            </div>
+          </article>
+
+          <article class="product" aria-labelledby="prod-commod">
+            <div class="head">
+              <div class="icon">CMD</div>
+              <div>
+                <h3 id="prod-commod">Macro Commodities</h3>
+                <p class="muted">Futures aggregation, scenario testing and physical settlement workflows for energy & metals.</p>
+              </div>
+            </div>
+            <div class="features">
+              <div class="feature-row"><div class="muted">Aggregation</div><div class="strong">Futures & OTC</div></div>
+              <div class="feature-row"><div class="muted">Risk</div><div class="strong">Regime-aware overlays</div></div>
+              <div class="feature-row"><div class="muted">Settle</div><div class="strong">Physical & cash settlement</div></div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px">
+              <button class="btn btn-primary" onclick="openContact('Macro Commodities')">Request demo</button>
+              <button class="btn btn-ghost" onclick="openDocs('commod')">Docs</button>
+            </div>
+          </article>
+
+          <article class="product" aria-labelledby="prod-crypto">
+            <div class="head">
+              <div class="icon">CRY</div>
+              <div>
+                <h3 id="prod-crypto">Crypto Alpha</h3>
+                <p class="muted">Institutional custody integrations, custody-agnostic trading, and prime broker access.</p>
+              </div>
+            </div>
+            <div class="features">
+              <div class="feature-row"><div class="muted">Custody</div><div class="strong">Multi-custodian support</div></div>
+              <div class="feature-row"><div class="muted">Execution</div><div class="strong">OTC, spot, derivatives</div></div>
+              <div class="feature-row"><div class="muted">Analytics</div><div class="strong">On-chain & market metrics</div></div>
+            </div>
+            <div style="margin-top:14px;display:flex;gap:8px">
+              <button class="btn btn-primary" onclick="openContact('Crypto Alpha')">Request demo</button>
+              <button class="btn btn-ghost" onclick="openDocs('crypto')">Docs</button>
+            </div>
+          </article>
+        </div>
+      </div>
+
+      <aside style="width:360px" aria-label="product-elevator">
+        <div class="card" role="complementary">
+          <h3 style="margin:0;color:var(--gold)">Why Karma</h3>
+          <p class="muted" style="margin-top:8px">Enterprise-grade SLAs, audit trails, and dedicated onboarding. Deploy as white-label, SaaS, or private-cloud depending on compliance needs.</p>
+
+          <div class="integrations" style="margin-top:12px">
+            <div style="font-size:0.95rem;color:var(--muted);margin-bottom:8px">Pre-built integrations</div>
+            <div class="logos">
+              <div class="pill" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px">FIX</div>
+              <div class="pill" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px">ODBC</div>
+              <div class="pill" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px">SFTP</div>
+              <div class="pill" style="background:transparent;border:1px solid rgba(255,255,255,0.03);padding:8px;border-radius:8px">REST</div>
+            </div>
+
+            <div style="margin-top:12px">
+              <a class="btn btn-primary" href="#plans">View plans</a>
+              <a class="btn btn-ghost" style="margin-left:8px" href="#integrations">All integrations</a>
+            </div>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Integrations / Tech -->
+    <section id="integrations" style="margin-top:22px">
+      <div class="deep">
+        <div class="doc">
+          <h2 style="margin:0;color:var(--gold);font-family:Orbitron">Integrations & architecture</h2>
+          <p class="muted" style="margin-top:8px">Designed to plug into enterprise operations: persistent message bus, scalable ingest, stateless execution workers and SLA-driven routing for execution leg placement.</p>
+
+          <h4 style="margin-top:14px">Key capabilities</h4>
+          <ul style="color:var(--muted)">
+            <li>High-throughput ingest with backpressure and durable queues</li>
+            <li>Execution engine with pre-trade risk gating and order lifecycles</li>
+            <li>Audit trail & export: per-trade metadata, custody reconciliation</li>
+            <li>Role-based access, SSO & secure key management</li>
+          </ul>
+
+          <h4 style="margin-top:14px">Integrations</h4>
+          <ul style="color:var(--muted)">
+            <li>Multi-bank FX gateways (FIX / API)</li>
+            <li>Exchange FIX / REST for futures & crypto</li>
+            <li>Market data feeds (enterprise & consolidated)</li>
+            <li>Custodians & prime brokers (API connectors)</li>
+          </ul>
+        </div>
+
+        <aside class="aside">
+          <h4 style="margin:0;color:var(--gold)">Deployment options</h4>
+          <div class="muted" style="margin-top:8px">SaaS, private cloud, or on-premises with dedicated onboarding and optional managed services.</div>
+
+          <div style="margin-top:12px">
+            <div style="margin-bottom:8px"><strong>Security</strong> — SOC-ready, encryption at rest & transit, RBAC</div>
+            <div style="margin-bottom:8px"><strong>Observability</strong> — Prometheus, ELK, tracing</div>
+            <div><strong>SLAs</strong> — 99.9% platform availability (enterprise)</div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="plans" style="margin-top:22px">
+      <h2 style="margin:0;color:var(--gold);font-family:Orbitron">Pricing & plans</h2>
+      <div class="pricing">
+        <div class="plan">
+          <h4>Institutional</h4>
+          <div class="price">Custom</div>
+          <div class="muted" style="margin-top:8px">White-label, dedicated support, SLAs, full API & connectors</div>
+          <div style="margin-top:12px"><button class="btn btn-primary" onclick="openContact('Institutional')">Contact Sales</button></div>
+        </div>
+
+        <div class="plan">
+          <h4>Professional</h4>
+          <div class="price" style="color:#90ee90">$2,500 / mo</div>
+          <div class="muted" style="margin-top:8px">Realtime data, execution algos, analytics</div>
+          <div style="margin-top:12px"><button class="btn btn-ghost" onclick="openContact('Professional')">Request Demo</button></div>
+        </div>
+
+        <div class="plan">
+          <h4>Research</h4>
+          <div class="price" style="color:#a9eaff">$750 / mo</div>
+          <div class="muted" style="margin-top:8px">Data feeds, notebooks, and backtest environments</div>
+          <div style="margin-top:12px"><button class="btn btn-ghost" onclick="openContact('Research')">Start Trial</button></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Deep dive / resources -->
+    <section id="deepdive" style="margin-top:22px">
+      <h2 style="margin:0;color:var(--gold);font-family:Orbitron">Deep dive & resources</h2>
+      <div style="margin-top:12px;display:grid;grid-template-columns:repeat(3,1fr);gap:12px">
+        <div class="card product">
+          <h4 style="margin:0">Docs & API</h4>
+          <p class="muted" style="margin-top:8px">Complete API docs, connector guides and sample code for rapid integration.</p>
+          <div style="margin-top:10px"><a class="btn btn-ghost" href="#">Open docs</a></div>
+        </div>
+        <div class="card product">
+          <h4 style="margin:0">Security whitepaper</h4>
+          <p class="muted" style="margin-top:8px">Controls, encryption, and compliance architecture for enterprise users.</p>
+          <div style="margin-top:10px"><a class="btn btn-ghost" href="#">Download</a></div>
+        </div>
+        <div class="card product">
+          <h4 style="margin:0">Integration playbook</h4>
+          <p class="muted" style="margin-top:8px">A practical checklist to integrate Karma into existing trading operations.</p>
+          <div style="margin-top:10px"><a class="btn btn-ghost" href="#">Download</a></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="faq" aria-labelledby="faq-title">
+      <h2 id="faq-title" style="margin:0;color:var(--gold);font-family:Orbitron">Frequently asked</h2>
+
+      <div class="faq-item">
+        <strong>How long does onboarding take?</strong>
+        <div class="muted" style="margin-top:6px">Typical institutional onboarding with connectivity and testing takes 6–10 weeks depending on scope.</div>
+      </div>
+
+      <div class="faq-item">
+        <strong>Can we host on-premises?</strong>
+        <div class="muted" style="margin-top:6px">Yes. We support private-cloud and on-premise deployments with managed services and additional compliance controls.</div>
+      </div>
+
+      <div class="faq-item">
+        <strong>Do you provide SLAs?</strong>
+        <div class="muted" style="margin-top:6px">Enterprise plans include SLAs and a dedicated support channel; SLAs are part of the contract negotiation for institutional customers.</div>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" style="margin-top:22px">
+      <div style="display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap">
+        <div>
+          <h3 style="margin:0">Talk to sales</h3>
+          <div class="muted" style="margin-top:8px">Request a demo, pilot or custom integration plan — our enterprise team will respond promptly.</div>
+        </div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <a class="btn btn-ghost" href="mailto:sales@karmatrade.com">Email Sales</a>
+          <a class="btn btn-primary" href="#contact-form">Request demo</a>
+        </div>
+      </div>
+
+      <!-- Hidden anchor form target -->
+      <div id="contact-form" style="margin-top:12px;display:none">
+        <form onsubmit="event.preventDefault();alert('Thanks — we will contact you shortly.');this.reset();">
+          <input name="name" placeholder="Full name" required />
+          <input name="company" placeholder="Company" />
+          <input name="email" type="email" placeholder="Email" required />
+          <textarea name="message" placeholder="Tell us about your use case" rows="4"></textarea>
+          <div style="margin-top:8px"><button class="btn btn-primary" type="submit">Request demo</button></div>
+        </form>
+      </div>
+    </section>
+
+    <footer class="site-footer">
+      © <span id="year"></span> Karma Trade Portfolio — Products • Contact: <a href="mailto:sales@karmatrade.com">sales@karmatrade.com</a>
+    </footer>
+  </div>
+
+  <!-- Minimal JS for interactivity (contact modal shortcuts, docs routing stub) -->
+  <script>
+    (function(){
+      'use strict';
+      document.getElementById('year').textContent = new Date().getFullYear();
+
+      // Lightweight helpers
+      window.openContact = function(product){
+        // In production: open a modal or route to contact flow. Here show quick UX.
+        const email = 'sales@karmatrade.com';
+        const subject = encodeURIComponent('Demo request: ' + (product || 'Karma Product'));
+        const body = encodeURIComponent('Hello,\n\nI would like to request a demo / pilot for: ' + (product || '') + '\n\nCompany:\nContact:\n\nThanks,\n');
+        // open mail client
+        window.location.href = 'mailto:' + email + '?subject=' + subject + '&body=' + body;
+      };
+
+      window.openDocs = function(slug){
+        // stub: in production route to real docs
+        alert('Open docs for: ' + slug + '. In production this links to full developer documentation.');
+      };
+
+      // keyboard accessibility: allow Enter to activate doc buttons
+      document.addEventListener('keydown', function(e){
+        if(e.key === 'Escape'){
+          // potential modal close hooks
+        }
+      });
+    })();
+  </script>
+  <script src="inc-side-menu.js"></script>
+</body>
+</html>

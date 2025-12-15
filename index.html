@@ -1,0 +1,1586 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>KARMA FX-T | Institutional Forex & Multi-Asset Trading Platform</title>
+  <meta name="description" content="KARMA FX-T — Enterprise-grade portfolio management, FX trading, commodity strategies and institutional solutions with real-time data and compliance-ready reporting." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <script src="https://s3.tradingview.com/tv.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    :root{
+      --bg-0:#041026;
+      --bg-1:#071a2a;
+      --card: rgba(18,24,34,0.86);
+      --muted:#99b0bd;
+      --accent:#00ffd0;
+      --accent-2:#00aaff;
+      --gold:#FFD700;
+      --glass: rgba(12,18,28,0.62);
+      --glass-border: 1px solid rgba(255,255,255,0.03);
+      --radius:12px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg-0),var(--bg-1));font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eaf6f8}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1200px;margin:20px auto;padding:18px}
+
+    /* Header */
+    header.app-header{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--glass);border-radius:12px;border:var(--glass-border);box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-logo{width:56px;height:56px;border-radius:10px;border:2px solid var(--gold);background:#091223;display:flex;align-items:center;justify-content:center;object-fit:contain;flex-shrink:0}
+    .brand .title{font-family:Orbitron;font-size:1.05rem;color:var(--gold)}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{color:#cfeef3;font-weight:600}
+    .btn-cta{background:var(--gold);color:#081226;padding:8px 12px;border-radius:8px;font-weight:800;border:0;cursor:pointer;transition:all 0.2s}
+    .btn-cta:hover{background:#ffe400;transform:translateY(-2px)}
+    
+    /* Auth header section */
+    .auth-section{display:flex;gap:12px;align-items:center}
+    .user-badge{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(255,215,0,0.08);border-radius:8px;border:1px solid rgba(255,215,0,0.2);color:#cfeef3}
+    .user-badge .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;color:#041026}
+    .dropdown-menu{position:absolute;top:100%;right:0;background:var(--card);border-radius:8px;border:var(--glass-border);min-width:200px;box-shadow:var(--shadow);z-index:1000;display:none;margin-top:8px}
+    .dropdown-menu.active{display:block}
+    .dropdown-menu a,.dropdown-menu button{display:block;width:100%;padding:10px 14px;border:none;background:none;color:#cfeef3;text-align:left;cursor:pointer;transition:all 0.2s;border-bottom:1px solid rgba(255,255,255,0.05)}
+    .dropdown-menu a:last-child,.dropdown-menu button:last-child{border-bottom:none}
+    .dropdown-menu a:hover,.dropdown-menu button:hover{background:rgba(255,215,0,0.1);color:var(--gold)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:18px}
+    .hero-card{padding:22px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:var(--glass-border);box-shadow:var(--shadow)}
+    .hero h1{margin:0;font-size:2.1rem;color:var(--gold)}
+    .lead{color:var(--muted);margin-top:10px;font-size:1rem}
+    .actions{margin-top:16px;display:flex;gap:12px}
+    .actions .btn{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--gold);color:#081226}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#eaf6f8}
+
+    .kpis{display:flex;gap:10px;margin-top:18px}
+    .kpi{flex:1;padding:12px;border-radius:10px;background:rgba(0,0,0,0.14);border:1px solid rgba(255,255,255,0.02);text-align:center}
+    .kpi .label{color:var(--muted);font-size:0.86rem}
+    .kpi .value{font-size:1.2rem;font-weight:800;color:var(--gold);margin-top:6px}
+
+    .snapshot{padding:16px;border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+    .snapshot .muted{color:var(--muted);font-size:0.92rem}
+
+    /* Layout */
+    .market-grid{display:grid;grid-template-columns:1fr 340px;gap:18px;margin-top:18px}
+    @media (max-width:1060px){ .hero{grid-template-columns:1fr} .market-grid{grid-template-columns:1fr} .hero .snapshot{order:2} }
+
+    /* Live table card */
+    .card{background:var(--card);padding:14px;border-radius:12px;border:var(--glass-border);box-shadow:var(--shadow)}
+    .table-wrap{overflow:auto;margin-top:12px;border-radius:8px}
+    table{width:100%;border-collapse:collapse;color:#e6f7f8;font-size:0.95rem}
+    thead th{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#011;padding:10px;text-transform:uppercase;font-weight:800}
+    td{padding:10px;text-align:center;border-bottom:1px solid rgba(255,255,255,0.03)}
+    .pair{font-weight:700;color:#cfeeff}
+    .up{color:#90ee90}
+    .down{color:#ff8b8b}
+
+    .panel-row{display:flex;gap:12px;margin-top:12px;align-items:flex-start}
+    .tv-widget{flex:1;min-height:320px;border-radius:8px;overflow:hidden}
+    .perf-widget{width:260px;min-height:240px;display:flex;flex-direction:column}
+    .perf-widget canvas{flex:1;max-height:160px}
+
+    .assets{display:flex;gap:12px;margin-top:16px;flex-wrap:wrap}
+    .asset-card{width:170px;padding:12px;border-radius:10px;background:linear-gradient(120deg,#082033,#071a2b);text-align:center}
+    .asset-card .name{color:#a9eaff;font-weight:700}
+    .asset-card .price{font-weight:800;margin-top:8px}
+
+    /* Extra sections */
+    .section{margin-top:26px}
+    .section h2{margin:0 0 12px 0;color:var(--gold);font-family:Orbitron}
+    .features-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .feature{padding:14px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02)}
+
+    .products{display:flex;gap:12px;flex-wrap:wrap}
+    .product-card{flex:1;min-width:220px;padding:14px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.02)}
+
+    .case-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+    .profile{padding:12px;border-radius:10px;background:linear-gradient(90deg,#071b2a,#0a2340);text-align:center}
+
+    .pricing-grid{display:flex;gap:12px;flex-wrap:wrap}
+    .plan{flex:1;min-width:220px;padding:16px;border-radius:10px;background:linear-gradient(180deg,rgba(255,255,255,0.02),transparent);border:1px solid rgba(255,255,255,0.02);text-align:center}
+
+    .contact-form{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+    .contact-form input,.contact-form textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:#eaf6f8}
+
+    /* News Items */
+    .news-item{padding:12px;border-bottom:1px solid rgba(255,255,255,0.05);cursor:pointer;transition:background .2s}
+    .news-item:hover{background:rgba(0,255,208,0.04)}
+    .news-item:last-child{border-bottom:none}
+    .news-item a{color:#00ffd0;text-decoration:none;word-break:break-word}
+    .news-item a:hover{text-decoration:underline}
+
+    footer{margin-top:26px;color:var(--muted);text-align:center;padding:18px}
+
+    /* responsive */
+    @media (max-width:900px){
+      .features-grid,.case-grid,.team-grid{grid-template-columns:1fr}
+      .features-grid .feature,.case-grid .case,.team-grid .profile{margin-bottom:8px}
+    }
+
+    /* flash animations */
+    @keyframes flashGreen { from{background:rgba(0,255,153,0.18)} to{background:transparent} }
+    @keyframes flashRed { from{background:rgba(255,70,70,0.18)} to{background:transparent} }
+    .flash-up{animation:flashGreen .7s ease}
+    .flash-down{animation:flashRed .7s ease}
+  </style>
+</head>
+<body>
+  <div class="container" id="top">
+    <!-- Header -->
+    <header class="app-header" role="banner" aria-label="Karma Trade Portal header">
+      <div class="brand">
+        <img src="images/karma-logo.jpg" alt="KARMA FX-T Logo" class="brand-logo" />
+        <div>
+          <div class="title">KARMA FX-T</div>
+          <div style="color:var(--muted);font-size:0.9rem">Institutional trading • Multi-asset solutions</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Top navigation menu">
+        <a href="solution.html" title="View Solutions">Solutions</a>
+        <a href="product.html" title="View Products">Products</a>
+        
+        <!-- Auth section -->
+        <div id="authContainer" class="auth-section">
+          <!-- Not logged in view -->
+          <div id="notLoggedIn" style="display:flex;gap:12px;align-items:center">
+            <a href="login.html" class="btn-cta" title="Sign in">Sign In</a>
+            <button class="btn-cta" id="openAccountBtn" aria-label="Open Account">Open Account</button>
+          </div>
+          
+          <!-- Logged in view -->
+          <div id="loggedInView" style="display:none;position:relative">
+            <button id="userMenuBtn" class="user-badge" aria-label="User menu">
+              <div class="avatar" id="userInitial">U</div>
+              <span id="userName">Account</span>
+              <i class="fas fa-chevron-down"></i>
+            </button>
+            <div id="userDropdown" class="dropdown-menu">
+              <a href="dashboard.html" class="dropdown-menu-item"><i class="fas fa-chart-line"></i> Dashboard</a>
+              <a href="portfolio.html" class="dropdown-menu-item"><i class="fas fa-briefcase"></i> Portfolio</a>
+              <a href="settings.html" class="dropdown-menu-item"><i class="fas fa-cog"></i> Settings</a>
+              <button id="logoutBtn" class="dropdown-menu-item"><i class="fas fa-sign-out-alt"></i> Sign Out</button>
+            </div>
+          </div>
+        </div>
+      </nav>
+    </header>
+
+    <!-- HERO -->
+    <section class="hero" aria-labelledby="hero-heading">
+      <div class="hero-card">
+        <h1 id="hero-heading">Precision. Insight. Performance.</h1>
+        <p class="lead">Institutional-grade portfolio & risk management for FX, commodities and alternatives — live data, real trading accounts, and compliance-ready reporting.</p>
+
+        <div class="actions" role="group" aria-label="hero actions">
+          <button class="btn primary" id="openAccountBtn2" data-action="open-account">Open Live Account</button>
+          <button class="btn ghost" id="requestDemoBtn" data-action="request-demo">Request Free Demo</button>
+          <button class="btn ghost" id="startTrialBtn" data-action="start-trial">Start Trial</button>
+        </div>
+
+        <div class="kpis" aria-hidden="false">
+          <div class="kpi"><div class="label">Live Accounts</div><div class="value" id="liveAccounts">--</div></div>
+          <div class="kpi"><div class="label">Assets Under Management</div><div class="value" id="aum">$128M</div></div>
+          <div class="kpi"><div class="label">Avg. Return</div><div class="value" id="avgReturn">+10.6%</div></div>
+        </div>
+
+        <div style="margin-top:18px" class="muted">White-glove onboarding • Audit-ready reporting • Multi-venue execution</div>
+      </div>
+
+      <aside class="snapshot">
+        <h3 style="margin:0;color:var(--gold)"><i class="fas fa-user-circle"></i> Your Portfolio</h3>
+        <div id="portfolioSnapshot" style="margin-top:12px">
+          <div style="display:flex;justify-content:space-between">
+            <div><div class="muted">Status</div><div style="font-weight:800" id="accountStatus">Not Logged In</div></div>
+            <div><div class="muted">Equity</div><div style="font-weight:800;color:var(--gold)" id="portfolioEquity">-</div></div>
+          </div>
+          <div style="margin-top:12px" class="muted">Login to view your portfolio</div>
+        </div>
+        <div id="portfolioSnapshotLogged" style="margin-top:12px;display:none">
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+            <div><div class="muted">Total Equity</div><div style="font-weight:800;font-size:1.1rem;color:var(--gold)" id="totalEquity">$0</div></div>
+          </div>
+          <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+            <div><div class="muted">Daily P&L</div><div style="font-weight:800;color:#90ee90" id="dailyPnL">$0</div></div>
+            <div><div class="muted">Return %</div><div style="font-weight:800;color:#90ee90" id="returnPct">0%</div></div>
+          </div>
+          <div style="margin-top:12px">
+            <button class="btn primary" style="width:100%" id="viewPortfolioBtnSidebar">View Full Portfolio</button>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- MARKET GRID -->
+    <div class="market-grid" role="main" aria-label="Market and sidebar">
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:center">
+          <h3 style="margin:0">Live Market Rates</h3>
+          <div style="display:flex;gap:8px;align-items:center">
+            <select id="chartSymbol" aria-label="Choose chart symbol">
+              <option>EURUSD</option><option>GBPUSD</option><option>USDJPY</option><option>XAUUSD</option><option>BTCUSD</option>
+            </select>
+            <button id="loadChart" class="btn ghost" title="Load TradingView chart">Load Chart</button>
+          </div>
+        </div>
+
+        <div class="table-wrap" aria-live="polite">
+          <table id="marketTable" role="table" aria-label="Live Market Table">
+            <thead>
+              <tr><th scope="col">Pair</th><th scope="col">Bid</th><th scope="col">Ask</th><th scope="col">Change</th><th scope="col">Time</th></tr>
+            </thead>
+            <tbody id="forexBody"><tr><td colspan="5">Loading live rates...</td></tr></tbody>
+          </table>
+        </div>
+
+        <div class="panel-row">
+          <div class="tv-widget card">
+            <div id="tv-chart" style="width:100%;height:100%"></div>
+          </div>
+
+          <div class="perf-widget card">
+            <h4 style="margin:0 0 8px 0">Portfolio Performance (30d)</h4>
+            <canvas id="perfChart" width="260" height="160"></canvas>
+            <div style="margin-top:8px" class="muted">Return: <strong id="perfReturn">--</strong></div>
+          </div>
+        </div>
+
+        <div style="margin-top:16px">
+          <h4 style="margin:0 0 8px 0">Assets Snapshot</h4>
+          <div class="assets" id="assetsRow"></div>
+        </div>
+      </div>
+
+      <aside class="card sidebar" aria-label="Sidebar">
+        <h3 style="margin-top:0">Market News</h3>
+        <div id="newsColumn" class="muted">Loading news...</div>
+
+        <div style="margin-top:14px">
+          <button class="btn primary" style="width:100%" id="viewPortfolioBtn"><i class="fas fa-chart-line"></i> My Portfolio</button>
+          <button class="btn ghost" style="width:100%;margin-top:8px" id="downloadReportBtn"><i class="fas fa-download"></i> Download Report</button>
+          <button class="btn ghost" style="width:100%;margin-top:8px" id="contactSalesBtn"><i class="fas fa-phone"></i> Contact Sales</button>
+          <button class="btn ghost" style="width:100%;margin-top:8px" id="requestDemoBtnSidebar"><i class="fas fa-mouse"></i> Request Demo</button>
+          <button class="btn ghost" style="width:100%;margin-top:8px" onclick="window.location.href='forex.html'"><i class="fas fa-chart-candlestick"></i> Forex Trading</button>
+        </div>
+      </aside>
+    </div>
+
+    <!-- SOLUTIONS & FEATURES -->
+    <section id="solutions" class="section">
+      <h2>Solutions</h2>
+      <p class="muted">End-to-end institutional solutions for active managers, asset allocators and proprietary trading groups.</p>
+
+      <div style="margin-top:12px" class="products" id="products">
+        <div class="product-card">
+          <h4 style="margin-top:0">Karma FX Core</h4>
+          <div class="muted">Active currency strategies, hedging tools, and liquidity management.</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Multi-bank connectivity</li>
+            <li>Execution algos & smart order routing</li>
+            <li>Risk limits & compliance gates</li>
+          </ul>
+        </div>
+        <div class="product-card">
+          <h4 style="margin-top:0">Macro Commodities</h4>
+          <div class="muted">Commodity strategies and tactical overlays across energy & metals.</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>Futures aggregation</li>
+            <li>Scenario & stress testing</li>
+            <li>Physical settlement support</li>
+          </ul>
+        </div>
+        <div class="product-card">
+          <h4 style="margin-top:0">Crypto Alpha</h4>
+          <div class="muted">Institutional-grade crypto strategies with custody & prime broker integrations.</div>
+          <ul style="margin-top:10px;color:var(--muted)">
+            <li>On-chain analytics</li>
+            <li>OTC liquidity access</li>
+            <li>Regulatory & custody support</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section id="research" class="section">
+      <h2>Platform Capabilities</h2>
+      <div class="features-grid" style="margin-top:12px">
+        <div class="feature">
+          <strong>Real-time market data</strong>
+          <div class="muted" style="margin-top:8px">Consolidated pricing, tick-level time series and custom tickers.</div>
+        </div>
+        <div class="feature">
+          <strong>Execution & algos</strong>
+          <div class="muted" style="margin-top:8px">Smart execution, TWAP / VWAP, and liquidity-aware algos.</div>
+        </div>
+        <div class="feature">
+          <strong>Risk & compliance</strong>
+          <div class="muted" style="margin-top:8px">Real-time P&L, VaR, exposure dashboards and audit logs.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CASE STUDIES -->
+    <section class="section">
+      <h2>Case Studies</h2>
+      <div class="case-grid" style="margin-top:12px">
+        <div class="card">
+          <strong>Macro fund — FX alpha</strong>
+          <div class="muted" style="margin-top:6px">Delivered 6% alpha after transaction costs through adaptive hedging strategies.</div>
+        </div>
+        <div class="card">
+          <strong>Energy allocator — commodity overlay</strong>
+          <div class="muted" style="margin-top:6px">Reduced portfolio volatility by 1.3% using dynamic commodity hedges.</div>
+        </div>
+        <div class="card">
+          <strong>Crypto manager — custody integration</strong>
+          <div class="muted" style="margin-top:6px">Onboarded institutional custody and OT C execution in 8 weeks.</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- COMPLIANCE & LEGAL -->
+    <section class="section">
+      <h2>Compliance & Audit</h2>
+      <div class="muted" style="margin-top:8px">Karma Trade Portfolio follows industry best practices: audit trails, role-based access, encrypted storage and SOC-ready reporting. We provide custom compliance exports, trade recon and third-party audit support.</div>
+    </section>
+
+    <!-- TEAM -->
+    <section id="team" class="section">
+      <h2>Leadership</h2>
+      <div class="team-grid" style="margin-top:12px">
+        <div class="profile">
+          <div style="font-weight:800">Ada Mensah</div>
+          <div class="muted" style="margin-top:6px">CEO • 15y trading & portfolio leadership</div>
+        </div>
+        <div class="profile">
+          <div style="font-weight:800">Daniel Okoye</div>
+          <div class="muted" style="margin-top:6px">Head of Quant • ex-hedge fund research</div>
+        </div>
+        <div class="profile">
+          <div style="font-weight:800">Lina Perez</div>
+          <div class="muted" style="margin-top:6px">Head of Product • large-scale platform builds</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PRICING -->
+    <section class="section">
+      <h2>Pricing & Plans</h2>
+      <div class="pricing-grid" style="margin-top:12px">
+        <div class="plan">
+          <h4>Institutional</h4>
+          <div class="muted">White-label, priority execution, dedicated support</div>
+          <div style="margin-top:10px;font-size:1.2rem;font-weight:800;color:var(--gold)">Custom</div>
+          <ul style="margin-top:8px;color:var(--muted)"><li>Dedicated Onboarding</li><li>SLAs & Audit Reports</li><li>API access & exec algos</li></ul>
+          <button class="btn primary" style="margin-top:12px">Contact Sales</button>
+        </div>
+        <div class="plan">
+          <h4>Professional</h4>
+          <div class="muted">Advanced analytics & multi-venue execution</div>
+          <div style="margin-top:10px;font-size:1.2rem;font-weight:800;color:#90ee90">$2,500 / mo</div>
+          <ul style="margin-top:8px;color:var(--muted)"><li>Realtime Data</li><li>Strategy Backtests</li><li>Email Support</li></ul>
+          <button class="btn primary" style="margin-top:12px;background:#90ee90;color:#041026" onclick="handleProfessionalCheckout()"><i class="fas fa-credit-card"></i> Subscribe - $2,500/mo</button>
+        </div>
+        <div class="plan">
+          <h4>Research</h4>
+          <div class="muted">Data feeds & research APIs</div>
+          <div style="margin-top:10px;font-size:1.2rem;font-weight:800;color:#a9eaff">$750 / mo</div>
+          <ul style="margin-top:8px;color:var(--muted)"><li>Historical Data</li><li>Research Exports</li><li>Community Access</li></ul>
+          <button class="btn primary" style="margin-top:12px;background:#a9eaff;color:#041026" onclick="handleResearchCheckout()"><i class="fas fa-credit-card"></i> Subscribe - $750/mo</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="section">
+      <h2>Contact & Request Demo</h2>
+      <div style="display:grid;grid-template-columns:1fr 360px;gap:12px;margin-top:12px">
+        <form class="card contact-form" id="contactForm" onsubmit="event.preventDefault(); alert('Demo request sent — we will contact you.');">
+          <input name="name" placeholder="Full name" required />
+          <input name="company" placeholder="Company" />
+          <input name="email" placeholder="Email address" type="email" required />
+          <input name="phone" placeholder="Phone (optional)" />
+          <textarea name="message" placeholder="How can we help?" rows="4"></textarea>
+          <div style="grid-column:span 2;display:flex;gap:8px;justify-content:flex-end">
+            <button class="btn ghost" type="reset">Reset</button>
+            <button class="btn primary" type="submit">Request Demo</button>
+          </div>
+        </form>
+
+        <div class="card">
+          <h4 style="margin-top:0">Get in touch</h4>
+          <div style="margin-top:8px" class="muted">Sales & Partnerships</div>
+          <div style="margin-top:8px;font-weight:700">sales@karmatrade.com</div>
+          <div style="margin-top:14px" class="muted">HQ: Lagos • London • New York</div>
+
+          <div style="margin-top:18px">
+            <h4 style="margin:0 0 8px 0">Careers</h4>
+            <div class="muted">We're hiring product, devops and quant research. Send CVs to careers@karmatrade.com</div>
+            <button class="btn ghost" style="margin-top:12px">View Open Roles</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © <span id="year"></span> Karma Trade Portfolio — Institutional trading platform • Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a>
+    </footer>
+  </div>
+
+  <script src="theme-toggle.js"></script>
+  <script>
+  /**
+   * KARMA FX-T Platform — Client-side data aggregation and UI runtime
+   * 
+   * Architecture:
+   * - Attempts backend proxies at /api/* endpoints (production)
+   * - Falls back to public APIs (exchangerate.host, CoinGecko, TradingView)
+   * - Generates synthetic data if all sources fail
+   * 
+   * Backend endpoints to implement for production:
+   *   GET /api/quote?symbols=EURUSD,GBPUSD,...
+   *   GET /api/metals
+   *   GET /api/coingecko?ids=bitcoin,ethereum,...
+   *   GET /api/news?limit=6
+   *   GET /api/perf
+   * 
+   * Configuration:
+   * - Set API_BASE to your production API host (e.g., 'https://api.karmatrade.com')
+   * - Adjust FOREX_SYMBOLS and CRYPTO_IDS as needed
+   * - Update refresh intervals based on data freshness requirements
+   */
+
+  // ===== Configuration =====
+  const API_BASE = (function(){
+    if (window.__API_BASE__) return window.__API_BASE__;
+    if (location.hostname === 'localhost' || location.hostname === '127.0.0.1') return 'http://localhost:3000';
+    return '';
+  })(); // Set to production API host when deployed
+  // Use server-side proxy for news to avoid exposing API keys in the browser
+  const NEWS_API_PROXY = '/api/news';
+  const FOREX_SYMBOLS = ['EURUSD', 'GBPUSD', 'USDJPY', 'AUDUSD', 'USDCAD', 'USDCHF', 'NZDUSD'];
+  const CRYPTO_IDS = ['bitcoin', 'ethereum', 'solana', 'ripple', 'binancecoin'];
+  const REFRESH_INTERVALS = {
+    FOREX: 12000,   // 12 seconds
+    ASSETS: 30000,  // 30 seconds
+    NEWS: 60000,    // 1 minute
+    PERF: 60000     // 1 minute
+  };
+
+  // ===== DOM References =====
+  const DOM = {
+    forexBody: document.getElementById('forexBody'),
+    assetsRow: document.getElementById('assetsRow'),
+    newsColumn: document.getElementById('newsColumn'),
+    perfReturn: document.getElementById('perfReturn'),
+    snapshotTime: document.getElementById('snapshot-time'),
+    chartSymbol: document.getElementById('chartSymbol'),
+    perfChartCanvas: document.getElementById('perfChart'),
+    yearSpan: document.getElementById('year')
+  };
+
+  // ===== Utility Functions =====
+  const format = (value, decimalPlaces = 4) => 
+    typeof value === 'number' ? value.toFixed(decimalPlaces) : (value ?? 'N/A');
+  
+  const getSignClass = (num) => Number(num) >= 0 ? 'up' : 'down';
+  
+  const flashCell = (element, isUp) => {
+    if (!element) return;
+    const className = isUp ? 'flash-up' : 'flash-down';
+    element.classList.remove('flash-up', 'flash-down');
+    element.classList.add(className);
+    setTimeout(() => element.classList.remove(className), 700);
+  };
+
+  const createTableRow = (pair, bid, ask, change, time) => {
+    const row = document.createElement('tr');
+    const changeClass = getSignClass(change);
+    row.innerHTML = `
+      <td class="pair">${pair}</td>
+      <td class="${changeClass}">${format(bid, 4)}</td>
+      <td class="${changeClass}">${format(ask, 4)}</td>
+      <td class="${changeClass}">${Number(change).toFixed(2)}%</td>
+      <td>${time}</td>
+    `;
+    return row;
+  };
+
+  // ===== Data Loading Functions =====
+  
+  /**
+   * Load forex market data from backend or public API
+   */
+  async function loadForex() {
+    DOM.forexBody.innerHTML = '<tr><td colspan="5">Fetching live rates…</td></tr>';
+
+    // Try 1: Backend proxy
+    try {
+      const res = await fetch(
+        `${API_BASE}/api/quote?symbols=${encodeURIComponent(FOREX_SYMBOLS.join(','))}`,
+        { cache: 'no-store' }
+      );
+      if (res.ok) {
+        const data = await res.json();
+        if (Array.isArray(data) && data.length) {
+          DOM.forexBody.innerHTML = '';
+          data.forEach(quote => {
+            const symbol = quote.symbol || 'N/A';
+            const bid = quote.bid ?? quote.price ?? null;
+            const ask = quote.ask ?? (bid ? bid * 1.0003 : null);
+            const change = quote.changesPercentage ?? quote.change ?? 0;
+            const time = quote.timestamp 
+              ? new Date(quote.timestamp * 1000).toLocaleTimeString() 
+              : new Date().toLocaleTimeString();
+            
+            const row = createTableRow(symbol, bid, ask, change, time);
+            DOM.forexBody.appendChild(row);
+            flashCell(row.querySelector('td:nth-child(2)'), Number(change) >= 0);
+            flashCell(row.querySelector('td:nth-child(3)'), Number(change) >= 0);
+          });
+          DOM.snapshotTime.textContent = new Date().toLocaleTimeString();
+          return;
+        }
+      }
+    } catch (err) {
+      console.warn('[FOREX] Backend proxy failed, using fallback:', err.message);
+    }
+
+    // Try 2: Public exchangerate.host API
+    try {
+      const resp = await fetch('https://api.exchangerate.host/latest?base=USD');
+      const { rates = {} } = await resp.json();
+      DOM.forexBody.innerHTML = '';
+      
+      FOREX_SYMBOLS.forEach(symbol => {
+        const base = symbol.substring(0, 3);
+        const quote = symbol.substring(3);
+        let price = 1;
+        
+        if (rates[base] && rates[quote]) {
+          price = rates[quote] / rates[base];
+        } else {
+          price = 1 + (Math.random() - 0.5) * 0.02;
+        }
+        
+        const bid = price;
+        const ask = price * (1 + Math.random() * 0.0008);
+        const change = (Math.random() - 0.5) * 0.25;
+        
+        const row = createTableRow(symbol, bid, ask, change, new Date().toLocaleTimeString());
+        DOM.forexBody.appendChild(row);
+      });
+      DOM.snapshotTime.textContent = new Date().toLocaleTimeString();
+      return;
+    } catch (err) {
+      console.error('[FOREX] Fallback failed:', err.message);
+      DOM.forexBody.innerHTML = '<tr><td colspan="5">Unable to load forex rates.</td></tr>';
+    }
+  }
+
+  /**
+   * Load asset prices (metals & commodities)
+   */
+  async function loadAssets() {
+    DOM.assetsRow.innerHTML = '<div class="asset-card"><div class="name">Loading…</div></div>';
+    
+    try {
+      const res = await fetch(`${API_BASE}/api/metals`);
+      if (res.ok) {
+        const { rates = {} } = await res.json();
+        const xau = rates.XAU ? (1 / rates.XAU).toFixed(2) : null;
+        const xag = rates.XAG ? (1 / rates.XAG).toFixed(2) : null;
+        
+        DOM.assetsRow.innerHTML = '';
+        DOM.assetsRow.appendChild(makeAssetCard('Gold (XAU/USD)', xau ? '$' + xau : 'N/A', (Math.random() - 0.5) * 1.2));
+        DOM.assetsRow.appendChild(makeAssetCard('Silver (XAG/USD)', xag ? '$' + xag : 'N/A', (Math.random() - 0.5) * 1.2));
+        DOM.assetsRow.appendChild(makeAssetCard('WTI (USD)', '$' + (78 + Math.random() * 8).toFixed(2), (Math.random() - 0.5) * 2));
+        DOM.assetsRow.appendChild(makeAssetCard('Brent (USD)', '$' + (84 + Math.random() * 8).toFixed(2), (Math.random() - 0.5) * 2));
+        return;
+      }
+      throw new Error('Metals proxy not OK');
+    } catch (err) {
+      console.warn('[ASSETS] Metals fetch failed:', err.message);
+    }
+
+    // Fallback: Simulated metals
+    DOM.assetsRow.innerHTML = '';
+    DOM.assetsRow.appendChild(makeAssetCard('Gold (XAU/USD)', '$' + (1900 + Math.random() * 120).toFixed(2), (Math.random() - 0.5) * 1.5));
+    DOM.assetsRow.appendChild(makeAssetCard('Silver (XAG/USD)', '$' + (22 + Math.random() * 6).toFixed(2), (Math.random() - 0.5) * 1.5));
+    DOM.assetsRow.appendChild(makeAssetCard('WTI (USD)', '$' + (78 + Math.random() * 8).toFixed(2), (Math.random() - 0.5) * 2));
+    DOM.assetsRow.appendChild(makeAssetCard('Brent (USD)', '$' + (84 + Math.random() * 8).toFixed(2), (Math.random() - 0.5) * 2));
+
+    // Try: Cryptos from backend
+    try {
+      const resp = await fetch(`${API_BASE}/api/coingecko?ids=${encodeURIComponent(CRYPTO_IDS.join(','))}`);
+      if (resp.ok) {
+        const data = await resp.json();
+        CRYPTO_IDS.forEach(id => {
+          const entry = data[id];
+          const price = entry?.usd ? '$' + Number(entry.usd).toFixed(2) : '$-';
+          const change = entry?.usd_24h_change ? Number(entry.usd_24h_change).toFixed(2) : (Math.random() - 0.5) * 6;
+          DOM.assetsRow.appendChild(makeAssetCard(id.toUpperCase() + ' (USD)', price, change));
+        });
+        return;
+      }
+      throw new Error('CoinGecko proxy not OK');
+    } catch (err) {
+      console.warn('[ASSETS] CoinGecko proxy failed, trying public API:', err.message);
+    }
+
+    // Fallback: Public CoinGecko API
+    try {
+      const resp = await fetch(
+        `https://api.coingecko.com/api/v3/simple/price?ids=${encodeURIComponent(CRYPTO_IDS.join(','))}&vs_currencies=usd&include_24hr_change=true`
+      );
+      const data = await resp.json();
+      CRYPTO_IDS.forEach(id => {
+        const entry = data[id];
+        const price = entry?.usd ? '$' + Number(entry.usd).toFixed(2) : '$-';
+        const change = entry?.usd_24h_change ? Number(entry.usd_24h_change).toFixed(2) : (Math.random() - 0.5) * 6;
+        DOM.assetsRow.appendChild(makeAssetCard(id.toUpperCase() + ' (USD)', price, change));
+      });
+    } catch (err) {
+      console.warn('[ASSETS] Public CoinGecko failed, using simulated data:', err.message);
+      CRYPTO_IDS.forEach(id => {
+        DOM.assetsRow.appendChild(
+          makeAssetCard(id.toUpperCase() + ' (USD)', '$' + (Math.random() * 45000 + 1000).toFixed(2), (Math.random() - 0.5) * 8)
+        );
+      });
+    }
+  }
+
+  /**
+   * Load market news from NewsAPI with real-time data
+   * Supports forex, crypto, and general financial news
+   */
+  async function loadNews() {
+    DOM.newsColumn.innerHTML = '<div class="muted">📰 Loading news…</div>';
+
+    const searchQueries = 'forex trading markets cryptocurrency';
+
+    // Try 1: Serverless proxy (preferred) - keeps API keys on server
+    try {
+      const res = await fetch(`${NEWS_API_PROXY}?query=${encodeURIComponent(searchQueries)}&pageSize=6`);
+      if (res.ok) {
+        const payload = await res.json();
+        // If NewsAPI response shape
+        const articles = payload.articles || payload;
+        if (Array.isArray(articles) && articles.length > 0) {
+          DOM.newsColumn.innerHTML = '';
+          articles.slice(0, 6).forEach(article => {
+            const publishDate = new Date(article.publishedAt || article.publishedAt || Date.now());
+            const timeStr = publishDate.toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+            const dateStr = publishDate.toLocaleDateString([], { month: 'short', day: 'numeric' });
+
+            const newsItem = document.createElement('div');
+            newsItem.className = 'news-item';
+            newsItem.innerHTML = `
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <a href="${article.url}" target="_blank" rel="noopener" style="flex:1;color:#00ffd0;text-decoration:none;font-weight:600;font-size:0.95em;word-break:break-word">
+                  ${article.title}
+                </a>
+                <div class="muted" style="font-size:0.85em;white-space:nowrap">${timeStr}</div>
+              </div>
+              <div class="muted" style="margin-top:4px;font-size:0.9em">${(article.source && article.source.name) || article.source || 'News'} • ${dateStr}</div>
+            `;
+            DOM.newsColumn.appendChild(newsItem);
+          });
+          console.log('[NEWS] Loaded articles from server proxy');
+          return;
+        }
+      }
+      throw new Error('Proxy returned no articles');
+    } catch (err) {
+      console.warn('[NEWS] Proxy fetch failed:', err.message);
+    }
+
+    // Try 2: Backend API base (if configured)
+    try {
+      const res = await fetch(`${API_BASE}/api/news?limit=6`);
+      if (res.ok) {
+        const newsArray = await res.json();
+        DOM.newsColumn.innerHTML = '';
+        (newsArray || []).slice(0, 6).forEach(article => {
+          const timestamp = new Date(article.publishedDate || Date.now()).toLocaleTimeString();
+          const newsItem = document.createElement('div');
+          newsItem.className = 'news-item';
+          newsItem.innerHTML = `
+            <a href="${article.url}" target="_blank" rel="noopener">${article.title}</a>
+            <div class="muted" style="float:right">${timestamp}</div>
+          `;
+          DOM.newsColumn.appendChild(newsItem);
+        });
+        console.log('[NEWS] Loaded from backend API_BASE');
+        return;
+      }
+      throw new Error('Backend API_BASE proxy not OK');
+    } catch (err) {
+      console.warn('[NEWS] Backend API_BASE proxy failed:', err.message);
+    }
+
+    // Fallback: Simulated news
+    const fallbackNews = [
+      { title: '📊 USD edges higher ahead of central bank meeting', source: 'Market News' },
+      { title: '📈 EUR steadies after macro data release', source: 'FX Update' },
+      { title: '🏆 Gold firm amid risk-off market flows', source: 'Commodities' },
+      { title: '⚡ Oil rises on supply disruption concerns', source: 'Energy Markets' },
+      { title: '₿ BTC volatility persists in crypto markets', source: 'Crypto Desk' }
+    ];
+
+    DOM.newsColumn.innerHTML = '';
+    fallbackNews.forEach(item => {
+      const newsItem = document.createElement('div');
+      newsItem.className = 'news-item';
+      newsItem.innerHTML = `
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+          <span style="flex:1;color:#00ffd0;font-weight:600">${item.title}</span>
+        </div>
+        <div class="muted" style="margin-top:4px;font-size:0.9em">${item.source}</div>
+      `;
+      DOM.newsColumn.appendChild(newsItem);
+    });
+    console.log('[NEWS] Using fallback news data');
+  }
+
+  /**
+   * Load portfolio performance chart
+   */
+  let perfChart = null;
+  async function loadPerf() {
+    try {
+      const res = await fetch(`${API_BASE}/api/perf`);
+      if (res.ok) {
+        const { series = [] } = await res.json();
+        if (series.length < 2) throw new Error('Insufficient data points');
+        
+        const labels = series.map(s => s.date?.slice(5) || '');
+        const data = series.map(s => s.nav);
+        
+        // Validate data
+        if (data.length === 0 || !data[0] || !data[data.length - 1]) {
+          throw new Error('Invalid data structure');
+        }
+        
+        const returnPct = ((data[data.length - 1] / data[0] - 1) * 100).toFixed(2) + '%';
+        DOM.perfReturn.textContent = returnPct;
+        renderPerfChart(labels, data);
+        console.log('[PERF] Successfully loaded performance data');
+        return;
+      }
+      throw new Error(`API returned ${res.status}`);
+    } catch (err) {
+      console.warn('[PERF] Fetch failed, generating synthetic data:', err.message);
+    }
+
+    // Fallback: Synthetic performance data
+    try {
+      const labels = Array.from({ length: 30 }).map((_, i) => (i + 1) + 'd');
+      let navValue = 100;
+      const data = labels.map(() => {
+        const change = (Math.random() - 0.4) * 0.012;
+        navValue = +(navValue * (1 + change)).toFixed(2);
+        return navValue;
+      });
+      
+      if (data.length > 0 && data[0] > 0) {
+        const returnPct = ((data[data.length - 1] / data[0] - 1) * 100).toFixed(2) + '%';
+        DOM.perfReturn.textContent = returnPct;
+        renderPerfChart(labels, data);
+        console.log('[PERF] Generated synthetic performance data:', returnPct);
+      }
+    } catch (err) {
+      console.error('[PERF] Failed to generate fallback data:', err.message);
+      DOM.perfReturn.textContent = 'N/A';
+    }
+  }
+
+  /**
+   * Render performance chart using Chart.js
+   */
+  function renderPerfChart(labels, data) {
+    if (!DOM.perfChartCanvas) {
+      console.warn('[CHART] Canvas element not found');
+      return;
+    }
+    
+    if (perfChart) {
+      perfChart.destroy();
+    }
+    
+    try {
+      perfChart = new Chart(DOM.perfChartCanvas.getContext('2d'), {
+        type: 'line',
+        data: {
+          labels,
+          datasets: [{
+            label: 'Portfolio NAV',
+            data,
+            borderColor: '#00ffd0',
+            borderWidth: 2,
+            backgroundColor: 'rgba(0,255,208,0.08)',
+            fill: true,
+            tension: 0.4,
+            pointRadius: 0,
+            pointHoverRadius: 5,
+            pointBackgroundColor: '#00ffd0'
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: true,
+          interaction: {
+            mode: 'index',
+            intersect: false
+          },
+          plugins: {
+            legend: {
+              display: false
+            },
+            tooltip: {
+              backgroundColor: 'rgba(0,0,0,0.8)',
+              titleColor: '#00ffd0',
+              bodyColor: '#fff',
+              borderColor: '#00ffd0',
+              borderWidth: 1,
+              padding: 8,
+              displayColors: false,
+              callbacks: {
+                label: function(context) {
+                  return 'NAV: $' + Number(context.parsed.y).toFixed(2);
+                }
+              }
+            }
+          },
+          scales: {
+            x: {
+              display: false,
+              grid: {
+                display: false
+              }
+            },
+            y: {
+              display: false,
+              grid: {
+                display: false
+              },
+              beginAtZero: false
+            }
+          }
+        }
+      });
+    } catch (err) {
+      console.error('[CHART] Failed to render chart:', err.message);
+    }
+  }
+
+  /**
+   * Create asset card DOM element
+   */
+  function makeAssetCard(name, price, change) {
+    const isUp = Number(change) >= 0;
+    const color = isUp ? '#90ee90' : '#ff8b8b';
+    const card = document.createElement('div');
+    card.className = 'asset-card';
+    card.innerHTML = `
+      <div class="name">${name}</div>
+      <div class="price" style="color:${color}">${price}</div>
+      <div style="color:${color}">${isUp ? '+' : ''}${Number(change).toFixed(2)}%</div>
+    `;
+    return card;
+  }
+
+  /**
+   * Load TradingView chart widget
+   */
+  function loadTradingView(symbol) {
+    const symbolMap = {
+      EURUSD: 'FX:EURUSD',
+      GBPUSD: 'FX:GBPUSD',
+      USDJPY: 'FX:USDJPY',
+      XAUUSD: 'OANDA:XAUUSD',
+      BTCUSD: 'BINANCE:BTCUSDT'
+    };
+    const tvSymbol = symbolMap[symbol] || ('FX:' + symbol);
+    const container = document.getElementById('tv-chart');
+    container.innerHTML = '';
+    
+    try {
+      new TradingView.widget({
+        width: '100%',
+        height: 320,
+        symbol: tvSymbol,
+        interval: '60',
+        timezone: 'Etc/UTC',
+        theme: 'dark',
+        style: '1',
+        toolbar_bg: '#1f2b39',
+        allow_symbol_change: true,
+        container_id: 'tv-chart'
+      });
+    } catch (err) {
+      console.error('[TV] Chart load failed:', err.message);
+      container.innerHTML = '<div style="padding:18px;color:var(--muted)">TradingView chart failed to load.</div>';
+    }
+  }
+
+  // ===== Portfolio & Report Functions =====
+  
+  /**
+   * Create a new portfolio with user input
+   */
+  function handleCreatePortfolio() {
+    const portfolioName = prompt('Enter Portfolio Name (e.g., "Growth Fund 2025"):', 'My Portfolio');
+    if (!portfolioName) return;
+    
+    const portfolioData = {
+      id: Date.now(),
+      name: portfolioName,
+      createdDate: new Date().toLocaleDateString(),
+      createdTime: new Date().toLocaleTimeString(),
+      positions: 0,
+      totalValue: '$0.00',
+      performance: '+0.00%',
+      status: 'Active'
+    };
+    
+    // Save to localStorage
+    let portfolios = JSON.parse(localStorage.getItem('portfolios') || '[]');
+    portfolios.push(portfolioData);
+    localStorage.setItem('portfolios', JSON.stringify(portfolios));
+    
+    // Show success
+    const message = `✅ Portfolio "${portfolioName}" created successfully!\n\nID: ${portfolioData.id}\nCreated: ${portfolioData.createdDate}`;
+    alert(message);
+    console.log('[PORTFOLIO] Created:', portfolioData);
+  }
+
+  /**
+   * Generate and download portfolio report as PDF/CSV
+   */
+  function handleDownloadReport() {
+    const portfolios = JSON.parse(localStorage.getItem('portfolios') || '[]');
+    
+    if (portfolios.length === 0) {
+      alert('❌ No portfolios to report on. Create a portfolio first.');
+      return;
+    }
+    
+    // Generate CSV content
+    const timestamp = new Date().toISOString();
+    let csvContent = 'data:text/csv;charset=utf-8,';
+    csvContent += 'KARMA FX-T Portfolio Report\n';
+    csvContent += `Generated: ${timestamp}\n\n`;
+    csvContent += 'Portfolio ID,Name,Created Date,Positions,Total Value,Performance,Status\n';
+    
+    portfolios.forEach(p => {
+      csvContent += `${p.id},"${p.name}","${p.createdDate}",${p.positions},"${p.totalValue}","${p.performance}","${p.status}"\n`;
+    });
+    
+    // Add market summary
+    csvContent += '\n\nMarket Summary\n';
+    csvContent += `Report Date,${new Date().toLocaleDateString()}\n`;
+    csvContent += `Report Time,${new Date().toLocaleTimeString()}\n`;
+    csvContent += `Total Portfolios,${portfolios.length}\n`;
+    
+    // Create download link
+    const encodedUri = encodeURI(csvContent);
+    const link = document.createElement('a');
+    link.setAttribute('href', encodedUri);
+    link.setAttribute('download', `karma-report-${Date.now()}.csv`);
+    document.body.appendChild(link);
+    link.click();
+    document.body.removeChild(link);
+    
+    console.log('[REPORT] Downloaded portfolio report');
+    alert('📊 Portfolio report downloaded successfully!');
+  }
+
+  /**
+   * Handle contact sales inquiry
+   */
+  function handleContactSales() {
+    const formData = {
+      name: prompt('Your Name:'),
+      email: prompt('Your Email:'),
+      company: prompt('Company Name (optional):'),
+      phone: prompt('Phone Number (optional):')
+    };
+    
+    // Validate required fields
+    if (!formData.name || !formData.email) {
+      alert('❌ Name and email are required.');
+      return;
+    }
+    
+    // Validate email format
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(formData.email)) {
+      alert('❌ Please enter a valid email address.');
+      return;
+    }
+    
+    // Save inquiry
+    let inquiries = JSON.parse(localStorage.getItem('salesInquiries') || '[]');
+    inquiries.push({
+      ...formData,
+      timestamp: new Date().toISOString(),
+      status: 'Pending'
+    });
+    localStorage.setItem('salesInquiries', JSON.stringify(inquiries));
+    
+    // Show confirmation
+    const message = `✅ Sales inquiry submitted successfully!\n\nName: ${formData.name}\nEmail: ${formData.email}\n\nOur team will contact you within 24 hours.`;
+    alert(message);
+    
+    // Optional: Send to backend
+    if (API_BASE) {
+      sendInquiryToBackend(formData);
+    }
+    
+    console.log('[SALES] Contact inquiry:', formData);
+  }
+
+  /**
+   * Authentication & Account Management
+   */
+  
+  // Check if user is logged in on page load
+  function initAuth() {
+    const token = localStorage.getItem('authToken');
+    const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    
+    if (token && user) {
+      setLoggedInUI(user);
+      loadUserPortfolio(user);
+    } else {
+      setLoggedOutUI();
+    }
+    
+    setupAuthEvents();
+  }
+  
+  function setLoggedInUI(user) {
+    const notLoggedIn = document.getElementById('notLoggedIn');
+    const loggedInView = document.getElementById('loggedInView');
+    const portfolioSnapshot = document.getElementById('portfolioSnapshot');
+    const portfolioSnapshotLogged = document.getElementById('portfolioSnapshotLogged');
+    
+    if (notLoggedIn) notLoggedIn.style.display = 'none';
+    if (loggedInView) loggedInView.style.display = 'block';
+    if (portfolioSnapshot) portfolioSnapshot.style.display = 'none';
+    if (portfolioSnapshotLogged) portfolioSnapshotLogged.style.display = 'block';
+    
+    // Update user badge
+    const userInitial = document.getElementById('userInitial');
+    const userName = document.getElementById('userName');
+    if (userInitial) userInitial.textContent = (user.username || 'U')[0].toUpperCase();
+    if (userName) userName.textContent = user.username || user.email;
+  }
+  
+  function setLoggedOutUI() {
+    const notLoggedIn = document.getElementById('notLoggedIn');
+    const loggedInView = document.getElementById('loggedInView');
+    const portfolioSnapshot = document.getElementById('portfolioSnapshot');
+    const portfolioSnapshotLogged = document.getElementById('portfolioSnapshotLogged');
+    
+    if (notLoggedIn) notLoggedIn.style.display = 'flex';
+    if (loggedInView) loggedInView.style.display = 'none';
+    if (portfolioSnapshot) portfolioSnapshot.style.display = 'block';
+    if (portfolioSnapshotLogged) portfolioSnapshotLogged.style.display = 'none';
+  }
+  
+  function setupAuthEvents() {
+    // User menu dropdown
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    
+    if (userMenuBtn) {
+      userMenuBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        if (userDropdown) {
+          userDropdown.classList.toggle('active');
+        }
+      });
+    }
+    
+    // Close dropdown when clicking outside
+    document.addEventListener('click', (e) => {
+      if (userDropdown && !userDropdown.contains(e.target) && e.target !== userMenuBtn) {
+        userDropdown?.classList.remove('active');
+      }
+    });
+    
+    // Logout button
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', handleLogout);
+    }
+    
+    // Open Account buttons
+    const openAccountBtns = document.querySelectorAll('#openAccountBtn, #openAccountBtn2');
+    openAccountBtns.forEach(btn => {
+      btn.addEventListener('click', () => window.location.href = 'signup.html');
+    });
+    
+    // Request Demo buttons
+    const requestDemoBtns = document.querySelectorAll('#requestDemoBtn, #requestDemoBtnSidebar');
+    requestDemoBtns.forEach(btn => {
+      btn.addEventListener('click', handleRequestDemo);
+    });
+    
+    // Start Trial button
+    const startTrialBtn = document.getElementById('startTrialBtn');
+    if (startTrialBtn) {
+      startTrialBtn.addEventListener('click', handleStartTrial);
+    }
+    
+    // Portfolio buttons
+    const viewPortfolioBtns = document.querySelectorAll('#viewPortfolioBtn, #viewPortfolioBtnSidebar');
+    viewPortfolioBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        const token = localStorage.getItem('authToken');
+        if (!token) {
+          alert('Please sign in to view your portfolio');
+          window.location.href = 'login.html';
+        } else {
+          window.location.href = 'dashboard.html';
+        }
+      });
+    });
+    
+    // Download Report button
+    const downloadReportBtn = document.getElementById('downloadReportBtn');
+    if (downloadReportBtn) {
+      downloadReportBtn.addEventListener('click', handleDownloadReport);
+    }
+    
+    // Contact Sales button
+    const contactSalesBtn = document.getElementById('contactSalesBtn');
+    if (contactSalesBtn) {
+      contactSalesBtn.addEventListener('click', handleContactSales);
+    }
+  }
+  
+  function handleLogout() {
+    localStorage.removeItem('authToken');
+    localStorage.removeItem('currentUser');
+    localStorage.removeItem('userPortfolio');
+    setLoggedOutUI();
+    alert('✓ You have been signed out');
+    window.location.href = 'index.html';
+  }
+  
+  async function loadUserPortfolio(user) {
+    try {
+      const token = localStorage.getItem('authToken');
+      const res = await fetch(`${API_BASE}/api/portfolio/${user.id}`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      
+      if (res.ok) {
+        const portfolio = await res.json();
+        localStorage.setItem('userPortfolio', JSON.stringify(portfolio));
+        
+        // Update dashboard values
+        document.getElementById('totalEquity').textContent = '$' + (portfolio.equity || 0).toFixed(2);
+        document.getElementById('dailyPnL').textContent = '$' + (portfolio.dailyPnL || 0).toFixed(2);
+        document.getElementById('returnPct').textContent = ((portfolio.returnPct || 0).toFixed(2)) + '%';
+      }
+    } catch (err) {
+      console.warn('[PORTFOLIO] Failed to load portfolio:', err.message);
+    }
+  }
+  
+  async function handleRequestDemo() {
+    const email = prompt('Enter your email to request a demo:');
+    if (!email) return;
+    
+    const demoRequest = {
+      email,
+      type: 'demo',
+      requestedAt: new Date().toISOString(),
+      status: 'pending'
+    };
+    
+    try {
+      // Save locally first
+      let demos = JSON.parse(localStorage.getItem('demoRequests') || '[]');
+      demos.push(demoRequest);
+      localStorage.setItem('demoRequests', JSON.stringify(demos));
+      
+      // Send to backend
+      if (API_BASE) {
+        await fetch(`${API_BASE}/api/demo-request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(demoRequest)
+        });
+      }
+      
+      alert('✓ Demo request received! We will send you demo credentials within 24 hours.');
+    } catch (err) {
+      console.error('[DEMO] Request failed:', err.message);
+      alert('❌ Failed to submit demo request. Please try again.');
+    }
+  }
+  
+  async function handleStartTrial() {
+    const email = prompt('Enter your email to start a free trial:');
+    if (!email) return;
+    
+    const trialRequest = {
+      email,
+      type: 'trial',
+      duration: '14', // 14-day trial
+      requestedAt: new Date().toISOString(),
+      status: 'pending'
+    };
+    
+    try {
+      // Save locally
+      let trials = JSON.parse(localStorage.getItem('trialRequests') || '[]');
+      trials.push(trialRequest);
+      localStorage.setItem('trialRequests', JSON.stringify(trials));
+      
+      // Send to backend
+      if (API_BASE) {
+        await fetch(`${API_BASE}/api/trial-request`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(trialRequest)
+        });
+      }
+      
+      alert('✓ Trial request received! Check your email for setup instructions.');
+    } catch (err) {
+      console.error('[TRIAL] Request failed:', err.message);
+      alert('❌ Failed to submit trial request. Please try again.');
+    }
+  }
+  
+  async function handleDownloadReport() {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      alert('Please sign in to download reports');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    try {
+      const res = await fetch(`${API_BASE}/api/report/download`, {
+        headers: { 'Authorization': `Bearer ${token}` }
+      });
+      
+      if (res.ok) {
+        const blob = await res.blob();
+        const url = window.URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        link.href = url;
+        link.download = 'portfolio-report-' + new Date().toISOString().slice(0, 10) + '.pdf';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        window.URL.revokeObjectURL(url);
+      } else {
+        alert('❌ Failed to download report');
+      }
+    } catch (err) {
+      console.error('[REPORT] Download failed:', err.message);
+      alert('❌ Error downloading report. Please try again.');
+    }
+  }
+  
+  async function handleContactSales() {
+    const phone = prompt('Enter your phone number for a sales callback:');
+    if (!phone) return;
+    
+    const inquiry = {
+      phone,
+      type: 'sales',
+      inquiredAt: new Date().toISOString(),
+      status: 'pending'
+    };
+    
+    try {
+      // Save locally
+      let inquiries = JSON.parse(localStorage.getItem('salesInquiries') || '[]');
+      inquiries.push(inquiry);
+      localStorage.setItem('salesInquiries', JSON.stringify(inquiries));
+      
+      // Send to backend
+      if (API_BASE) {
+        await fetch(`${API_BASE}/api/sales-inquiry`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(inquiry)
+        });
+      }
+      
+      alert('✓ Sales inquiry received! We will contact you within 1 hour.');
+    } catch (err) {
+      console.error('[SALES] Inquiry failed:', err.message);
+      alert('❌ Failed to submit inquiry. Please try again.');
+    }
+  }
+  
+  /**
+   * Handle Professional Plan Checkout ($2,500/mo)
+   */
+  async function handleProfessionalCheckout() {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      alert('Please sign in to subscribe to the Professional plan');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    // Store checkout info
+    const checkoutInfo = {
+      plan: 'Professional',
+      price: 2500,
+      currency: 'USD',
+      frequency: 'monthly',
+      userId: user.id,
+      username: user.username,
+      email: user.email,
+      initiatedAt: new Date().toISOString(),
+      status: 'pending'
+    };
+    
+    try {
+      // Save locally
+      let checkouts = JSON.parse(localStorage.getItem('checkouts') || '[]');
+      checkouts.push(checkoutInfo);
+      localStorage.setItem('checkouts', JSON.stringify(checkouts));
+      
+      // Send to backend payment processor
+      if (API_BASE) {
+        const res = await fetch(`${API_BASE}/api/checkout/professional`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(checkoutInfo)
+        });
+        
+        if (res.ok) {
+          const paymentData = await res.json();
+          // Redirect to payment processor (Stripe, PayPal, etc)
+          if (paymentData.paymentUrl) {
+            window.location.href = paymentData.paymentUrl;
+          } else {
+            alert('✓ Subscription activated! Your Professional plan is now active.');
+            window.location.href = 'dashboard.html';
+          }
+        } else {
+          alert('❌ Failed to process subscription. Please try again.');
+        }
+      } else {
+        // Offline mode - simulate subscription
+        alert('✓ Subscription activated! (Demo mode - checkout saved locally)\n\nPlan: Professional\nPrice: $2,500/month\n\nCheck your email for confirmation.');
+        window.location.href = 'sucess.html';
+      }
+    } catch (err) {
+      console.error('[CHECKOUT] Professional subscription failed:', err.message);
+      alert('❌ Error processing subscription. Please try again.');
+    }
+  }
+  
+  /**
+   * Handle Research Plan Checkout ($750/mo)
+   */
+  async function handleResearchCheckout() {
+    const token = localStorage.getItem('authToken');
+    if (!token) {
+      alert('Please sign in to subscribe to the Research plan');
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    const user = JSON.parse(localStorage.getItem('currentUser') || 'null');
+    if (!user) {
+      window.location.href = 'login.html';
+      return;
+    }
+    
+    // Store checkout info
+    const checkoutInfo = {
+      plan: 'Research',
+      price: 750,
+      currency: 'USD',
+      frequency: 'monthly',
+      userId: user.id,
+      username: user.username,
+      email: user.email,
+      initiatedAt: new Date().toISOString(),
+      status: 'pending'
+    };
+    
+    try {
+      // Save locally
+      let checkouts = JSON.parse(localStorage.getItem('checkouts') || '[]');
+      checkouts.push(checkoutInfo);
+      localStorage.setItem('checkouts', JSON.stringify(checkouts));
+      
+      // Send to backend payment processor
+      if (API_BASE) {
+        const res = await fetch(`${API_BASE}/api/checkout/research`, {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            'Authorization': `Bearer ${token}`
+          },
+          body: JSON.stringify(checkoutInfo)
+        });
+        
+        if (res.ok) {
+          const paymentData = await res.json();
+          // Redirect to payment processor (Stripe, PayPal, etc)
+          if (paymentData.paymentUrl) {
+            window.location.href = paymentData.paymentUrl;
+          } else {
+            alert('✓ Subscription activated! Your Research plan is now active.');
+            window.location.href = 'dashboard.html';
+          }
+        } else {
+          alert('❌ Failed to process subscription. Please try again.');
+        }
+      } else {
+        // Offline mode - simulate subscription
+        alert('✓ Subscription activated! (Demo mode - checkout saved locally)\n\nPlan: Research\nPrice: $750/month\n\nCheck your email for confirmation.');
+        window.location.href = 'sucess.html';
+      }
+    } catch (err) {
+      console.error('[CHECKOUT] Research subscription failed:', err.message);
+      alert('❌ Error processing subscription. Please try again.');
+    }
+  }
+
+  /**
+   * Send sales inquiry to backend
+   */
+  async function sendInquiryToBackend(data) {
+    try {
+      const res = await fetch(`${API_BASE}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          ...data,
+          timestamp: new Date().toISOString(),
+          source: 'platform'
+        })
+      });
+      
+      if (res.ok) {
+        console.log('[SALES] Inquiry sent to backend');
+      } else {
+        console.warn('[SALES] Backend response:', res.status);
+      }
+    } catch (err) {
+      console.warn('[SALES] Backend submission failed:', err.message);
+    }
+  }
+
+  // ===== Event Handlers =====
+  function attachEventListeners() {
+    const loadChartBtn = document.getElementById('loadChart');
+    const contactForm = document.getElementById('contactForm');
+
+    loadChartBtn?.addEventListener('click', () => loadTradingView(DOM.chartSymbol.value));
+    
+    // Contact form submission
+    contactForm?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      
+      // Get form data
+      const formElements = contactForm.elements;
+      const contactData = {
+        name: formElements.name?.value,
+        company: formElements.company?.value,
+        email: formElements.email?.value,
+        phone: formElements.phone?.value,
+        message: formElements.message?.value,
+        timestamp: new Date().toISOString()
+      };
+      
+      // Validate
+      if (!contactData.email) {
+        alert('❌ Email is required');
+        return;
+      }
+      
+      // Save locally
+      let submissions = JSON.parse(localStorage.getItem('contactSubmissions') || '[]');
+      submissions.push(contactData);
+      localStorage.setItem('contactSubmissions', JSON.stringify(submissions));
+      
+      // Send to backend if available
+      if (API_BASE) {
+        fetch(`${API_BASE}/api/contact`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(contactData)
+        }).catch(err => console.warn('[CONTACT] Backend submission failed:', err.message));
+      }
+      
+      // Show success
+      alert('✅ Thank you for your message. We will contact you shortly.');
+      contactForm.reset();
+      console.log('[CONTACT] Form submitted:', contactData);
+    });
+  }
+
+  // ===== Bootstrap & Interval Setup =====
+  async function bootstrap() {
+    // Initialize authentication first
+    initAuth();
+    
+    // Load initial data in parallel
+    await Promise.all([
+      loadForex(),
+      loadAssets(),
+      loadNews(),
+      loadPerf()
+    ]);
+
+    // Load initial chart
+    loadTradingView(DOM.chartSymbol.value);
+
+    // Attach event listeners
+    attachEventListeners();
+
+    // Set up refresh intervals
+    setInterval(loadForex, REFRESH_INTERVALS.FOREX);
+    setInterval(loadAssets, REFRESH_INTERVALS.ASSETS);
+    setInterval(loadNews, REFRESH_INTERVALS.NEWS);
+    setInterval(loadPerf, REFRESH_INTERVALS.PERF);
+
+    console.log('✓ KARMA FX-T platform initialized successfully');
+  }
+
+  // Set year in footer
+  DOM.yearSpan.textContent = new Date().getFullYear();
+
+  // Start application
+  bootstrap();
+  </script>
+</body>
+</html>

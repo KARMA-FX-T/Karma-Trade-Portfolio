@@ -1,0 +1,1045 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About KARMA FX-T - Professional Forex Trading Platform</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+  
+  <style>
+    :root {
+      --dark-bg: #000000;
+      --card-bg: rgba(23, 37, 62, 0.6);
+      --accent: #00ffd1;
+      --light-accent: #00aaff;
+      --gold-accent: #FFD700;
+      --text-primary: #eaf6f8;
+      --text-secondary: #a8b5c8;
+      --border-light: rgba(255, 215, 0, 0.1);
+      --warning: #ff9800;
+      --success: #2ecc71;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      font-family: 'Roboto', sans-serif;
+      background: linear-gradient(120deg, #000000 0%, #000000 100%);
+      color: var(--text-primary);
+      line-height: 1.6;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: clamp(1rem, 3vw, 1.5rem);
+      padding: clamp(0.8rem, 2vw, 1.2rem) clamp(1rem, 3vw, 1.5rem);
+      background: rgba(0, 0, 0, 0.95);
+      border-bottom: 2px solid var(--gold-accent);
+      backdrop-filter: blur(10px);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.8rem, 2vw, 1.2rem);
+      flex: 1;
+    }
+
+    .logo-img {
+      width: clamp(48px, 10vw, 64px);
+      height: clamp(48px, 10vw, 64px);
+      border-radius: 10px;
+      border: 2px solid var(--gold-accent);
+      background: #0b1320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(212, 175, 55, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .logo-img:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(212, 175, 55, 0.35);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 3vw, 1.3rem);
+      color: var(--gold-accent);
+      font-weight: 700;
+      letter-spacing: 0.5px;
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: clamp(0.8rem, 1.5vw, 0.95rem);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--gold-accent);
+      font-size: clamp(1.3rem, 3vw, 1.8rem);
+      cursor: pointer;
+      padding: clamp(0.4rem, 1vw, 0.6rem);
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(212, 175, 55, 0.15);
+      color: var(--light-accent);
+      transform: scale(1.1);
+    }
+
+    .menu-toggle:focus {
+      outline: 3px solid rgba(212, 175, 55, 0.3);
+      outline-offset: 2px;
+    }
+
+    .side-menu {
+      position: fixed;
+      right: -100%;
+      top: 0;
+      width: clamp(250px, 80vw, 350px);
+      height: 100vh;
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.98) 0%, rgba(0, 0, 0, 0.99) 100%);
+      border-left: 2px solid var(--border-light);
+      z-index: 100;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      padding-top: clamp(5rem, 10vw, 6rem);
+      overflow-y: auto;
+      transition: right 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: inset 2px 0 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .side-menu.open {
+      right: 0;
+      box-shadow: 8px 0 30px rgba(0, 0, 0, 0.5);
+    }
+
+    .side-menu a {
+      display: flex;
+      align-items: center;
+      gap: clamp(0.8rem, 2vw, 1rem);
+      padding: clamp(0.8rem, 1.5vw, 1.2rem) clamp(1rem, 2vw, 1.5rem);
+      color: var(--text-secondary);
+      text-decoration: none;
+      border-radius: 8px;
+      transition: all 0.3s ease;
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+    }
+
+    .side-menu a:hover,
+    .side-menu a.active {
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--gold-accent);
+      border-left: 3px solid var(--gold-accent);
+      padding-left: clamp(0.7rem, 2vw, 1.2rem);
+    }
+
+    .side-menu a i {
+      width: 20px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.1em;
+    }
+
+    .side-menu h4 {
+      margin: 0 0 clamp(0.8rem, 1.5vw, 1rem) 0;
+      color: var(--gold-accent);
+      font-size: clamp(0.8rem, 1.8vw, 0.95rem);
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    .menu-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0);
+      z-index: 99;
+      transition: background 0.4s ease;
+      pointer-events: none;
+    }
+
+    .menu-overlay.open {
+      background: rgba(0, 0, 0, 0.6);
+      pointer-events: auto;
+      backdrop-filter: blur(4px);
+    }
+
+    /* Hero Section */
+    .about-hero {
+      padding: clamp(4rem, 10vw, 7rem) clamp(1rem, 3vw, 2rem) clamp(2rem, 5vw, 4rem);
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(23, 37, 62, 0.3) 50%, rgba(0, 170, 255, 0.1) 100%);
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+      border-bottom: 2px solid var(--border-light);
+    }
+
+    .about-hero::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    .about-hero-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .about-hero h1 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.5rem);
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+      font-weight: 800;
+      letter-spacing: 2px;
+      text-shadow: 0 4px 15px rgba(0, 0, 0, 0.4);
+    }
+
+    .about-hero .subtitle {
+      font-size: clamp(1rem, 3vw, 1.4rem);
+      color: var(--light-accent);
+      margin-bottom: 1.5rem;
+      font-weight: 500;
+    }
+
+    .about-hero p {
+      font-size: clamp(0.95rem, 2.5vw, 1.15rem);
+      color: var(--text-secondary);
+      max-width: 700px;
+      margin: 1rem auto;
+      line-height: 1.8;
+    }
+
+    /* Mission Section */
+    .mission-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+    }
+
+    .section-title {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      color: var(--gold-accent);
+      text-align: center;
+      margin-bottom: 3rem;
+      position: relative;
+      display: inline-block;
+      width: 100%;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: -10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 80px;
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold-accent), var(--light-accent), var(--gold-accent));
+      border-radius: 2px;
+    }
+
+    .mission-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(2rem, 3vw, 2.5rem);
+      margin-top: 4rem;
+    }
+
+    .mission-card {
+      background: linear-gradient(135deg, rgba(23, 37, 62, 0.6) 0%, rgba(45, 90, 123, 0.5) 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      padding: clamp(2rem, 4vw, 2.5rem);
+      transition: all 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+      position: relative;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      text-align: center;
+    }
+
+    .mission-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 5px;
+      background: linear-gradient(90deg, var(--gold-accent), var(--light-accent), var(--gold-accent));
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.5s ease;
+      box-shadow: 0 0 15px rgba(255, 215, 0, 0.5);
+    }
+
+    .mission-card:hover {
+      border-color: var(--gold-accent);
+      transform: translateY(-12px);
+      box-shadow: 0 24px 48px rgba(255, 215, 0, 0.2), 
+                  0 0 30px rgba(0, 170, 255, 0.3);
+    }
+
+    .mission-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .mission-icon {
+      width: clamp(60px, 12vw, 80px);
+      height: clamp(60px, 12vw, 80px);
+      background: linear-gradient(135deg, var(--light-accent), var(--accent));
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      color: white;
+      margin: 0 auto 1.5rem;
+      box-shadow: 0 8px 20px rgba(0, 170, 255, 0.3);
+    }
+
+    .mission-card h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.3rem, 3vw, 1.6rem);
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .mission-card p {
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    /* Team Section */
+    .team-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+    }
+
+    .team-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: clamp(1.5rem, 3vw, 2rem);
+      margin-top: 3rem;
+    }
+
+    .team-member {
+      background: linear-gradient(135deg, rgba(23, 37, 62, 0.7) 0%, rgba(45, 90, 123, 0.6) 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.4s ease;
+      position: relative;
+    }
+
+    .team-member:hover {
+      transform: translateY(-8px);
+      border-color: var(--gold-accent);
+      box-shadow: 0 16px 40px rgba(255, 215, 0, 0.2);
+    }
+
+    .team-avatar {
+      width: 100%;
+      height: 200px;
+      background: linear-gradient(135deg, var(--light-accent), var(--accent));
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+      color: white;
+    }
+
+    .team-info {
+      padding: clamp(1.5rem, 3vw, 2rem);
+      text-align: center;
+    }
+
+    .team-member h3 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.1rem, 2.5vw, 1.3rem);
+      color: var(--gold-accent);
+      margin-bottom: 0.3rem;
+    }
+
+    .team-role {
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      color: var(--text-secondary);
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .team-bio {
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 1.2rem;
+    }
+
+    /* Values Section */
+    .values-section {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+    }
+
+    .values-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(1.5rem, 3vw, 2rem);
+      margin-top: 3rem;
+    }
+
+    .value-item {
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.08) 0%, rgba(0, 170, 255, 0.08) 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 12px;
+      padding: clamp(1.5rem, 3vw, 2rem);
+      text-align: center;
+      transition: all 0.3s ease;
+    }
+
+    .value-item:hover {
+      border-color: var(--gold-accent);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(0, 170, 255, 0.12) 100%);
+      transform: translateY(-4px);
+    }
+
+    .value-icon {
+      font-size: clamp(2rem, 4vw, 2.5rem);
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+    }
+
+    .value-item h4 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1rem, 2.5vw, 1.2rem);
+      color: var(--gold-accent);
+      margin-bottom: 0.5rem;
+      text-transform: uppercase;
+      letter-spacing: 0.3px;
+    }
+
+    .value-item p {
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      color: var(--text-secondary);
+      line-height: 1.6;
+    }
+
+    /* Stats Section */
+    .stats-section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.4) 0%, rgba(23, 37, 62, 0.3) 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: clamp(2rem, 4vw, 3rem);
+      margin-top: 2rem;
+    }
+
+    .stat-box {
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(2rem, 6vw, 3rem);
+      color: var(--gold-accent);
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .stat-label {
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: var(--text-secondary);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* CTA Section */
+    .cta-section {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 2.5rem);
+      background: linear-gradient(135deg, rgba(0, 0, 0, 0.5) 0%, rgba(23, 37, 62, 0.4) 50%, rgba(0, 170, 255, 0.2) 100%);
+      border: 2px solid var(--border-light);
+      border-radius: 18px;
+      text-align: center;
+      box-shadow: 0 12px 40px rgba(0, 0, 0, 0.25), inset 0 0 30px rgba(255, 215, 0, 0.05);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .cta-section::before {
+      content: '';
+      position: absolute;
+      top: -50%;
+      right: -50%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(255, 215, 0, 0.1), transparent);
+      pointer-events: none;
+    }
+
+    .cta-section h2 {
+      font-family: 'Orbitron', sans-serif;
+      font-size: clamp(1.8rem, 5vw, 2.5rem);
+      color: var(--gold-accent);
+      margin-bottom: 1rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-section p {
+      font-size: clamp(0.95rem, 2.5vw, 1.05rem);
+      color: var(--text-secondary);
+      max-width: 600px;
+      margin: 1rem auto;
+      position: relative;
+      z-index: 1;
+    }
+
+    .cta-buttons {
+      display: flex;
+      gap: clamp(1rem, 2vw, 1.5rem);
+      flex-wrap: wrap;
+      justify-content: center;
+      margin-top: 2rem;
+      position: relative;
+      z-index: 1;
+    }
+
+    .btn-primary, .btn-secondary {
+      padding: clamp(0.9rem, 2vw, 1rem) clamp(1.8rem, 4vw, 2.5rem);
+      font-size: clamp(0.95rem, 2vw, 1.05rem);
+      border-radius: 10px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+      text-decoration: none;
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      border: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold-accent), var(--light-accent));
+      color: #000000;
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-primary::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: -100%;
+      width: 100%;
+      height: 100%;
+      background: rgba(255, 255, 255, 0.2);
+      transition: left 0.4s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 16px 40px rgba(255, 215, 0, 0.4), 0 0 30px rgba(0, 170, 255, 0.3);
+    }
+
+    .btn-primary:hover::before {
+      left: 100%;
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: var(--gold-accent);
+      border: 2px solid var(--gold-accent);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .btn-secondary::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, var(--gold-accent), var(--light-accent));
+      z-index: -1;
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.4s ease;
+    }
+
+    .btn-secondary:hover {
+      color: #000000;
+      transform: translateY(-5px);
+      box-shadow: 0 12px 30px rgba(255, 215, 0, 0.3);
+    }
+
+    .btn-secondary:hover::before {
+      transform: scaleX(1);
+    }
+
+    /* Footer */
+    .site-footer {
+      background: linear-gradient(180deg, rgba(0, 0, 0, 0.95) 0%, #000000 100%);
+      border-top: 2px solid var(--border-light);
+      margin-top: 4rem;
+      padding: clamp(2rem, 4vw, 3rem) clamp(1rem, 3vw, 2rem);
+      box-shadow: 0 -8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .footer-content {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: clamp(1.5rem, 3vw, 2rem);
+      text-align: center;
+    }
+
+    .site-footer p {
+      margin: 0;
+      font-size: clamp(0.9rem, 2vw, 1rem);
+      color: var(--text-secondary);
+      font-weight: 500;
+    }
+
+    .site-footer p a {
+      color: var(--gold-accent);
+      text-decoration: none;
+      transition: all 0.3s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .site-footer p a:hover {
+      color: var(--light-accent);
+      border-bottom-color: var(--light-accent);
+    }
+
+    .social-links {
+      display: flex;
+      justify-content: center;
+      gap: clamp(1rem, 3vw, 1.5rem);
+      flex-wrap: wrap;
+    }
+
+    .social-links a {
+      color: var(--text-secondary);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: clamp(0.85rem, 2vw, 0.95rem);
+      padding: clamp(0.4rem, 1vw, 0.6rem) clamp(0.8rem, 2vw, 1rem);
+      border: 1px solid var(--border-light);
+      border-radius: 6px;
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      color: var(--gold-accent);
+      border-color: var(--gold-accent);
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    @media (min-width: 768px) {
+      .footer-content {
+        grid-template-columns: 1fr auto auto;
+        text-align: left;
+        align-items: center;
+      }
+
+      .social-links {
+        justify-content: flex-end;
+      }
+    }
+
+    /* Animations */
+    @keyframes slideInUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    .mission-card {
+      animation: slideInUp 0.6s ease-out forwards;
+    }
+
+    .mission-card:nth-child(1) { animation-delay: 0.1s; }
+    .mission-card:nth-child(2) { animation-delay: 0.2s; }
+    .mission-card:nth-child(3) { animation-delay: 0.3s; }
+
+    .team-member {
+      animation: slideInUp 0.6s ease-out forwards;
+    }
+
+    .team-member:nth-child(1) { animation-delay: 0.1s; }
+    .team-member:nth-child(2) { animation-delay: 0.2s; }
+    .team-member:nth-child(3) { animation-delay: 0.3s; }
+    .team-member:nth-child(4) { animation-delay: 0.4s; }
+
+    @media (max-width: 768px) {
+      .side-menu {
+        width: clamp(250px, 75vw, 300px);
+      }
+    }
+
+    @media (max-width: 480px) {
+      .side-menu {
+        width: clamp(240px, 85vw, 280px);
+        padding: clamp(1rem, 2vw, 1.5rem);
+        padding-top: clamp(4.5rem, 8vw, 5rem);
+      }
+
+      .side-menu a {
+        padding: clamp(0.7rem, 1.2vw, 1rem) clamp(0.8rem, 1.5vw, 1.2rem);
+      }
+
+      .cta-buttons {
+        flex-direction: column;
+      }
+
+      .btn-primary, .btn-secondary {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner">
+    <div class="brand">
+      <div class="logo-img" aria-hidden="true">
+        <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" style="width:100%;height:100%;display:block;object-fit:contain;border-radius:8px;" loading="lazy">
+      </div>
+      <div class="brand-text">
+        <h1>KARMA FOREX</h1>
+        <p>Professional Trading Strategies</p>
+      </div>
+    </div>
+    <div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebarMenu" title="Open menu">☰</button>
+    </div>
+  </header>
+
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+
+  <nav id="sidebarMenu" class="side-menu" aria-label="Sidebar Navigation">
+    <div style="padding-bottom: 20px; border-bottom: 1px solid rgba(212, 175, 55, 0.1);">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1);">
+      <h4 style="color: var(--gold-accent); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Trading</h4>
+      <a href="forex.html"><i class="fas fa-chart-line"></i> Forex Markets</a>
+      <a href="bot.html"><i class="fas fa-robot"></i> Trading Bot</a>
+      <a href="platform.html"><i class="fas fa-layer-group"></i> Trading Platform</a>
+      <a href="analysis.html"><i class="fas fa-chart-bar"></i> Market Analysis</a>
+      <a href="strategy-rooms.html"><i class="fas fa-users-cog"></i> Strategy Rooms</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1);">
+      <h4 style="color: var(--gold-accent); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Education</h4>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education Center</a>
+      <a href="education-basics.html"><i class="fas fa-seedling"></i> Trading Basics</a>
+      <a href="education-advanced.html"><i class="fas fa-rocket"></i> Advanced Strategies</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(212, 175, 55, 0.1);">
+      <h4 style="color: var(--gold-accent); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Community</h4>
+      <a href="community.html"><i class="fas fa-comments"></i> Community</a>
+    </div>
+
+    <div style="padding: 20px 0;">
+      <h4 style="color: var(--gold-accent); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Premium</h4>
+      <a href="about.html" class="active"><i class="fas fa-info-circle"></i> About</a>
+      <a href="luxury.html"><i class="fas fa-gem"></i> KARMA Premium</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="about-hero" aria-labelledby="about-title">
+      <div class="about-hero-content">
+        <h1 id="about-title">About KARMA FX-T</h1>
+        <div class="subtitle">Pioneering Professional Forex Trading</div>
+        <p>
+          KARMA FX-T is a leading forex trading platform dedicated to empowering traders 
+          of all skill levels with professional-grade tools, education, and a supportive community. 
+          Our mission is to revolutionize forex trading through innovation, transparency, and excellence.
+        </p>
+      </div>
+    </section>
+
+    <!-- Mission, Vision, Values Section -->
+    <section class="mission-section" aria-labelledby="mission-title">
+      <h2 class="section-title" id="mission-title">Our Purpose</h2>
+      <div class="mission-grid">
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-bullseye"></i>
+          </div>
+          <h3>Our Mission</h3>
+          <p>
+            To provide traders with cutting-edge technology, comprehensive education, 
+            and a thriving community that supports their journey to financial independence.
+          </p>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-telescope"></i>
+          </div>
+          <h3>Our Vision</h3>
+          <p>
+            To be the world's most trusted and innovative forex trading platform, 
+            empowering millions of traders to achieve their financial goals.
+          </p>
+        </div>
+
+        <div class="mission-card">
+          <div class="mission-icon">
+            <i class="fas fa-crown"></i>
+          </div>
+          <h3>Our Values</h3>
+          <p>
+            Innovation, Transparency, Excellence, Integrity, and Community. 
+            We are committed to the highest standards in everything we do.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Core Values Section -->
+    <section class="values-section" aria-labelledby="values-title">
+      <h2 class="section-title" id="values-title">Core Values</h2>
+      <div class="values-grid">
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-lightbulb"></i></div>
+          <h4>Innovation</h4>
+          <p>Constantly pushing boundaries and embracing new technologies to serve traders better.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-eye"></i></div>
+          <h4>Transparency</h4>
+          <p>Open communication and honest reporting in all our operations and dealings.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-award"></i></div>
+          <h4>Excellence</h4>
+          <p>Delivering premium quality in every product, service, and interaction.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-handshake"></i></div>
+          <h4>Integrity</h4>
+          <p>Maintaining the highest ethical standards and putting traders' interests first.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-people-arrows"></i></div>
+          <h4>Community</h4>
+          <p>Building a supportive ecosystem where traders learn, share, and succeed together.</p>
+        </div>
+
+        <div class="value-item">
+          <div class="value-icon"><i class="fas fa-shield-alt"></i></div>
+          <h4>Security</h4>
+          <p>Protecting trader data and funds with bank-level security infrastructure.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="stats-section" aria-labelledby="stats-title">
+      <h2 class="section-title" id="stats-title">By The Numbers</h2>
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-number">150K+</div>
+          <div class="stat-label">Active Traders</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">$2.5B+</div>
+          <div class="stat-label">Monthly Volume</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">45+</div>
+          <div class="stat-label">Supported Countries</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Trading Support</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Team Section -->
+    <section class="team-section" aria-labelledby="team-title">
+      <h2 class="section-title" id="team-title">Leadership Team</h2>
+      <div class="team-grid">
+        <div class="team-member">
+          <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="team-info">
+            <h3>D.C.KARMA</h3>
+            <p class="team-role">Founder & CEO</p>
+            <p class="team-bio">4+ years in forex trading and fintech innovation. Visionary leader committed to democratizing professional trading.</p>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="team-info">
+            <h3>Sarah Chen</h3>
+            <p class="team-role">CTO</p>
+            <p class="team-bio">Expert in blockchain and algorithmic trading. Leading our technology innovation and platform development.</p>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="team-info">
+            <h3>Michael Richardson</h3>
+            <p class="team-role">Chief Compliance Officer</p>
+            <p class="team-bio">Regulatory expert ensuring full compliance and protecting trader interests through rigorous standards.</p>
+          </div>
+        </div>
+
+        <div class="team-member">
+          <div class="team-avatar"><i class="fas fa-user-tie"></i></div>
+          <div class="team-info">
+            <h3>Emma Thompson</h3>
+            <p class="team-role">Head of Education</p>
+            <p class="team-bio">Passionate educator developing comprehensive trading courses and mentorship programs for all levels.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section" aria-labelledby="cta-title">
+      <h2 id="cta-title">Ready to Join Us?</h2>
+      <p>
+        Be part of a thriving community of traders and experience the KARMA FX-T difference. 
+        Start your trading journey today with professional tools and expert support.
+      </p>
+      <div class="cta-buttons">
+        <a href="platform.html" class="btn-primary">Open Trading Account</a>
+        <a href="education.html" class="btn-secondary">Learn More</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <div class="footer-content">
+      <p>© <span id="year">2025</span> KARMA FX-T. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#" aria-label="Twitter">Twitter</a>
+        <a href="#" aria-label="LinkedIn">LinkedIn</a>
+        <a href="#" aria-label="Instagram">Instagram</a>
+      </div>
+      <p>Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a></p>
+    </div>
+  </footer>
+
+  <script src="theme-toggle.js"></script>
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Menu toggle functionality
+    const menuToggle = document.getElementById('menuToggle');
+    const sideMenu = document.getElementById('sidebarMenu');
+    const menuOverlay = document.getElementById('menuOverlay');
+
+    function openMenu() {
+      sideMenu.classList.add('open');
+      menuOverlay.classList.add('open');
+      menuToggle.setAttribute('aria-expanded', 'true');
+    }
+
+    function closeMenu() {
+      sideMenu.classList.remove('open');
+      menuOverlay.classList.remove('open');
+      menuToggle.setAttribute('aria-expanded', 'false');
+    }
+
+    menuToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      sideMenu.classList.contains('open') ? closeMenu() : openMenu();
+    });
+
+    menuOverlay.addEventListener('click', closeMenu);
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeMenu();
+    });
+
+    sideMenu.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', closeMenu);
+    });
+  </script>
+</body>
+</html>

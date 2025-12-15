@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trading Bot - KARMA FX-T</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg-0: #000000;
+      --bg-1: #000000;
+      --glass: rgb(0, 0, 0);
+      --glass-weak: rgb(23, 37, 62);
+      --radius: 14px;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --shadow-lg: 0 10px 40px rgb(5, 17, 73);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+    }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 18px;
+      background: var(--glass);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.06);
+      backdrop-filter: blur(6px);
+      box-shadow: var(--shadow-lg);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-img {
+      width: 64px;
+      height: 64px;
+      border-radius: 10px;
+      border: 2px solid var(--gold);
+      background: #0b1320;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .brand h1 {
+      margin: 0;
+      font-family: var(--font-title);
+      font-size: 1.1rem;
+      color: var(--gold);
+    }
+
+    .brand p {
+      margin: 0;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+
+    .menu-toggle {
+      background: none;
+      border: 0;
+      color: var(--gold);
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 6px;
+      border-radius: 8px;
+    }
+
+    .menu-toggle:focus {
+      outline: 3px solid rgba(0, 255, 208, 0.12);
+    }
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      backdrop-filter: blur(2px);
+      z-index: 110;
+      transition: opacity .25s ease;
+      opacity: 0;
+    }
+
+    .menu-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    nav.side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 320px;
+      max-width: 80vw;
+      background: var(--glass);
+      padding: 22px;
+      border-left: 2px solid var(--gold);
+      box-shadow: -8px 0 40px rgba(0,0,0,0.85);
+      border-radius: 10px 0 0 10px;
+      transform: translateX(110%);
+      transition: transform .32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    nav.side-menu.open {
+      transform: translateX(0);
+    }
+
+    nav.side-menu a {
+      display: block;
+      padding: 12px 10px;
+      font-weight: 600;
+      color: var(--muted);
+      transition: all 0.25s ease;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    nav.side-menu a:hover {
+      color: var(--gold);
+      padding-left: 16px;
+      background: rgba(255, 215, 0, 0.08);
+    }
+
+    nav.side-menu a.active {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border-left: 3px solid var(--gold);
+      padding-left: 13px;
+    }
+
+    nav.side-menu h4 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    /* Hero & Premium Cards */
+    .hero {
+      position: relative;
+      padding: 8vw 2vw 3vw 2vw;
+      min-height: 420px;
+      overflow: hidden;
+      border-bottom: 2px solid rgba(255, 218, 9, 0.871);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      object-fit: cover;
+      width: 100%;
+      height: 100%;
+      opacity: 0.26;
+      filter: brightness(.7) saturate(.95);
+      transition: transform 0.6s ease, filter 0.4s ease;
+      pointer-events: none;
+    }
+
+    .hero:hover .hero-bg {
+      transform: scale(1.06);
+      filter: brightness(0.85) saturate(1.1);
+    }
+
+    .hero-card {
+      position: relative;
+      z-index: 2;
+      max-width: 900px;
+      width: 100%;
+      background: linear-gradient(180deg, var(--glass), rgb(10, 20, 38));
+      padding: 28px;
+      border-radius: var(--radius);
+      box-shadow: 0 0 60px 6px rgba(255, 217, 0, 0.382);
+      backdrop-filter: blur(6px);
+      transition: transform .35s ease, box-shadow .35s ease;
+    }
+
+    .hero:hover .hero-card {
+      transform: translateY(-3px);
+      box-shadow: 0 0 70px 8px rgba(255, 217, 0, 0.45);
+    }
+
+    .hero-card h2 {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 2.6rem);
+      margin: 0;
+      color: var(--gold);
+    }
+
+    .hero-card .subtitle {
+      font-family: var(--font-title);
+      background: linear-gradient(90deg, var(--gold) 10%, #25355c 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+      margin: 6px 0 12px;
+    }
+
+    .hero-card p {
+      color: #e9f7f8;
+      line-height: 1.45;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      background: var(--gold);
+      color: #081226;
+      padding: 12px 20px;
+      border-radius: 10px;
+      border: 0;
+      font-weight: 800;
+      margin-top: 12px;
+      cursor: pointer;
+      transition: 0.25s ease;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.45);
+    }
+
+    .btn-secondary {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.12);
+      color: var(--gold);
+      padding: 10px 16px;
+      border-radius: 8px;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.9rem;
+    }
+
+    .btn-secondary:hover {
+      background: rgba(255, 215, 0, 0.2);
+      border-color: rgba(255, 215, 0, 0.6);
+      transform: translateY(-2px);
+    }
+
+    /* Feature Items - Premium Style */
+    .feature-item {
+      background: linear-gradient(135deg, rgba(255,215,0,0.02), rgba(0,255,209,0.01));
+      border-radius: 15px;
+      padding: 22px;
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      color: var(--muted);
+      transition: all 0.35s ease;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+
+    .feature-item:hover {
+      transform: translateY(-6px);
+      border-color: rgba(255, 215, 0, 0.25);
+      box-shadow: 0 8px 35px rgba(255, 215, 0, 0.15);
+      background: linear-gradient(135deg, rgba(255,215,0,0.04), rgba(0,255,209,0.02));
+    }
+
+    .feature-item h3 {
+      color: var(--gold);
+      font-family: var(--font-title);
+      font-size: 1.15rem;
+      margin-bottom: 12px;
+    }
+
+    .feature-item p {
+      color: rgba(234,246,248,0.88);
+      line-height: 1.5;
+    }
+
+    .feature-icon {
+      color: var(--gold);
+      font-size: 2.2rem;
+    }
+
+    /* Getting Started Steps */
+    .getting-started .step {
+      background: linear-gradient(135deg, rgba(10,20,38,0.6), rgba(5,15,28,0.8));
+      border-radius: 12px;
+      padding: 20px;
+      color: var(--muted);
+      border-left: 4px solid var(--gold);
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+    }
+
+    .getting-started .step:hover {
+      transform: translateX(8px);
+      border-left-color: var(--accent-1);
+      background: linear-gradient(135deg, rgba(10,20,38,0.8), rgba(5,15,28,1));
+    }
+
+    .getting-started .step h3 {
+      color: var(--gold);
+      font-family: var(--font-title);
+    }
+
+    /* CTA Section - Premium */
+    .cta-section {
+      background: linear-gradient(135deg, rgba(255,215,0,0.08), rgba(0,255,209,0.03));
+      border-radius: 16px;
+      padding: 40px;
+      border: 2px solid rgba(255,215,0,0.2);
+      box-shadow: 0 8px 40px rgba(255,215,0,0.1);
+      transition: all 0.35s ease;
+    }
+
+    .cta-section:hover {
+      border-color: rgba(255,215,0,0.4);
+      box-shadow: 0 12px 50px rgba(255,215,0,0.15);
+      transform: translateY(-3px);
+    }
+
+    .cta-section h2 {
+      color: var(--gold);
+      font-family: var(--font-title);
+      font-size: 2rem;
+    }
+
+    .cta-section p {
+      color: rgba(234,246,248,0.95);
+      font-size: 1.05rem;
+    }
+
+    /* FAQ Section */
+    .faq-section {
+      background: linear-gradient(180deg, rgba(10,20,38,0.4), rgba(5,15,28,0.6));
+      border-radius: 16px;
+      padding: 40px;
+      border: 1px solid rgba(255, 215, 0, 0.08);
+      box-shadow: 0 8px 30px rgba(0,0,0,0.25);
+    }
+
+    .faq-section h2 {
+      color: var(--gold);
+      font-family: var(--font-title);
+      font-size: 2rem;
+    }
+
+    details {
+      margin-bottom: 15px;
+      padding: 18px;
+      background: linear-gradient(135deg, rgba(255,215,0,0.03), rgba(0,255,209,0.01));
+      border-radius: 10px;
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      cursor: pointer;
+      transition: all 0.25s ease;
+    }
+
+    details:hover {
+      border-color: rgba(255, 215, 0, 0.25);
+      background: linear-gradient(135deg, rgba(255,215,0,0.06), rgba(0,255,209,0.02));
+      box-shadow: 0 4px 20px rgba(255,215,0,0.08);
+    }
+
+    summary {
+      color: var(--gold);
+      font-weight: 700;
+      outline: none;
+      font-family: var(--font-title);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    details p {
+      color: rgba(234,246,248,0.9);
+      margin-top: 12px;
+      line-height: 1.6;
+    }
+
+    /* Bot Modal - Premium */
+    .bot-modal {
+      position: fixed;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9998;
+      background: rgba(0,0,0,0.7);
+      backdrop-filter: blur(3px);
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .25s ease, visibility .25s ease;
+    }
+
+    .bot-modal.open {
+      visibility: visible;
+      opacity: 1;
+    }
+
+    .bot-panel {
+      background: linear-gradient(180deg, rgba(11,19,32,0.98), rgba(6,10,18,0.98));
+      border: 2px solid rgba(255,215,0,0.15);
+      padding: 28px;
+      width: 780px;
+      max-width: 94%;
+      border-radius: 14px;
+      box-shadow: 0 20px 60px rgba(0,0,0,0.6);
+      color: var(--muted);
+      backdrop-filter: blur(8px);
+    }
+
+    .bot-panel h3 {
+      margin: 0 0 12px 0;
+      color: var(--gold);
+      font-family: var(--font-title);
+      font-size: 1.3rem;
+    }
+
+    .bot-row {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .bot-row .col {
+      flex: 1;
+    }
+
+    .bot-row input,
+    .bot-row select {
+      width: 100%;
+      padding: 11px;
+      border-radius: 8px;
+      background: rgba(0,0,0,0.5);
+      border: 1px solid rgba(255,215,0,0.12);
+      color: var(--muted);
+      font-family: var(--font-body);
+      transition: all 0.2s ease;
+    }
+
+    .bot-row input:focus,
+    .bot-row select:focus {
+      outline: none;
+      border-color: rgba(255,215,0,0.4);
+      background: rgba(0,0,0,0.6);
+      box-shadow: 0 0 12px rgba(255,215,0,0.1);
+    }
+
+    .bot-controls {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .bot-status {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      background: rgba(255,255,255,0.02);
+      border-radius: 8px;
+      border: 1px solid rgba(255,215,0,0.08);
+    }
+
+    .bot-indicator {
+      width: 14px;
+      height: 14px;
+      border-radius: 50%;
+      background: #444;
+      box-shadow: 0 0 8px rgba(0,0,0,0.8);
+      transition: all 0.2s ease;
+    }
+
+    .bot-indicator.active {
+      background: #00ff9d;
+      box-shadow: 0 0 16px rgba(0,255,157,0.5);
+    }
+
+    .trade-log {
+      max-height: 240px;
+      overflow-y: auto;
+      margin-top: 14px;
+      background: rgba(0,0,0,0.3);
+      padding: 12px;
+      border-radius: 8px;
+      border: 1px solid rgba(255,215,0,0.08);
+    }
+
+    .trade-log .trade {
+      padding: 8px;
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+      font-size: 0.9rem;
+      color: var(--muted);
+    }
+
+    .trade-log .trade.win {
+      color: #b8ffd3;
+    }
+
+    .trade-log .trade.loss {
+      color: #ffc0c0;
+    }
+
+    .small-muted {
+      font-size: 0.9rem;
+      color: rgba(234,246,248,0.7);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    /* Light Theme Adjustments */
+    body.light-theme .feature-item {
+      background: linear-gradient(135deg, rgba(200,150,0,0.05), rgba(100,180,200,0.03));
+      border-color: rgba(183,121,0,0.2);
+    }
+
+    body.light-theme .hero-card {
+      background: linear-gradient(180deg, #ffffff, #f8f9fa);
+      color: #1a1a1a;
+    }
+
+    body.light-theme .cta-section {
+      background: linear-gradient(135deg, rgba(183,121,0,0.08), rgba(100,180,200,0.05));
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header" role="banner" aria-label="Main header">
+    <div class="brand">
+      <div class="logo-img" aria-hidden="true"><img src="images/karma-logo.jpg" alt="" style="width:56px;height:56px;display:block;object-fit:contain" loading="lazy"></div>
+      <div>
+        <h1>KARMA BOT</h1>
+        <p class="muted">Automated Trading Assistant</p>
+      </div>
+    </div>
+    <div>
+      <button class="menu-toggle" id="menuToggle" aria-expanded="false" aria-controls="sidebarMenu" title="Open menu">☰</button>
+    </div>
+  </header>
+  <div id="menuOverlay" class="menu-overlay" aria-hidden="true"></div>
+  <script src="./inc-side-menu.js"></script>
+
+  <main class="container" style="max-width: 1000px; margin: 40px auto;">
+    <section class="hero" aria-labelledby="hero-title">
+      <article class="hero-card">
+        <h2 id="hero-title" style="text-align: center; margin-bottom: 20px;">KARMA Trading Bot</h2>
+        <div class="subtitle" style="text-align: center; margin-bottom: 20px;">24/7 Automated Trading & Market Analysis</div>
+        <p style="text-align: center; margin-bottom: 30px;">
+          Your intelligent AI-powered trading bot that executes strategies, monitors markets, and optimizes your portfolio even while you sleep.
+        </p>
+      </article>
+    </section>
+
+    <!-- AI Chat Section -->
+    <section style="margin: 40px 0; max-width: 700px; margin-left: auto; margin-right: auto;">
+      <h2 style="font-family: 'Orbitron', sans-serif; color: var(--gold); text-align: center; margin-bottom: 20px;">
+        <i class="fas fa-comments"></i> Ask KARMA Bot
+      </h2>
+      <div id="chatContainer" style="background: var(--card); border-radius: 12px; border: var(--glass-border); padding: 16px; min-height: 300px; display: flex; flex-direction: column; box-shadow: var(--shadow);">
+        <div id="chatLog" style="flex: 1; overflow-y: auto; margin-bottom: 12px; background: rgba(255,255,255,0.02); border-radius: 8px; padding: 12px; border: 1px solid rgba(255,215,0,0.04);"></div>
+        <div style="display: flex; gap: 8px;">
+          <input id="chatInput" type="text" placeholder="Ask a question about trading, strategies, or the bot..." style="flex: 1; padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.4); border: 1px solid rgba(255,215,0,0.06); color: var(--muted); font-size: 0.95rem;" />
+          <button id="chatSendBtn" type="button" class="btn-primary" style="padding: 12px 24px;"><i class="fas fa-paper-plane"></i></button>
+        </div>
+      </div>
+    </section>
+
+    <section style="margin: 40px 0;">
+      <h2 style="font-family: 'Orbitron', sans-serif; color: var(--gold); text-align: center; margin-bottom: 30px;">
+        <i class="fas fa-robot"></i> Bot Features
+      </h2>
+
+      <div class="feature-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 20px;">
+        <div class="feature-item">
+          <div class="feature-icon" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+            <i class="fas fa-chart-line"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Real-Time Monitoring</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+            24/7 market monitoring with instant alerts for trading opportunities.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+            <i class="fas fa-brain"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">AI Strategy Optimization</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+            Machine learning algorithms adapt to market conditions automatically.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+            <i class="fas fa-shield-alt"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Risk Management</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+            Built-in stop-loss, take-profit, and position sizing controls.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+            <i class="fas fa-exchange-alt"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Multi-Asset Trading</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+            Trade Forex, Crypto, Commodities, and Stocks simultaneously.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+            <i class="fas fa-bell"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Custom Alerts</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+            Get notified of opportunities that match your trading style.
+          </p>
+        </div>
+
+        <div class="feature-item">
+          <div class="feature-icon" style="font-size: 2rem; color: var(--gold); margin-bottom: 12px;">
+            <i class="fas fa-history"></i>
+          </div>
+          <h3 style="font-size: 1.1rem; margin-bottom: 8px;">Detailed Analytics</h3>
+          <p style="color: var(--muted); font-size: 0.9rem; line-height: 1.5;">
+            Complete trade history, P&L analysis, and performance metrics.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="getting-started" style="margin: 40px 0;">
+      <h2 style="font-family: 'Orbitron', sans-serif; color: var(--gold); margin-bottom: 20px;">Getting Started</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 20px;">
+        <div class="step">
+          <h3 style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-1"></i> Create Account</h3>
+          <p style="font-size: 0.9rem;">Sign up or login to access your bot dashboard.</p>
+        </div>
+
+        <div class="step">
+          <h3 style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-2"></i> Configure Strategy</h3>
+          <p style="font-size: 0.9rem;">Choose your trading strategy and set parameters.</p>
+        </div>
+
+        <div class="step">
+          <h3 style="color: var(--gold); margin-bottom: 10px;"><i class="fas fa-3"></i> Start Trading</h3>
+          <p style="font-size: 0.9rem;">Activate your bot and start earning 24/7.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta-section" style="margin: 40px 0; text-align: center;">
+      <h2 style="font-family: 'Orbitron', sans-serif; color: var(--gold); margin-bottom: 15px;">Ready to Trade Smarter?</h2>
+      <p style="margin-bottom: 25px; max-width: 500px; margin-left: auto; margin-right: auto;">
+        Join thousands of traders using KARMA Bot to maximize their profits and minimize risk.
+      </p>
+      <button id="activateBotBtn" class="btn-primary" type="button" style="padding: 14px 32px; border-radius: 10px; font-weight: 800; display: inline-block;">
+        <i class="fas fa-rocket"></i> Activate Bot Now
+      </button>
+    </section>
+
+    <!-- Bot Control Modal -->
+    <div id="botModal" class="bot-modal" role="dialog" aria-hidden="true" aria-labelledby="botPanelTitle">
+      <div class="bot-panel" role="document">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px">
+          <h3 id="botPanelTitle" style="margin:0"><i class="fas fa-robot"></i> KARMA Bot Control Panel</h3>
+          <button id="botBackBtn" type="button" style="background:none; border:none; color:var(--gold); font-size:1.5rem; cursor:pointer; padding:0" title="Close">&larr;</button>
+        </div>
+        <div class="small-muted">Configure your bot below. To connect a live exchange use a secure server-side integration (not via browser).</div>
+        <form id="botConfigForm" style="margin-top:12px">
+          <div class="bot-row">
+            <div class="col">
+              <label class="small-muted">Mode</label>
+              <select id="bot-mode" style="width:100%; padding:10px; border-radius:8px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,215,0,0.06); color:var(--muted)">
+                <option value="live">Live Trading</option>
+                <option value="paper">Paper Trading (Simulated)</option>
+              </select>
+            </div>
+            <div class="col">
+              <label class="small-muted">Primary Symbol</label>
+              <input id="bot-symbol" placeholder="e.g. EURUSD" style="width:100%; padding:10px; border-radius:8px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,215,0,0.06); color:var(--muted)" />
+            </div>
+          </div>
+
+          <div class="bot-row">
+            <div class="col">
+              <label class="small-muted">Risk per Trade (%)</label>
+              <input id="bot-risk" type="number" min="0" max="100" value="1" style="width:100%; padding:10px; border-radius:8px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,215,0,0.06); color:var(--muted)" />
+            </div>
+            <div class="col">
+              <label class="small-muted">Max Concurrent Trades</label>
+              <input id="bot-max" type="number" min="1" max="20" value="3" style="width:100%; padding:10px; border-radius:8px; background:rgba(0,0,0,0.4); border:1px solid rgba(255,215,0,0.06); color:var(--muted)" />
+            </div>
+          </div>
+
+          <div style="margin-top:8px">
+            <div class="small-muted">Live exchange connections are not supported in-browser for security reasons. Contact us to set up a secure server-side integration.</div>
+          </div>
+
+          <div class="bot-controls">
+            <button id="botSaveBtn" type="button" class="btn-secondary">Save Config</button>
+            <button id="botStartBtn" type="button" class="btn-primary"><i class="fas fa-play"></i> Start Bot</button>
+            <button id="botStopBtn" type="button" class="btn-secondary" style="display:none"><i class="fas fa-stop"></i> Stop Bot</button>
+            <button id="botAnalyzeBtn" type="button" class="btn-secondary"><i class="fas fa-magnifying-glass"></i> Analyze Symbol</button>
+            <button id="botCloseBtn" type="button" class="btn-secondary">Close</button>
+          </div>
+
+          <div style="margin-top:14px; display:flex; justify-content:space-between; align-items:center">
+            <div class="bot-status"><div id="botIndicator" class="bot-indicator" aria-hidden="true"></div><div id="botStatusText" class="small-muted">Inactive</div></div>
+            <div style="text-align:right">
+              <div class="small-muted">Uptime: <span id="botUptime">0s</span></div>
+            </div>
+          </div>
+
+          <div class="trade-log" id="tradeLog" aria-live="polite"></div>
+          <div id="analysisPanel" style="margin-top:12px; background: rgba(255,255,255,0.02); padding:12px; border-radius:8px; border:1px solid rgba(255,215,0,0.04); display:none">
+            <div id="analysisLoading" style="display:none">Analyzing...</div>
+            <div id="analysisResult"></div>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <section class="faq-section">
+      <h2 style="font-family: 'Orbitron', sans-serif; color: var(--gold); margin-bottom: 30px; text-align: center;">FAQ</h2>
+
+      <div style="max-width: 700px; margin: 0 auto;">
+        <details style="margin-bottom: 15px; padding: 15px; background: rgba(255,255,255,0.025); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.06); cursor: pointer;">
+          <summary style="color: var(--gold); font-weight: 600; outline: none;">
+            <i class="fas fa-chevron-right"></i> What is KARMA Bot?
+          </summary>
+          <p style="margin-top: 10px;">
+            KARMA Bot is an AI-powered automated trading system that executes trades based on pre-defined strategies, market conditions, and your risk preferences.
+          </p>
+        </details>
+
+        <details style="margin-bottom: 15px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.1); cursor: pointer;">
+          <summary style="color: var(--gold); font-weight: 600; outline: none;">
+            <i class="fas fa-chevron-right"></i> Is my account secure?
+          </summary>
+          <p style="color: var(--muted); margin-top: 10px;">
+            Yes! We use bank-level encryption, JWT authentication, and your API keys are never stored on our servers. All trades are authorized through your exchange API.
+          </p>
+        </details>
+
+        <details style="margin-bottom: 15px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.1); cursor: pointer;">
+          <summary style="color: var(--gold); font-weight: 600; outline: none;">
+            <i class="fas fa-chevron-right"></i> Can I customize trading strategies?
+          </summary>
+          <p style="color: var(--muted); margin-top: 10px;">
+            Absolutely! Choose from pre-built strategies or create custom ones using our visual strategy builder with no coding required.
+          </p>
+        </details>
+
+        <details style="margin-bottom: 15px; padding: 15px; background: rgba(255,255,255,0.05); border-radius: 8px; border: 1px solid rgba(255, 215, 0, 0.1); cursor: pointer;">
+          <summary style="color: var(--gold); font-weight: 600; outline: none;">
+            <i class="fas fa-chevron-right"></i> What are the fees?
+          </summary>
+          <p style="color: var(--muted); margin-top: 10px;">
+            FREE tier available with basic features. Premium plans start at $29/month with advanced strategies and priority support.
+          </p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer" role="contentinfo">
+    <p>© 2025 KARMA FX-T. All rights reserved.</p>
+    <p class="muted">Trading involves risk. Past performance is not indicative of future results.</p>
+  </footer>
+
+  <script src="theme-toggle.js"></script>
+  <script>
+    // Navigation + Bot control logic
+    document.addEventListener('DOMContentLoaded', () => {
+      // --- Menu logic (existing) ---
+      const menuToggle = document.getElementById('menuToggle');
+      const sideMenu = document.getElementById('sidebar-menu') || document.getElementById('sidebarMenu');
+      const menuOverlay = document.getElementById('menuOverlay');
+      if (menuToggle && sideMenu) {
+        function openMenu() { sideMenu.classList.add('open'); menuOverlay.classList.add('open'); menuToggle.setAttribute('aria-expanded','true'); }
+        function closeMenu(){ sideMenu.classList.remove('open'); menuOverlay.classList.remove('open'); menuToggle.setAttribute('aria-expanded','false'); }
+        menuToggle.addEventListener('click', (e)=>{ e.stopPropagation(); sideMenu.classList.contains('open') ? closeMenu() : openMenu(); });
+        menuOverlay.addEventListener('click', closeMenu);
+        document.addEventListener('keydown',(e)=>{ if(e.key==='Escape') closeMenu(); });
+        sideMenu.querySelectorAll('a').forEach(link=>link.addEventListener('click', closeMenu));
+      }
+
+      // --- Bot control logic ---
+      const ACT_KEY = 'karma_bot_config';
+      const STATUS_KEY = 'karma_bot_status';
+      const STATS_KEY = 'karma_bot_stats';
+
+      const activateBtn = document.getElementById('activateBotBtn');
+      const botModal = document.getElementById('botModal');
+      const botCloseBtn = document.getElementById('botCloseBtn');
+      const botSaveBtn = document.getElementById('botSaveBtn');
+      const botStartBtn = document.getElementById('botStartBtn');
+      const botStopBtn = document.getElementById('botStopBtn');
+      const botIndicator = document.getElementById('botIndicator');
+      const botStatusText = document.getElementById('botStatusText');
+      const botUptime = document.getElementById('botUptime');
+      const tradeLog = document.getElementById('tradeLog');
+
+      const cfgMode = document.getElementById('bot-mode');
+      const cfgSymbol = document.getElementById('bot-symbol');
+      const cfgRisk = document.getElementById('bot-risk');
+      const cfgMax = document.getElementById('bot-max');
+
+      let botInterval = null; // simulation interval
+      let uptimeInterval = null;
+
+      function loadConfig(){
+        try{ const s = localStorage.getItem(ACT_KEY); if(!s) return {}; return JSON.parse(s);}catch(e){return {};}
+      }
+      function saveConfig(cfg){ localStorage.setItem(ACT_KEY, JSON.stringify(cfg)); }
+
+      function loadStatus(){ try{ const s=localStorage.getItem(STATUS_KEY); return s?JSON.parse(s):{active:false,startedAt:null}; }catch(e){return {active:false,startedAt:null};} }
+      function saveStatus(st){ localStorage.setItem(STATUS_KEY, JSON.stringify(st)); }
+
+      function loadStats(){ try{ const s=localStorage.getItem(STATS_KEY); return s?JSON.parse(s):{trades:0,profit:0,wins:0,losses:0,history:[]}; }catch(e){return {trades:0,profit:0,wins:0,losses:0,history:[]};} }
+      function saveStats(st){ localStorage.setItem(STATS_KEY, JSON.stringify(st)); }
+
+      function formatSeconds(sec){ if(!sec) return '0s'; sec=Math.floor(sec); const h=Math.floor(sec/3600); const m=Math.floor((sec%3600)/60); const s=sec%60; if(h>0) return `${h}h ${m}m ${s}s`; if(m>0) return `${m}m ${s}s`; return `${s}s`; }
+
+      function renderStatus(){ const st = loadStatus(); if(st.active){ botIndicator.classList.add('active'); botStatusText.textContent = 'Active'; botStartBtn.style.display='none'; botStopBtn.style.display='inline-block'; const started = st.startedAt ? new Date(st.startedAt) : null; if(started){ const secs = Math.floor((Date.now()-new Date(st.startedAt))/1000); botUptime.textContent = formatSeconds(secs); } } else { botIndicator.classList.remove('active'); botStatusText.textContent = 'Inactive'; botStartBtn.style.display='inline-block'; botStopBtn.style.display='none'; botUptime.textContent='0s'; } }
+
+      function appendLog(msg, cls){ const el = document.createElement('div'); el.className='trade'; if(cls) el.classList.add(cls); el.innerHTML = `<strong>${new Date().toLocaleTimeString()}</strong> &nbsp; ${msg}`; tradeLog.insertBefore(el, tradeLog.firstChild); }
+
+      function simulateTrade(){
+        // very simple simulated trade generator
+        const cfg = loadConfig();
+        const stats = loadStats();
+        const symbol = (cfg.symbol||cfgSymbol.value||'EURUSD').toUpperCase();
+        const risk = Number(cfg.risk||cfgRisk.value||1);
+        const pnl = (Math.random()*2-1) * (risk/100) * (Math.random()*200); // random small pnl
+        const profit = Math.round(pnl*100)/100;
+        stats.trades +=1; stats.profit = Math.round((stats.profit+profit)*100)/100; if(profit>0) stats.wins+=1; else stats.losses+=1; stats.history.push({time:new Date().toISOString(),symbol,profit});
+        saveStats(stats);
+        appendLog(`${symbol} ${profit>=0?'<span style="color:#00ff9d">+':'<span style="color:#ff6868">'}${profit}$</span> — simulated trade.`, profit>=0? 'win':'loss');
+        // broadcast storage event for other tabs
+        try{ localStorage.setItem('karma_bot_last_trade', JSON.stringify({time:Date.now()})); }catch(e){}
+      }
+
+      function startBot(){ const st = { active:true, startedAt: new Date().toISOString() }; saveStatus(st); renderStatus(); // start intervals
+        if(uptimeInterval) clearInterval(uptimeInterval); uptimeInterval = setInterval(()=>{ const s=loadStatus(); if(s.startedAt) botUptime.textContent = formatSeconds(Math.floor((Date.now()-new Date(s.startedAt))/1000)); }, 1000);
+        if(botInterval) clearInterval(botInterval); botInterval = setInterval(simulateTrade, 8000 + Math.floor(Math.random()*8000));
+        appendLog('Bot started', 'info');
+      }
+
+      function stopBot(){ const st = { active:false, startedAt:null }; saveStatus(st); renderStatus(); if(uptimeInterval) { clearInterval(uptimeInterval); uptimeInterval=null; } if(botInterval){ clearInterval(botInterval); botInterval=null; } appendLog('Bot stopped', 'info'); }
+
+      // Wire UI buttons
+      if(activateBtn) activateBtn.addEventListener('click', ()=>{ botModal.classList.add('open'); botModal.setAttribute('aria-hidden','false'); // populate form from saved config
+        const cfg = loadConfig(); cfgMode.value = cfg.mode || 'live'; cfgSymbol.value = cfg.symbol || 'EURUSD'; cfgRisk.value = cfg.risk || 1; cfgMax.value = cfg.max || 3; renderStatus(); // load trade history
+        const stats = loadStats(); tradeLog.innerHTML=''; (stats.history||[]).slice().reverse().forEach(h=> appendLog(`${h.symbol} ${h.profit>=0?'<span style="color:#00ff9d">+':'<span style="color:#ff6868">'}${h.profit}$</span> — past trade`, h.profit>=0? 'win':'loss'));
+      });
+
+      if(botCloseBtn) botCloseBtn.addEventListener('click', ()=>{ botModal.classList.remove('open'); botModal.setAttribute('aria-hidden','true'); });
+
+      const botBackBtn = document.getElementById('botBackBtn');
+      if(botBackBtn) botBackBtn.addEventListener('click', ()=>{ botModal.classList.remove('open'); botModal.setAttribute('aria-hidden','true'); });
+
+      if(botSaveBtn) botSaveBtn.addEventListener('click', ()=>{
+        const cfg = { mode: cfgMode.value, symbol: cfgSymbol.value.trim(), risk: Number(cfgRisk.value), max: Number(cfgMax.value) };
+        saveConfig(cfg); appendLog('Configuration saved', 'info'); alert('Bot configuration saved locally.');
+      });
+
+      if(botStartBtn) botStartBtn.addEventListener('click', ()=>{
+        // save current form into config
+        const cfg = { mode: cfgMode.value, symbol: cfgSymbol.value.trim(), risk: Number(cfgRisk.value), max: Number(cfgMax.value) };
+        saveConfig(cfg);
+        startBot();
+      });
+
+      if(botStopBtn) botStopBtn.addEventListener('click', ()=>{ stopBot(); });
+
+      // Close modal on overlay click
+      botModal.addEventListener('click', (e)=>{ if(e.target===botModal){ botModal.classList.remove('open'); botModal.setAttribute('aria-hidden','true'); } });
+
+      // Initialize UI from storage
+      renderStatus();
+      // If bot was active, resume simulated activity
+      const s = loadStatus(); if(s.active){ // restart timers
+        startBot();
+      }
+
+      // sync across tabs: if status/config changed elsewhere, update UI
+      window.addEventListener('storage',(e)=>{
+        if(e.key===STATUS_KEY){ renderStatus(); }
+        if(e.key===STATS_KEY){ /* optionally update trade log */ }
+      });
+
+      // --- Analysis integration ---
+      const botAnalyzeBtn = document.getElementById('botAnalyzeBtn');
+      const analysisPanel = document.getElementById('analysisPanel');
+      const analysisLoading = document.getElementById('analysisLoading');
+      const analysisResult = document.getElementById('analysisResult');
+      async function analyzeSymbol(){
+        const symbol = (cfgSymbol.value || '').trim();
+        if(!symbol){ alert('Enter a symbol to analyze (e.g. EURUSD)'); return; }
+        analysisPanel.style.display='block'; analysisResult.innerHTML=''; analysisLoading.style.display='block';
+        try{
+          const resp = await fetch('http://localhost:3001/predict', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ symbol, days: 90 }) });
+          const j = await resp.json();
+          analysisLoading.style.display='none';
+          if(!resp.ok){ analysisResult.innerHTML = `<div style="color:#ff6868">Analysis error: ${j.error||j.message||resp.statusText}</div>`; return; }
+          const a = j.analysis;
+          const html = [`<div style="font-weight:700;color:var(--gold);margin-bottom:6px">Analysis — ${j.pair} (confidence: ${a.confidence}%)</div>`];
+          html.push(`<div style="font-size:0.95rem;margin-bottom:6px"><strong>Trend:</strong> ${a.trend}</div>`);
+          html.push('<div style="display:flex;gap:12px;margin-bottom:6px"><div><strong>Indicators</strong><ul style="margin:6px 0 6px 18px;color:var(--muted)"><li>SMA5: '+(a.indicators.sma5? a.indicators.sma5.toFixed(6):'n/a')+'</li><li>SMA20: '+(a.indicators.sma20? a.indicators.sma20.toFixed(6):'n/a')+'</li><li>RSI: '+(a.indicators.rsi? a.indicators.rsi.toFixed(1):'n/a')+'</li><li>Volatility: '+(a.indicators.volatility? a.indicators.volatility.toFixed(6):'n/a')+'</li><li>ATR%: '+(a.indicators.atr_pct? (a.indicators.atr_pct/100).toFixed(3)+'%':'n/a')+'</li></ul></div></div>');
+          html.push('<div style="margin-top:6px"><strong>What may go right</strong><ul style="margin:6px 0 6px 18px;color:#b8ffd3">'+a.what_right.map(s=>`<li>${s}</li>`).join('')+'</ul></div>');
+          html.push('<div style="margin-top:6px"><strong>What may go wrong</strong><ul style="margin:6px 0 6px 18px;color:#ffd3d3">'+a.what_wrong.map(s=>`<li>${s}</li>`).join('')+'</ul></div>');
+          if(a.suggestions){
+            html.push('<div style="margin-top:8px"><strong>Suggested trade parameters</strong><ul style="margin:6px 0 6px 18px;color:var(--muted)"><li>Suggested stop: '+(a.suggestions.suggested_stop_pct? (a.suggestions.suggested_stop_pct)+'%':'n/a')+'</li><li>Suggested target: '+(a.suggestions.suggested_target_pct? (a.suggestions.suggested_target_pct)+'%':'n/a')+'</li><li>Position size: '+(a.suggestions.position? (a.suggestions.position.position_size_percent+'%'):'n/a')+' (~'+(a.suggestions.position? ('$'+a.suggestions.position.position_size_amount):'')+')</li></ul></div>');
+          }
+          html.push('<div style="margin-top:8px;color:var(--muted)">Note: This is simple technical analysis using public FX rates and heuristic rules. It is NOT financial advice. Only you should place trades.</div>');
+          analysisResult.innerHTML = html.join('');
+        }catch(err){ analysisLoading.style.display='none'; analysisResult.innerHTML = `<div style="color:#ff6868">Analysis failed: ${err.message}</div>`; }
+      }
+      if(botAnalyzeBtn) botAnalyzeBtn.addEventListener('click', analyzeSymbol);
+
+      // --- Chat logic ---
+      const chatInput = document.getElementById('chatInput');
+      const chatSendBtn = document.getElementById('chatSendBtn');
+      const chatLog = document.getElementById('chatLog');
+      async function sendMessage(){
+        const msg = chatInput.value.trim(); if(!msg) return; chatInput.value='';
+        const userEl = document.createElement('div'); userEl.style.cssText='margin-bottom:8px; padding:8px 12px; background:rgba(255,215,0,0.08); border-radius:8px; color:var(--muted); border-left:3px solid var(--gold)'; userEl.textContent='You: '+msg; chatLog.appendChild(userEl); chatLog.scrollTop = chatLog.scrollHeight;
+        try{
+          const resp = await fetch('http://localhost:3001/chat', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ message: msg }) });
+          const j = await resp.json();
+          const botEl = document.createElement('div'); botEl.style.cssText='margin-bottom:8px; padding:8px 12px; background:rgba(0,255,157,0.06); border-radius:8px; color:#b8ffd3; border-left:3px solid #00ff9d'; botEl.textContent='KARMA Bot: '+(j.reply||'No response'); chatLog.appendChild(botEl); chatLog.scrollTop = chatLog.scrollHeight;
+        }catch(err){ const errEl = document.createElement('div'); errEl.style.cssText='margin-bottom:8px; padding:8px 12px; background:rgba(255,100,100,0.08); border-radius:8px; color:#ffc0c0'; errEl.textContent='Chat error: '+err.message; chatLog.appendChild(errEl); }
+      }
+      if(chatSendBtn) chatSendBtn.addEventListener('click', sendMessage);
+      if(chatInput) chatInput.addEventListener('keypress', (e)=>{ if(e.key==='Enter') sendMessage(); });
+
+    });
+  </script>
+</body>
+</html>

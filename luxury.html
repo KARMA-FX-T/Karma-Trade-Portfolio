@@ -1,0 +1,1084 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="KARMA LUXURY - Premium Luxury Fashion & Accessories. Explore exclusive designer clothing, watches, accessories and more.">
+  <title>KARMA LUXURY | Premium Luxury Fashion</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Poppins:wght@400;600;700;800;900&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+  <style>
+    :root {
+      --primary-color: #D4AF37;
+      --secondary-color: #222;
+      --accent-color: #f5ebe0;
+      --bg-color: #f9f7f1;
+      --luxury-bg: #0F0F0F;
+      --radius: 16px;
+      --card-shadow: 0 8px 32px 0 rgba(0,0,0,.15);
+      --nav-shadow: 0 2px 12px 0 rgba(0,0,0,0.08);
+      --transition: 0.3s cubic-bezier(.55,0,.1,1);
+    }
+    body {
+      font-family: 'Roboto', Arial, sans-serif;
+      background: linear-gradient(120deg, #000, #0a0a0a);
+      color: #eaf6f8;
+      margin: 0;
+      padding: 0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+    header {
+      background: #000;
+      box-shadow: 0 2px 12px 0 rgba(0,0,0,0.3);
+      border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      padding: 0.8em 1.5em;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: sticky; 
+      top: 0; 
+      z-index: 100;
+      flex-wrap: wrap;
+      gap: 1em;
+    }
+    .logo { 
+      display: flex; 
+      align-items: center; 
+      gap: 12px;
+      min-width: 0;
+    }
+    .logo img.section-logo-badge {
+      height: 52px; 
+      width: 52px;
+      border-radius: 8px;
+      background: #0b1320;
+      padding: 4px; 
+      border: 2px solid #ffd700;
+      box-shadow: 0 2px 12px 0 rgba(212, 175, 55, 0.3);
+      object-fit: contain;
+      flex-shrink: 0;
+    }
+    .site-title {
+      font-family: 'Poppins', 'Roboto', sans-serif;
+      font-size: clamp(1.2em, 4vw, 1.8em); 
+      font-weight: 800; 
+      color: #ffd700;
+      letter-spacing: 2px; 
+      text-shadow: 0 2px 8px rgba(212, 175, 55, 0.3);
+      margin: 0;
+      word-break: break-word;
+    }
+    .menu-bar { 
+      display: flex; 
+      align-items: center; 
+      gap: 1em;
+      flex-shrink: 0;
+    }
+    .menu-toggle {
+      font-size: 1.8em;
+      color: #ffd700;
+      background: none;
+      border: none;
+      cursor: pointer;
+      outline: none;
+      padding: 4px 8px;
+      transition: color 0.2s;
+    }
+    .menu-toggle:hover {
+      color: #eaf6f8;
+    }
+    .cart-btn {
+      background: none;
+      border: none;
+      position: relative;
+      font-size: 1.5em;
+      color: #ffd700;
+      cursor: pointer;
+      transition: color .2s;
+      padding: 4px 8px;
+    }
+    .cart-btn:hover { 
+      color: #eaf6f8;
+    }
+    .cart-qty-badge {
+      position: absolute;
+      top: -6px; right: -10px;
+      background: #f68b1e;
+      color: #fff;
+      border-radius: 11px;
+      font-size: .95em;
+      font-weight: 600;
+      padding: 1.2px 6px;
+      min-width: 23px;
+      text-align: center;
+      border: 2px solid #fff;
+    }
+    .menu-overlay {
+      position: fixed;
+      top: 0; left: 0; right: 0; bottom: 0;
+      background: rgba(0,0,0,0.45);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity var(--transition);
+      z-index: 101;
+    }
+    .menu-overlay.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .side-menu {
+      position: fixed;
+      top: 0; 
+      right: 0;
+      height: 100vh; 
+      width: 280px;
+      max-width: 85vw;
+      background: #000;
+      box-shadow: -8px 0 40px rgba(0,0,0,.85);
+      border-left: 2px solid var(--primary-color);
+      transform: translateX(105%);
+      transition: transform var(--transition);
+      z-index: 102;
+      display: flex; 
+      flex-direction: column;
+      padding-top: 1.8em;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+    .side-menu.open { transform: translateX(0);}
+    .side-menu a {
+      padding: 1em 2em;
+      font-weight: 600; color: #eaf6f8;
+      text-decoration: none;
+      display: flex; align-items: center; gap: .8em;
+      font-size: 1.07em;
+      border-left: 4px solid transparent; transition: background .12s, border-color .16s;
+      position: relative;
+    }
+    .side-menu a.active, .side-menu a:hover {
+      background: rgba(212, 175, 55, 0.1);
+      color: var(--primary-color);
+      border-left: 4px solid var(--primary-color);
+    }
+    .side-menu .dropdown { position: relative; }
+    .side-menu .dropdown > a:after {
+      font-family: 'FontAwesome';
+      content: "\f078";
+      font-weight: 900;
+      margin-left: auto; font-size: .8em;
+      transition: transform .18s;
+    }
+    .side-menu .dropdown-content {
+      display: none; flex-direction: column;
+      background: rgba(0, 0, 0, 0.7); border-left: 2.5px solid var(--primary-color);
+      overflow: hidden; margin-left: 24px; margin-right: 8px; margin-bottom: 0.3em;
+      border-radius: 0 0 var(--radius) var(--radius);
+    }
+    .side-menu .dropdown:hover .dropdown-content,
+    .side-menu .dropdown:focus-within .dropdown-content {
+      display: flex;
+    }
+    .side-menu .dropdown-content a {
+      font-size: .96em; padding: .70em 1.3em; color: #b0d4e3;
+      border-left: none; background: none; border-radius: 0;
+    }
+    .side-menu .dropdown-content a:hover {
+      background: rgba(212, 175, 55, 0.08); color: var(--primary-color);
+    }
+    /* Cart Drawer */
+    .cart-drawer {
+      position: fixed; 
+      top: 0; 
+      right: 0; 
+      height: 100vh; 
+      width: 410px;
+      max-width: 90vw;
+      background: #fff; 
+      color: #222;
+      box-shadow: -2px 0 24px 0 #2225;
+      transform: translateX(110%);
+      transition: transform 0.24s cubic-bezier(.8,-0.01,0,1.02);
+      z-index: 101;
+      display: flex; 
+      flex-direction: column;
+      overflow-y: auto;
+    }
+    .cart-drawer.open { transform: translateX(0);}
+    .cart-header {
+      display: flex; 
+      align-items: center;
+      padding: 1em 1.2em; 
+      border-bottom: 1px solid #f2f2f2;
+      background: #fff6ea;
+      justify-content: space-between;
+      flex-shrink: 0;
+    }
+    .close-cart { 
+      font-size: 1.6em; 
+      cursor: pointer; 
+      color: var(--primary-color); 
+      background: none; 
+      border: none;
+      padding: 0;
+      flex-shrink: 0;
+    }
+    .cart-title { 
+      font-family: "Poppins", sans-serif;
+      color: var(--primary-color);
+      font-size: 1.1em;
+      font-weight: 900;
+      margin: 0;
+    }
+    .cart-content { 
+      flex: 1; 
+      overflow-y: auto; 
+      padding: 1em 1.2em;
+    }
+    .cart-item {
+      display: flex; align-items: center; gap: 1em;
+      border-bottom: 1px solid #ede2d8; padding-bottom: 1.15em; margin-bottom: 1.15em;
+    }
+    .cart-item:last-child {border-bottom:none;}
+    .cart-item img { width:70px;height:70px;object-fit:cover;
+      border-radius:16px;border:1.5px solid #eee;}
+    .cart-item-info { flex:1;}
+    .cart-item-title { font-weight:600; margin:0; color:#f68b1e;}
+    .cart-item-price { color:#333; font-weight:700; margin:.2em 0 .5em 0;}
+    .cart-item-qty-row {display:flex;align-items:center;gap:.5em;}
+    .cart-qty-btn {
+      background:#f68b1e; color:#fff; border:none; border-radius:8px; width:27px;height:27px;
+      font-size:1.28em; font-weight:900; cursor:pointer; transition: background .13s;
+    }
+    .cart-qty-btn:disabled { opacity: .6;}
+    .remove-cart-item {background:none;color:red;border:none;font-size:1em;cursor:pointer;}
+    .cart-footer {
+      border-top: 1px solid #f2f2f2; 
+      padding: 1em 1.2em;
+      background: #fff6ea;
+      display: flex; 
+      flex-direction: column; 
+      gap: 0.8em;
+      flex-shrink: 0;
+    }
+    .cart-summary-row {
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .cart-total-label {color:#222;font-weight:600;}
+    .cart-total-value {color:#f68b1e;font-size:1.13em;font-weight:900;}
+    .btn-checkout {
+      background: linear-gradient(90deg, var(--primary-color) 80%, #222 100%);
+      color: #fff5e5;
+      border-radius: 2em; border: none; padding: .85em 0; font-size: 1.1em;
+      font-weight: 700; letter-spacing: 0.01em;
+      margin-top: .3em; cursor: pointer;
+      box-shadow: 0 2px 8px 0 #f68b1e22; width: 100%;
+      transition: background .19s, color .13s;
+    }
+    .btn-checkout:hover {background:#222;color:#FF9300;}
+    .empty-cart {
+      color:#999; text-align:center; padding: 2.8em 0; font-size:1.1em; font-weight:500;
+    }
+    /* Payment Modal */
+    .modal-backdrop {
+      position: fixed;top:0;left:0;right:0;bottom:0;
+      background:rgba(0,0,0,.50);z-index:2200;display:flex;align-items:center;justify-content:center;
+      transition:opacity .2s;
+    }
+    .payment-modal {
+      background:#fff; color:#222;
+      border-radius:18px; box-shadow:0 8px 48px 4px #18192134;
+      padding:2em 2.5em; max-width:470px; width:97vw;
+      display:flex;flex-direction:column;align-items:center;z-index:2210;
+    }
+    .payment-modal h2 { color:#f68b1e;font-family:Orbitron,sans-serif; margin-top:0;}
+    .payment-modal p { color:#222;font-size:1.09em;}
+    .payment-success {
+      background:#f2fff1;color:#29be41;border-radius:11px;padding:1em;font-weight:700;margin-bottom:.7em;
+      box-shadow:0 2px 6px #2dbd4214;
+    }
+    .payment-modal .btn-checkout {margin-top:1.2em;padding:.8em 2em;}
+    .payment-modal input, .payment-modal select {
+      width:100%; padding: .9em; margin: .5em 0 1em; border-radius:8px;
+      border:1.3px solid #e1e1e6; font-size:1.03em;
+    }
+    @media (max-width: 600px) {
+      .cart-drawer {width:99vw;}
+      .payment-modal {padding:1em;}
+    }
+    /* Luxury Section and Footer (as before, omitted for brevity; paste old code) */
+    .luxury-section {
+      max-width: 1300px; 
+      margin: 2em auto 1em;
+      background: linear-gradient(120deg, #0a0a0a, #000); 
+      border-radius: var(--radius);
+      box-shadow: var(--card-shadow); 
+      padding: clamp(1.5em, 4vw, 2.8em) clamp(1em, 4vw, 2em); 
+      color: #eaf6f8;
+      position: relative; 
+      z-index: 0;
+      border: 1px solid rgba(212, 175, 55, 0.15);
+    }
+    .luxury-section h2 { display: flex; align-items: center; gap: .7em;
+      color: var(--primary-color); font-size: 2.1em; margin-bottom: 0.2em;
+      font-family: 'Orbitron', sans-serif; letter-spacing: 2px; font-weight: 900;
+    }
+    .luxury-section p { font-size: 1.1em; margin-bottom: 2em; color: #dadada;}
+    .luxury-gallery {
+      display: grid; 
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: clamp(1.2em, 3vw, 2em); 
+      margin-bottom: 2.3em; 
+      width: 100%;
+    }
+    .luxury-item {
+      background: rgba(10, 10, 10, 0.8); border-radius: var(--radius); box-shadow: var(--card-shadow);
+      overflow: hidden; display: flex; flex-direction: column; align-items: flex-start;
+      padding: 1.4em; transition: transform .18s, box-shadow .21s;
+      border: 1.3px solid rgba(212, 175, 55, 0.2); position: relative;
+      backdrop-filter: blur(4px);
+    }
+    .luxury-item:hover {
+      transform: translateY(-5px) scale(1.013); box-shadow: 0 8px 32px 0 #f68b1e22;
+      border: 1.3px solid var(--primary-color);
+    }
+    .luxury-item img { 
+      width: 100%; 
+      height: 200px; 
+      object-fit: cover;
+      border-radius: var(--radius); 
+      margin-bottom: 1.1em; 
+      background: #fff; 
+      box-shadow: 0 2px 10px 0 #18192120;
+    }
+    .luxury-item h3 {margin: 0 0 0.3em; color: var(--primary-color);
+      font-size: 1.2em; font-family: 'Orbitron', 'Roboto', sans-serif;}
+    .luxury-tags {
+      display: flex; gap: .7em; margin-bottom: 0.7em; flex-wrap: wrap;
+    }
+    .luxury-tag {
+      display: flex; align-items: center; gap: .38em;
+      background: rgba(212, 175, 55, 0.12); color: #d4c5a0;
+      font-size: .94em; padding: .28em .85em; border-radius: 1em;
+      font-weight: 500; box-shadow: 0 1.5px 6px 0 #f68b1e16;
+      border: 1px solid rgba(212, 175, 55, 0.25);
+    }
+    .luxury-item p { color: #d0dce8; font-size: 1em; margin-bottom: 1.8em;}
+    .btn-primary {
+      padding: 0.66em 1.8em; 
+      border: none; 
+      border-radius: 2em;
+      background: linear-gradient(90deg, var(--primary-color) 80%, #222 100%);
+      color: #fff5e5; 
+      font-weight: 700; 
+      font-size: clamp(0.9em, 2vw, 1.1em); 
+      cursor: pointer;
+      transition: box-shadow .19s, background .17s, color .13s;
+      box-shadow: 0 2px 8px 0 #D4AF3722;
+      text-transform: uppercase; 
+      letter-spacing: .03em;
+      position: absolute; 
+      bottom: 1.5em; 
+      right: 1.5em;
+      white-space: nowrap;
+    }
+    .btn-primary:hover {
+      background: #fff5e5; color: var(--primary-color);
+      border: 1.6px solid var(--primary-color); box-shadow: 0 4px 28px 2px #f68b1e33;
+    }
+    @media (max-width: 800px) {
+      header {
+        padding: 0.8em 1em;
+      }
+      .site-title {
+        font-size: 1.3em;
+      }
+      .logo img.section-logo-badge {
+        height: 44px;
+        width: 44px;
+      }
+      .luxury-section { 
+        padding: 1.2em 1em;
+        margin: 1em auto;
+      }
+      .luxury-gallery { 
+        grid-template-columns: 1fr;
+      }
+      .luxury-item img {
+        height: 160px;
+      }
+      .btn-primary {
+        position: static; 
+        margin-top: 1em;
+        width: 100%;
+      }
+      .menu-bar {
+        gap: 0.5em;
+      }
+    }
+    @media (max-width: 600px) {
+      header {
+        padding: 0.6em 0.8em;
+        gap: 0.8em;
+      }
+      .site-title {
+        font-size: 1.1em;
+        letter-spacing: 1px;
+      }
+      .logo img.section-logo-badge {
+        height: 40px;
+        width: 40px;
+      }
+      .cart-drawer {
+        width: 95vw;
+      }
+      .menu-toggle,
+      .cart-btn {
+        font-size: 1.4em;
+      }
+      .luxury-section { 
+        padding: 1em 0.8em;
+      }
+      .luxury-gallery {
+        gap: 1em;
+      }
+      .btn-primary {
+        font-size: 0.9em;
+        padding: 0.6em 1.2em;
+      }
+      .cart-item img {
+        width: 60px;
+        height: 60px;
+      }
+      .luxury-item h3 {
+        font-size: 1.1em;
+      }
+    }
+    .luxury-benefits { margin-top: 2.2em;}
+    .luxury-benefits h4 { color: #ffd700; font-size: 1.25em;
+      display: flex; align-items: center; gap: .5em; margin-bottom: .8em; }
+    .luxury-benefits ul { list-style: none; padding: 0; margin: 0; color: #c9d5e3;}
+    .luxury-benefits ul li { padding: .5em 0; font-size: 1.08em;
+      display: flex; align-items: center; gap: .64em; border-bottom: 1px solid rgba(212, 175, 55, 0.1);
+      font-weight: 500;}
+    footer { background: #000; color: #d0dce8; padding: 2.2em 0 1em;
+      font-size: 1.03em; margin-top: 3em; text-align:center; border-top: 2px solid rgba(212, 175, 55, 0.2);}
+    .footer-content { max-width: 1100px; margin:auto; display: flex; flex-wrap:wrap; justify-content:center; align-items:center; flex-direction:column; gap: 1.25em;}
+    .footer-content p { margin: 0.5em 0; }
+    .footer-content a { color: var(--primary-color); text-decoration: none; margin: 0 .7em;}
+    .footer-content a:hover { text-decoration: underline; color: #fffbe3;}
+    .social-links { display: flex; gap: 1.2em;}
+    .social-links a {
+      color: #fff4db; display: flex; align-items: center; gap: .35em; font-size: 1em;
+    }
+    .social-links a:hover { color: var(--primary-color);}
+  </style>
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="logo">
+      <img src="images/karma-logo.jpeg" alt="KARMA LUXURY logo" class="section-logo-badge" />
+      <div>
+        <h1 class="site-title">KARMA LUXURY</h1>
+      </div>
+    </div>
+    <nav class="menu-bar">
+      <button class="menu-toggle" id="menu-toggle" aria-label="Toggle Menu" title="Toggle Menu"><i class="fas fa-bars"></i></button>
+      <button class="cart-btn" id="cart-btn" aria-label="Shopping Cart" title="Shopping Cart">
+        <i class="fas fa-shopping-cart"></i>
+        <span class="cart-qty-badge" id="cart-badge" style="display:none">0</span>
+      </button>
+    </nav>
+  </header>
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <nav class="side-menu" id="sidebar-menu">
+    <div style="padding-bottom: 20px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Trading</h4>
+      <a href="forex.html"><i class="fas fa-chart-line"></i> Forex Markets</a>
+      <a href="bot.html"><i class="fas fa-robot"></i> Trading Bot</a>
+      <a href="platform.html"><i class="fas fa-layer-group"></i> Trading Platform</a>
+      <a href="platform-features.html"><i class="fas fa-star"></i> Platform Features</a>
+      <a href="platform-tools.html"><i class="fas fa-wrench"></i> Trading Tools</a>
+      <a href="analysis.html"><i class="fas fa-chart-bar"></i> Market Analysis</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Education</h4>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education Center</a>
+      <a href="education-basics.html"><i class="fas fa-seedling"></i> Trading Basics</a>
+      <a href="education-advanced.html"><i class="fas fa-rocket"></i> Advanced Strategies</a>
+      <a href="education-mentorship.html"><i class="fas fa-users"></i> Mentorship Program</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Community</h4>
+      <a href="community.html"><i class="fas fa-comments"></i> Community</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--primary-color); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Shop</h4>
+      <a href="luxury.html" class="active"><i class="fas fa-shopping-bag"></i> KARMA LUXURY Collections</a>
+    </div>
+
+    <div style="padding: 20px 0;">
+      <h4 style="color: var(--primary-color); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase; display: flex; align-items: center; gap: 6px;"><i class="fas fa-crown"></i> Premium Support</h4>
+      <a href="contact.html" style="padding: 10px 12px; margin-bottom: 8px; background: linear-gradient(135deg, rgba(212, 175, 55, 0.15), rgba(0, 255, 208, 0.05)); display: flex; align-items: center; gap: 8px; color: var(--primary-color); border: 1px solid rgba(212, 175, 55, 0.25); border-radius: 6px; cursor: pointer; font-weight: 600; font-size: 0.9em; text-decoration: none; transition: all 0.3s; border-left: 3px solid var(--primary-color);"><i class="fas fa-headset"></i> Contact Us</a>
+    </div>
+  </nav>
+
+  <!-- Cart Drawer -->
+  <aside class="cart-drawer" id="cart-drawer">
+    <div class="cart-header">
+      <div class="cart-title"><i class="fas fa-shopping-cart"></i> Your Cart</div>
+      <button class="close-cart" id="close-cart" aria-label="Close Cart">&times;</button>
+    </div>
+    <div class="cart-content" id="cart-content"><div class="empty-cart">Your cart is empty.</div></div>
+    <div class="cart-footer" id="cart-footer" style="display:none;">
+      <div class="cart-summary-row">
+        <div class="cart-total-label">Delivery:</div>
+        <div id="cart-delivery-amount">$20.00</div>
+      </div>
+      <div class="cart-summary-row">
+        <div class="cart-total-label">Total:</div>
+        <div class="cart-total-value" id="cart-total-amount">$0.00</div>
+      </div>
+      <button class="btn-checkout" id="checkout-btn">Checkout & Pay for Delivery</button>
+    </div>
+  </aside>
+  <div id="cart-modal-root"></div>
+  <!-- Luxury Section -->
+  <section class="luxury-section">
+    <h2><i class="fas fa-crown"></i> KARMA LUXURY - Premium Fashion & Accessories</h2>
+    <p>Elevate your lifestyle with our exclusive collection of premium designer clothing, luxury watches, accessories, and more. Handpicked from the world's finest artisans.</p>
+    <div class="luxury-gallery" id="product-list">
+      <!-- Rendered by JS below -->
+    </div>
+    <div class="luxury-benefits">
+      <h4><i class="fas fa-star"></i> Why Choose KARMA LUXURY?</h4>
+      <ul>
+        <li><i class="fas fa-check-circle"></i> 100% Authentic - Certificate of Authenticity</li>
+        <li><i class="fas fa-gem"></i> Premium Materials & Craftsmanship</li>
+        <li><i class="fas fa-crown"></i> Exclusive Limited Edition Collections</li>
+        <li><i class="fas fa-box"></i> Luxury Gift Packaging & White Glove Delivery</li>
+        <li><i class="fas fa-globe"></i> Worldwide Shipping in 2-5 Business Days</li>
+        <li><i class="fas fa-refresh"></i> 30-Day Money-Back Guarantee</li>
+      </ul>
+    </div>
+  </section>
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 KARMA LUXURY. All rights reserved.</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+      <p>Contact: <a href="mailto:info@karmaluxury.com">info@karmaluxury.com</a></p>
+    </div>
+  </footer>
+  <!-- App Scripts -->
+  <script>
+    // Luxury Products Demo - KARMA LUXURY Collection
+    const PRODUCTS = [
+      {
+        id: 1,
+        name: "Platinum Diamond Watch",
+        price: 2850,
+        category: "Watches",
+        img: "https://i.pinimg.com/1200x/7f/d5/dd/7fd5dde3f5b43498e2b2c273b50cf533.jpg",
+        tags: [
+          { icon: "gem", text: "Swiss Made" },
+          { icon: "crown", text: "Luxury" },
+          { icon: "sparkles", text: "Diamond Bezel" }
+        ],
+        desc: "Exquisite Swiss-made timepiece with diamond bezel and leather strap. A true collector's item."
+      },
+      {
+        id: 2,
+        name: "Black Leather Blazer",
+        price: 1450,
+        category: "Clothing",
+        img: "https://images.unsplash.com/photo-1519052537078-e6302a4968d4?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "star", text: "Italian Leather" },
+          { icon: "crown", text: "Premium" },
+          { icon: "check", text: "Tailored Fit" }
+        ],
+        desc: "Hand-stitched Italian leather blazer with silk lining. Perfect for formal occasions."
+      },
+      {
+        id: 3,
+        name: "Gold Aviator Sunglasses",
+        price: 580,
+        category: "Glasses",
+        img: "https://images.unsplash.com/photo-1572635196237-14b3f281503f?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "sun", text: "UV Protected" },
+          { icon: "gem", text: "Gold Plated" },
+          { icon: "sparkles", text: "Crystal Lenses" }
+        ],
+        desc: "Classic gold-plated aviators with crystal lenses and premium UV protection."
+      },
+      {
+        id: 4,
+        name: "Cashmere Wool Coat",
+        price: 1920,
+        category: "Clothing",
+        img: "https://images.unsplash.com/photo-1539533057440-7db51fe40e9f?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "leaf", text: "Cashmere Blend" },
+          { icon: "crown", text: "Designer" },
+          { icon: "check", text: "Hand Finished" }
+        ],
+        desc: "Luxurious 100% cashmere blend coat with hand-finished details. Timeless elegance."
+      },
+      {
+        id: 5,
+        name: "Emerald Statement Ring",
+        price: 3200,
+        category: "Rings",
+        img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "gem", text: "Emerald Stone" },
+          { icon: "crown", text: "18K Gold" },
+          { icon: "sparkles", text: "Handcrafted" }
+        ],
+        desc: "18K white gold ring featuring a certified Colombian emerald with diamond accents."
+      },
+      {
+        id: 6,
+        name: "Premium Oxford Shoes",
+        price: 895,
+        category: "Shoes",
+        img: "https://images.unsplash.com/photo-1564584476514-f2305a5ec192?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "shoe-prints", text: "Handmade" },
+          { icon: "gem", text: "Full Grain" },
+          { icon: "check", text: "Leather Sole" }
+        ],
+        desc: "Handcrafted Oxford shoes with full grain leather and leather sole. Italian artisan quality."
+      },
+      {
+        id: 7,
+        name: "Silk Evening Top",
+        price: 720,
+        category: "Tops",
+        img: "https://images.unsplash.com/photo-1551565132-f72b27e84530?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "star", text: "100% Silk" },
+          { icon: "gem", text: "Designer" },
+          { icon: "sparkles", text: "Embroidered" }
+        ],
+        desc: "Hand-embroidered silk top with intricate beadwork. Perfect for evening events."
+      },
+      {
+        id: 8,
+        name: "Tailored Wool Trousers",
+        price: 650,
+        category: "Trousers",
+        img: "https://images.unsplash.com/photo-1594938298603-c8148c4dae35?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "crown", text: "Italian Wool" },
+          { icon: "check", text: "Hand Tailored" },
+          { icon: "gem", text: "Premium" }
+        ],
+        desc: "Impeccably tailored wool trousers with a perfect drape. Custom fit available."
+      },
+      {
+        id: 9,
+        name: "Luxury Panama Hat",
+        price: 425,
+        category: "Caps & Hats",
+        img: "https://images.unsplash.com/photo-1552062407-291826ab63fd?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "crown", text: "Panama Straw" },
+          { icon: "gem", text: "Handwoven" },
+          { icon: "check", text: "Silk Band" }
+        ],
+        desc: "Authentic handwoven Panama hat with silk band. Classic elegance for summer."
+      },
+      {
+        id: 10,
+        name: "Rose Gold Diamond Bracelet",
+        price: 2100,
+        category: "Accessories",
+        img: "https://images.unsplash.com/photo-1599643478518-a784e5dc4c8f?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "gem", text: "Diamond Studded" },
+          { icon: "crown", text: "14K Rose Gold" },
+          { icon: "sparkles", text: "VVS1 Clarity" }
+        ],
+        desc: "14K rose gold bracelet set with 2.5 carats of VVS1 diamonds."
+      },
+      {
+        id: 11,
+        name: "Italian Leather Messenger Bag",
+        price: 1250,
+        category: "Accessories",
+        img: "https://images.unsplash.com/photo-1553062407-98eeb64c6a62?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "leaf", text: "Italian Leather" },
+          { icon: "crown", text: "Hand Stitched" },
+          { icon: "gem", text: "Premium" }
+        ],
+        desc: "Hand-stitched Italian leather messenger bag with gold hardware and luxury lining."
+      },
+      {
+        id: 12,
+        name: "Vintage Inspired Baseball Cap",
+        price: 185,
+        category: "Caps & Hats",
+        img: "https://images.unsplash.com/photo-1564076369788-c3f10c51e198?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "star", text: "Cotton Canvas" },
+          { icon: "gem", text: "Designer" },
+          { icon: "crown", text: "Limited Edition" }
+        ],
+        desc: "Vintage-inspired baseball cap in premium cotton canvas with embroidered logo."
+      },
+      {
+        id: 13,
+        name: "Luxury Chronograph Watch",
+        price: 3500,
+        category: "Watches",
+        img: "https://images.unsplash.com/photo-1523293182086-7651a899d37f?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "gem", text: "Chronograph" },
+          { icon: "crown", text: "Swiss Automatic" },
+          { icon: "sparkles", text: "Titanium Case" }
+        ],
+        desc: "Swiss automatic chronograph with titanium case and sapphire crystal. Exceptional craftsmanship."
+      },
+      {
+        id: 14,
+        name: "Designer Jeans",
+        price: 320,
+        category: "Trousers",
+        img: "https://images.unsplash.com/photo-1542272604-787c62d465d1?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "check", text: "Organic Cotton" },
+          { icon: "gem", text: "Premium Denim" },
+          { icon: "crown", text: "Italian Made" }
+        ],
+        desc: "Premium organic cotton denim with Italian design. Timeless style and comfort."
+      },
+      {
+        id: 15,
+        name: "Cat Eye Luxury Sunglasses",
+        price: 495,
+        category: "Glasses",
+        img: "https://images.unsplash.com/photo-1509631179647-0177331693ae?w=400&h=300&fit=crop",
+        tags: [
+          { icon: "gem", text: "Designer Frame" },
+          { icon: "sun", text: "Polarized" },
+          { icon: "sparkles", text: "Acetate" }
+        ],
+        desc: "Iconic cat-eye design with polarized lenses. Premium acetate frame with gold accents."
+      }
+    ];
+
+    // Shopping Cart State
+    let CART = [];
+
+    // Utility: render products
+    function renderProducts() {
+      const pl = document.getElementById('product-list');
+      pl.innerHTML = PRODUCTS.map(p => `
+        <div class="luxury-item" data-id="${p.id}">
+          <img src="${p.img}" alt="${p.name}">
+          <h3>${p.name}</h3>
+          <div class="luxury-tags">
+            ${p.tags.map(tag => `<span class="luxury-tag"><i class="fas fa-${tag.icon}"></i> ${tag.text}</span>`).join('')}
+          </div>
+          <p>${p.desc}</p>
+          <div style="font-size:1.21em;font-weight:700;color:#fff;margin-bottom:.7em;">$${p.price.toFixed(2)}</div>
+          <button class="btn-primary add-to-cart-btn" data-id="${p.id}">Add to Cart</button>
+        </div>
+      `).join('');
+    }
+
+    // Utility: render cart
+    function renderCart() {
+      const cc = document.getElementById('cart-content');
+      const cf = document.getElementById('cart-footer');
+      const badge = document.getElementById('cart-badge');
+      if (!CART.length) {
+        cc.innerHTML = `<div class="empty-cart">Your cart is empty.</div>`;
+        cf.style.display = 'none';
+        badge.style.display = "none";
+        return;
+      }
+      badge.innerText = CART.reduce((s, x) => s + x.qty, 0);
+      badge.style.display = "";
+      cf.style.display = "";
+      cc.innerHTML = CART.map(item => `
+        <div class="cart-item" data-id="${item.id}">
+          <img src="${item.img}" alt="${item.name}">
+          <div class="cart-item-info">
+            <div class="cart-item-title">${item.name}</div>
+            <div class="cart-item-price">$${item.price.toFixed(2)}</div>
+            <div class="cart-item-qty-row">
+              <button class="cart-qty-btn" onclick="adjustQty(${item.id},-1)" ${item.qty<=1?'disabled':''}>-</button>
+              <span>${item.qty}</span>
+              <button class="cart-qty-btn" onclick="adjustQty(${item.id},1)">+</button>
+              <button class="remove-cart-item" onclick="removeCartItem(${item.id})" title="Remove from cart"><i class="fa fa-trash"></i></button>
+            </div>
+          </div>
+        </div>
+      `).join('');
+
+      // Update totals
+      let subtotal = CART.reduce((sum, x) => sum + x.qty * x.price, 0);
+      let delivery = 20; // Flat delivery
+      document.getElementById('cart-total-amount').innerText = `$${(subtotal + delivery).toFixed(2)}`;
+    }
+
+    // Cart actions
+    function addToCart(pid) {
+      pid = +pid;
+      let idx = CART.findIndex(it=>it.id===pid);
+      const prod = PRODUCTS.find(p=>p.id===pid);
+      if(idx!==-1) {
+        CART[idx].qty++;
+      } else {
+        CART.push({...prod, qty: 1});
+      }
+      renderCart();
+    }
+
+    function adjustQty(id, diff) {
+      let idx = CART.findIndex(it=>it.id===id);
+      if(idx!==-1) {
+        CART[idx].qty+=diff;
+        if(CART[idx].qty<1) CART[idx].qty=1;
+        renderCart();
+      }
+    }
+
+    function removeCartItem(id) {
+      CART = CART.filter(it => it.id !== id);
+      renderCart();
+    }
+
+    // UI event init + sidebar menu/cart
+    document.addEventListener('DOMContentLoaded', () => {
+      renderProducts();
+
+      // Hamburger nav - Fixed selector
+      const menuToggle = document.getElementById('menu-toggle');
+      const sideMenu = document.getElementById('sidebar-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+      
+      menuToggle?.addEventListener('click', () => {
+        sideMenu.classList.toggle('open');
+        menuOverlay.classList.toggle('open');
+      });
+      menuOverlay?.addEventListener('click', () => {
+        sideMenu.classList.remove('open');
+        menuOverlay.classList.remove('open');
+      });
+      document.querySelectorAll('#sidebar-menu a').forEach(link => {
+        link.addEventListener('click', () => {
+          sideMenu.classList.remove('open');
+          menuOverlay.classList.remove('open');
+        });
+      });
+      // Dropdown menu mobile fix
+      document.querySelectorAll('.side-menu .dropdown > a').forEach(parentLink => {
+        parentLink.addEventListener('click', function(e) {
+          if(window.innerWidth < 800){
+            e.preventDefault();
+            const dropdown = parentLink.parentElement;
+            const content = dropdown.querySelector('.dropdown-content');
+            const openClass = 'dropdown-mobile-open'
+            document.querySelectorAll('.side-menu .dropdown').forEach(dd => {
+              if(dd!==dropdown) dd.classList.remove(openClass);
+            });
+            dropdown.classList.toggle(openClass);
+            content.style.display = dropdown.classList.contains(openClass) ? "flex" : "none";
+          }
+        });
+      });
+
+      // Cart
+      renderCart();
+      document.getElementById('cart-btn').onclick = ()=>{
+        menuOverlay.classList.add('open');
+        document.getElementById('cart-drawer').classList.add('open');
+      };
+      document.getElementById('close-cart').onclick = ()=>{
+        menuOverlay.classList.remove('open');
+        document.getElementById('cart-drawer').classList.remove('open');
+      };
+      document.getElementById('checkout-btn').onclick = showPaymentModal;
+
+      // Add to cart
+      document.getElementById('product-list').addEventListener('click', e=>{
+        if(e.target && e.target.matches('.add-to-cart-btn')){
+          let pid = e.target.getAttribute('data-id');
+          addToCart(pid);
+          document.getElementById('cart-btn').classList.add('cart-bounce');
+          setTimeout(()=>{document.getElementById('cart-btn').classList.remove('cart-bounce');},330);
+        }
+      });
+    });
+
+    // Payment modal
+    function showPaymentModal() {
+      if(!CART.length) return;
+      let subtotal = CART.reduce((sum, x) => sum + x.qty * x.price, 0);
+      let delivery = 20;
+      let total = subtotal + delivery;
+      const html = `
+        <div class="modal-backdrop" id="modal-backdrop">
+          <div class="payment-modal" id="pay-modal">
+            <button class="close-cart" style="font-size:2em;align-self:flex-end;margin:-.5em -.15em 0 0;" onclick="closePaymentModal()" aria-label="Close">&times;</button>
+            <h2>Pay & Place Order</h2>
+            <form id="pay-form">
+              <label>Full Name <input required name="name"></label>
+              <label>Email <input required type="email" name="email"></label>
+              <label>Delivery Address <input required name="address"></label>
+              <label>Payment Method
+                <select name="method">
+                  <option value="card">Credit/Debit Card</option>
+                  <option value="cod">Cash on Delivery</option>
+                  <option value="crypto">Crypto</option>
+                </select>
+              </label>
+              <div class="cart-summary-row" style="color:#333;font-weight:600;">Order Total: <span style="color:#f68b1e;font-weight:900;">$${total.toFixed(2)}</span></div>
+              <button class="btn-checkout" type="submit">Pay & Complete Order</button>
+            </form>
+          </div>
+        </div>
+      `;
+      document.getElementById('cart-modal-root').innerHTML = html;
+      document.getElementById('pay-form').onsubmit = fakePaymentAndThankYou;
+    }
+
+    function closePaymentModal(){
+      document.getElementById('cart-modal-root').innerHTML = '';
+    }
+    // Demo payment handler - replace with API call in production!
+    function fakePaymentAndThankYou(e){
+      e.preventDefault();
+      document.getElementById('pay-modal').innerHTML = `
+        <div class="payment-success"><i class="fa fa-check-circle"></i> Thank you!</div>
+        <h2>Order Complete</h2>
+        <p>Your payment is confirmed.<br>Delivery is on the way!</p>
+        <button class="btn-checkout" onclick="closePaymentModal()">Close</button>
+      `;
+      CART = [];
+      renderCart();
+      setTimeout(closePaymentModal, 4000);
+    }
+
+    // Expose cart methods for qty buttons (for simplicity!)
+    window.adjustQty=adjustQty;
+    window.removeCartItem=removeCartItem;
+    window.closePaymentModal=closePaymentModal;
+
+    // ===== Portfolio Management Functions (from index.html) =====
+    
+    /**
+     * Create a new portfolio - accessible from luxury.html
+     */
+    window.handleCreatePortfolioLuxury = function() {
+      const portfolioName = prompt('Enter Portfolio Name (e.g., "Trading Fund 2025"):', 'My Portfolio');
+      if (!portfolioName) return;
+      
+      const portfolioData = {
+        id: Date.now(),
+        name: portfolioName,
+        createdDate: new Date().toLocaleDateString(),
+        createdTime: new Date().toLocaleTimeString(),
+        positions: 0,
+        totalValue: '$0.00',
+        performance: '+0.00%',
+        status: 'Active'
+      };
+      
+      // Save to localStorage
+      let portfolios = JSON.parse(localStorage.getItem('portfolios') || '[]');
+      portfolios.push(portfolioData);
+      localStorage.setItem('portfolios', JSON.stringify(portfolios));
+      
+      // Show success
+      const message = `✅ Portfolio "${portfolioName}" created successfully!\n\nID: ${portfolioData.id}\nCreated: ${portfolioData.createdDate}\n\nYou can manage all portfolios from the Trading Platform.`;
+      alert(message);
+      console.log('[PORTFOLIO] Created:', portfolioData);
+    };
+
+    /**
+     * Download portfolio report as CSV
+     */
+    window.handleDownloadReportLuxury = function() {
+      const portfolios = JSON.parse(localStorage.getItem('portfolios') || '[]');
+      
+      if (portfolios.length === 0) {
+        alert('❌ No portfolios to report on. Create a portfolio first.');
+        return;
+      }
+      
+      // Generate CSV content
+      const timestamp = new Date().toISOString();
+      let csvContent = 'data:text/csv;charset=utf-8,';
+      csvContent += 'KARMA FX-T Portfolio Report\n';
+      csvContent += `Generated: ${timestamp}\n\n`;
+      csvContent += 'Portfolio ID,Name,Created Date,Created Time,Total Value,Performance,Status\n';
+      
+      portfolios.forEach(p => {
+        csvContent += `${p.id},"${p.name}","${p.createdDate}","${p.createdTime}","${p.totalValue}","${p.performance}","${p.status}"\n`;
+      });
+      
+      // Trigger download
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement('a');
+      link.setAttribute('href', encodedUri);
+      link.setAttribute('download', `karma-report-${Date.now()}.csv`);
+      link.click();
+      
+      console.log('[REPORT] Downloaded CSV with', portfolios.length, 'portfolios');
+    };
+
+    /**
+     * Contact sales team
+     */
+    window.handleContactSalesLuxury = function() {
+      const name = prompt('Your Name:', '');
+      if (!name) return;
+      
+      const email = prompt('Your Email:', '');
+      if (!email || !email.includes('@')) {
+        alert('❌ Please enter a valid email');
+        return;
+      }
+      
+      const company = prompt('Your Company:', 'N/A');
+      const phone = prompt('Your Phone (optional):', '');
+      
+      const inquiryData = {
+        name: name,
+        email: email,
+        company: company,
+        phone: phone || 'N/A',
+        timestamp: new Date().toISOString(),
+        source: 'luxury-page'
+      };
+      
+      // Save locally
+      let inquiries = JSON.parse(localStorage.getItem('salesInquiries') || '[]');
+      inquiries.push(inquiryData);
+      localStorage.setItem('salesInquiries', JSON.stringify(inquiries));
+      
+      alert(`✅ Thank you, ${name}!\n\nWe'll contact you shortly at ${email}`);
+      console.log('[SALES] Inquiry from luxury page:', inquiryData);
+    };
+  </script>
+</body>
+</html>

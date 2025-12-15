@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Leadership & Team | KARMA FX-T</title>
+  <meta name="description" content="Meet the KARMA FX-T leadership team — experienced trading, engineering, and research professionals dedicated to institutional-grade solutions." />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&family=Orbitron:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <style>
+    :root{
+      --bg-0:#041026;
+      --bg-1:#071a2a;
+      --card: rgba(18,24,34,0.86);
+      --muted:#99b0bd;
+      --accent:#00ffd0;
+      --accent-2:#00aaff;
+      --gold:#FFD700;
+      --glass: rgba(12,18,28,0.62);
+      --glass-border: 1px solid rgba(255,255,255,0.03);
+      --radius:12px;
+      --shadow: 0 12px 40px rgba(0,0,0,0.55);
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%;margin:0;background:linear-gradient(180deg,var(--bg-0),var(--bg-1));font-family:Inter,system-ui,Segoe UI,Roboto,"Helvetica Neue",Arial;color:#eaf6f8}
+    a{color:var(--accent);text-decoration:none}
+    .container{max-width:1200px;margin:20px auto;padding:18px}
+
+    /* Header */
+    header.app-header{display:flex;align-items:center;justify-content:space-between;padding:12px;background:var(--glass);border-radius:12px;border:var(--glass-border);box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:12px}
+    .brand-logo{width:56px;height:56px;border-radius:10px;border:2px solid var(--gold);background:#091223;display:flex;align-items:center;justify-content:center;object-fit:contain;flex-shrink:0}
+    .brand .title{font-family:Orbitron;font-size:1.05rem;color:var(--gold)}
+    .nav{display:flex;gap:18px;align-items:center}
+    .nav a{color:#cfeef3;font-weight:600}
+    .btn-cta{background:var(--gold);color:#081226;padding:8px 12px;border-radius:8px;font-weight:800;border:0;cursor:pointer;transition:all 0.2s}
+    .btn-cta:hover{background:#ffe400;transform:translateY(-2px)}
+    
+    /* Auth header section */
+    .auth-section{display:flex;gap:12px;align-items:center}
+    .user-badge{display:flex;align-items:center;gap:10px;padding:8px 14px;background:rgba(255,215,0,0.08);border-radius:8px;border:1px solid rgba(255,215,0,0.2);color:#cfeef3}
+    .user-badge .avatar{width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--accent));display:flex;align-items:center;justify-content:center;font-weight:700;color:#041026}
+    .dropdown-menu{position:absolute;top:100%;right:0;background:var(--card);border-radius:8px;border:var(--glass-border);min-width:200px;box-shadow:var(--shadow);z-index:1000;display:none;margin-top:8px}
+    .dropdown-menu.active{display:block}
+    .dropdown-menu a,.dropdown-menu button{display:block;width:100%;padding:10px 14px;border:none;background:none;color:#cfeef3;text-align:left;cursor:pointer;transition:all 0.2s;border-bottom:1px solid rgba(255,255,255,0.05)}
+    .dropdown-menu a:last-child,.dropdown-menu button:last-child{border-bottom:none}
+    .dropdown-menu a:hover,.dropdown-menu button:hover{background:rgba(255,215,0,0.1);color:var(--gold)}
+
+    /* HERO */
+    .hero{display:grid;grid-template-columns:1fr 360px;gap:20px;margin-top:18px}
+    .hero-card{padding:22px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:var(--glass-border);box-shadow:var(--shadow)}
+    .hero h1{margin:0;font-size:2.1rem;color:var(--gold)}
+    .lead{color:var(--muted);margin-top:10px;font-size:1rem}
+    .actions{margin-top:16px;display:flex;gap:12px}
+    .actions .btn{padding:10px 14px;border-radius:10px;border:0;font-weight:700;cursor:pointer}
+    .btn.primary{background:var(--gold);color:#081226}
+    .btn.ghost{background:transparent;border:1px solid rgba(255,255,255,0.06);color:#eaf6f8}
+
+    .snapshot{padding:16px;border-radius:10px;background:var(--card);box-shadow:var(--shadow)}
+    .snapshot .muted{color:var(--muted);font-size:0.92rem}
+
+    /* Team grid */
+    .team-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+    .profile{padding:18px;border-radius:12px;background:var(--card);border:var(--glass-border);box-shadow:var(--shadow);display:flex;gap:12px;align-items:flex-start;transition:transform .15s,box-shadow .15s;cursor:pointer}
+    .profile:hover{transform:translateY(-6px);box-shadow:0 20px 50px rgba(0,0,0,0.6)}
+    .avatar{flex:0 0 64px;width:64px;height:64px;border-radius:12px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;font-weight:800;color:#051223;font-family:Orbitron;font-size:18px;flex-shrink:0}
+    .info{flex:1}
+    .info .name{font-weight:800;color:var(--gold)}
+    .info .role{color:var(--muted);margin-top:6px;font-size:0.9rem}
+    .info .bio{color:var(--muted);margin-top:8px;font-size:0.95rem}
+
+    /* Leadership strip */
+    .leadership{display:flex;gap:12px;margin-top:22px}
+    .lead-card{flex:1;padding:16px;border-radius:12px;background:linear-gradient(120deg,#071b2a,#0a2340);border:1px solid rgba(255,255,255,0.03);box-shadow:var(--shadow);text-align:center}
+    .lead-card .title{font-weight:800;margin-bottom:6px;color:var(--gold)}
+    .lead-card .muted{color:var(--muted)}
+
+    /* Careers */
+    .careers{margin-top:22px;padding:18px;border-radius:12px;background:linear-gradient(180deg,rgba(255,255,255,0.02),rgba(255,255,255,0.01));border:var(--glass-border);box-shadow:var(--shadow)}
+    .open-roles{display:grid;gap:8px;margin-top:12px}
+    .role{padding:12px;border-radius:10px;background:rgba(255,255,255,0.02);border:1px solid rgba(255,255,255,0.02);display:flex;justify-content:space-between;align-items:center;cursor:pointer;transition:all 0.2s}
+    .role:hover{background:rgba(255,215,0,0.1);border-color:var(--gold)}
+
+    /* Footer */
+    footer.site-footer{margin-top:28px;color:var(--muted);text-align:center;padding:12px}
+
+    /* Responsive */
+    @media (max-width:1060px){ .team-grid{grid-template-columns:repeat(2,1fr)} .leadership{flex-direction:column} .hero{grid-template-columns:1fr} }
+    @media (max-width:720px){ .team-grid{grid-template-columns:1fr} .hero{flex-direction:column} .nav{flex-wrap:wrap;gap:8px} }
+
+    /* utilities */
+    .muted{color:var(--muted)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+    .section{margin-top:26px}
+    .section h2{margin:0 0 12px 0;color:var(--gold);font-family:Orbitron}
+  </style>
+</head>
+<body>
+  <div class="container" role="document">
+    <!-- Header -->
+    <header class="app-header" role="banner" aria-label="Karma Trade Portal header">
+      <div class="brand">
+        <img src="images/karma-logo.jpg" alt="KARMA FX-T Logo" class="brand-logo" />
+        <div>
+          <div class="title">KARMA FX-T</div>
+          <div style="color:var(--muted);font-size:0.9rem">Leadership & Team</div>
+        </div>
+      </div>
+
+      <nav class="nav" role="navigation" aria-label="Top navigation menu">
+        <a href="index.html" title="Back to Home">Home</a>
+        <a href="solution.html" title="View Solutions">Solutions</a>
+        <a href="product.html" title="View Products">Products</a>
+      </nav>
+
+
+    </header>
+
+    <!-- Hero -->
+    <section class="hero" aria-labelledby="team-hero">
+      <div class="hero-card" role="region" aria-label="Team overview">
+        <h1 id="team-hero">Leadership & Team</h1>
+        <p class="lead">Our leadership team brings decades of combined experience in institutional trading, quantitative research, and enterprise platform development. We're committed to building world-class solutions that empower traders at every level.</p>
+        <div style="margin-top:16px;display:flex;gap:12px">
+          <a class="btn primary" href="#careers">View Careers</a>
+          <a class="btn ghost" href="#leadership">Leadership</a>
+        </div>
+      </div>
+
+      <aside style="width:320px" aria-label="Quick contact">
+        <div class="lead-card">
+          <div class="title">Connect With Us</div>
+          <div class="muted">For partnerships, hiring, and inquiries</div>
+          <div style="margin-top:12px;font-weight:800">hello@karmaforex.com</div>
+          <div style="margin-top:12px">
+            <a class="btn btn-cta" style="display:inline-block;width:100%;text-align:center;margin-bottom:8px" href="contact.html">Contact</a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- Leadership strip -->
+    <section id="leadership" class="leadership" aria-label="Executive Leadership">
+      <div class="lead-card">
+        <div style="font-size:1.05rem;font-weight:800;color:var(--gold)">Alexander Kozlov</div>
+        <div class="muted" style="margin-top:6px">CEO — 20y trading & portfolio leadership</div>
+      </div>
+      <div class="lead-card">
+        <div style="font-size:1.05rem;font-weight:800;color:var(--gold)">Maria Johnson</div>
+        <div class="muted" style="margin-top:6px">CTO — Systems architecture & engineering</div>
+      </div>
+      <div class="lead-card">
+        <div style="font-size:1.05rem;font-weight:800;color:var(--gold)">Raj Sharma</div>
+        <div class="muted" style="margin-top:6px">COO — Operations & compliance</div>
+      </div>
+    </section>
+
+    <!-- Team grid -->
+    <section class="section" aria-labelledby="team-list">
+      <h2 id="team-list">Core Team</h2>
+
+      <div class="team-grid" role="list">
+        <div class="profile" role="listitem">
+          <div class="avatar" aria-hidden="true">AK</div>
+          <div class="info">
+            <div class="name">Alexander Kozlov</div>
+            <div class="role muted">Chief Executive Officer</div>
+            <div class="bio">20+ years of institutional trading and platform leadership. Previously architected multi-billion dollar trading infrastructure.</div>
+          </div>
+        </div>
+
+        <div class="profile" role="listitem">
+          <div class="avatar">MJ</div>
+          <div class="info">
+            <div class="name">Maria Johnson</div>
+            <div class="role muted">Chief Technology Officer</div>
+            <div class="bio">15+ years in systems architecture. Led development of high-frequency trading systems handling millions of transactions daily.</div>
+          </div>
+        </div>
+
+        <div class="profile" role="listitem">
+          <div class="avatar">RS</div>
+          <div class="info">
+            <div class="name">Raj Sharma</div>
+            <div class="role muted">Chief Operating Officer</div>
+            <div class="bio">18+ years in operations and compliance. Expertise in regulatory frameworks and operational excellence across global markets.</div>
+          </div>
+        </div>
+
+        <div class="profile" role="listitem">
+          <div class="avatar">ER</div>
+          <div class="info">
+            <div class="name">Dr. Elena Rodriguez</div>
+            <div class="role muted">Head of Research</div>
+            <div class="bio">PhD in Quantitative Finance. 12+ years developing algorithmic trading strategies and advanced market analysis models.</div>
+          </div>
+        </div>
+
+        <div class="profile" role="listitem">
+          <div class="avatar">LP</div>
+          <div class="info">
+            <div class="name">Lina Petrov</div>
+            <div class="role muted">Head of Product</div>
+            <div class="bio">10+ years in fintech product management. Designed platforms serving 100K+ active users with focus on UX and functionality.</div>
+          </div>
+        </div>
+
+        <div class="profile" role="listitem">
+          <div class="avatar">CT</div>
+          <div class="info">
+            <div class="name">Chen Tang</div>
+            <div class="role muted">VP Engineering</div>
+            <div class="bio">14+ years building scalable distributed systems. Led engineering teams building mission-critical trading infrastructure.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Careers -->
+    <section id="careers" class="careers" aria-labelledby="careers-title">
+      <h2 id="careers-title" style="margin:0 0 8px 0;color:var(--gold);font-family:Orbitron">Careers</h2>
+      <p class="muted" style="margin-top:6px">We're hiring engineers, product managers, quants, and trading professionals. We offer competitive compensation, flexible working, and strong mentorship.</p>
+
+      <div class="open-roles" id="openRoles" aria-live="polite">
+        <div class="role">
+          <div>
+            <div style="font-weight:700;color:#cfeef3">Senior Full-Stack Engineer</div>
+            <div style="font-size:0.85rem;color:var(--muted);margin-top:4px">Real-time trading systems</div>
+          </div>
+          <div style="color:var(--gold);font-weight:700">Apply →</div>
+        </div>
+        <div class="role">
+          <div>
+            <div style="font-weight:700;color:#cfeef3">Quantitative Researcher</div>
+            <div style="font-size:0.85rem;color:var(--muted);margin-top:4px">Algorithmic strategy development</div>
+          </div>
+          <div style="color:var(--gold);font-weight:700">Apply →</div>
+        </div>
+        <div class="role">
+          <div>
+            <div style="font-weight:700;color:#cfeef3">Product Manager</div>
+            <div style="font-size:0.85rem;color:var(--muted);margin-top:4px">Trading platform features</div>
+          </div>
+          <div style="color:var(--gold);font-weight:700">Apply →</div>
+        </div>
+        <div class="role">
+          <div>
+            <div style="font-weight:700;color:#cfeef3">DevOps Engineer</div>
+            <div style="font-size:0.85rem;color:var(--muted);margin-top:4px">Infrastructure & deployment</div>
+          </div>
+          <div style="color:var(--gold);font-weight:700">Apply →</div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="site-footer" role="contentinfo">
+      <p>© 2025 KARMA FX-T. All rights reserved. | <a href="contact.html">Contact</a> • <a href="solution.html">Solutions</a></p>
+    </footer>
+  </div>
+
+  <script>
+    // Auth state management
+    function updateAuthUI() {
+      const token = localStorage.getItem('karma_user_token_v2');
+      const userName = localStorage.getItem('karma_user_name') || 'Account';
+      const notLoggedIn = document.getElementById('notLoggedIn');
+      const loggedInView = document.getElementById('loggedInView');
+
+      if (token) {
+        if (notLoggedIn) notLoggedIn.style.display = 'none';
+        if (loggedInView) loggedInView.style.display = 'flex';
+        if (document.getElementById('userName')) document.getElementById('userName').textContent = userName.split(' ')[0];
+        if (document.getElementById('userDisplayName')) document.getElementById('userDisplayName').textContent = userName.split(' ')[0];
+      } else {
+        if (notLoggedIn) notLoggedIn.style.display = 'flex';
+        if (loggedInView) loggedInView.style.display = 'none';
+      }
+    }
+
+    // User dropdown menu
+    const userMenuBtn = document.getElementById('userMenuBtn');
+    const userDropdown = document.getElementById('userDropdown');
+    if (userMenuBtn && userDropdown) {
+      userMenuBtn.addEventListener('click', () => {
+        userDropdown.classList.toggle('active');
+      });
+      document.addEventListener('click', (e) => {
+        if (!userMenuBtn.contains(e.target) && !userDropdown.contains(e.target)) {
+          userDropdown.classList.remove('active');
+        }
+      });
+    }
+
+    // Logout handler
+    const logoutBtn = document.getElementById('logoutBtn');
+    if (logoutBtn) {
+      logoutBtn.addEventListener('click', () => {
+        localStorage.removeItem('karma_user_token_v2');
+        localStorage.removeItem('karma_user_name');
+        updateAuthUI();
+        window.location.href = 'index.html';
+      });
+    }
+
+    // Initialize
+    updateAuthUI();
+  </script>
+</body>
+</html>

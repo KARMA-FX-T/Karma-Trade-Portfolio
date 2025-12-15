@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Mentorship Program | KARMA FX-T | Learn directly from professional traders with personalized coaching and real-world trading insights.">
+  <title>Mentorship Program | KARMA FX-T Education</title>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" integrity="sha512,..." crossorigin="anonymous" />
+  <style>
+    :root {
+      --gold: #FFD700;
+      --bg-dark: #000000;
+      --bg-secondary: #0a0a0a;
+      --accent-1: #00ffd1;
+      --accent-2: #00aaff;
+      --muted: #eefaff;
+      --text-primary: #ffffff;
+      --text-secondary: #b0c4de;
+      --shadow-lg: 0 10px 40px rgba(5, 17, 73, 0.6);
+      --font-title: 'Orbitron', sans-serif;
+      --font-body: 'Roboto', system-ui, -apple-system, "Segoe UI", Arial;
+      --max-width: 1400px;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html, body {
+      height: 100%;
+      background: linear-gradient(135deg, var(--bg-dark), #0f0f1e);
+      color: var(--text-primary);
+      font-family: var(--font-body);
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    a { color: var(--accent-1); text-decoration: none; transition: color 0.25s ease; }
+    a:hover { color: var(--gold); }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 120;
+      background: rgba(0, 0, 0, 0.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 14px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo img {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      border: 2px solid var(--gold);
+      object-fit: contain;
+    }
+
+    .site-title {
+      font-family: var(--font-title);
+      font-size: 1.4rem;
+      color: var(--gold);
+      letter-spacing: 1px;
+    }
+
+    .menu-toggle {
+      background: none;
+      border: none;
+      color: var(--gold);
+      font-size: 1.6rem;
+      cursor: pointer;
+      padding: 8px;
+      border-radius: 8px;
+      transition: all 0.25s ease;
+    }
+
+    .menu-toggle:hover {
+      background: rgba(255, 215, 0, 0.1);
+    }
+
+    .menu-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.7);
+      backdrop-filter: blur(4px);
+      z-index: 110;
+      opacity: 0;
+      transition: opacity 0.25s ease;
+    }
+
+    .menu-overlay.open {
+      display: block;
+      opacity: 1;
+    }
+
+    .side-menu {
+      position: fixed;
+      right: 0;
+      top: 0;
+      height: 100vh;
+      width: 300px;
+      background: rgba(10, 10, 10, 0.95);
+      padding: 20px;
+      border-left: 2px solid var(--gold);
+      transform: translateX(110%);
+      transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
+      z-index: 115;
+      overflow-y: auto;
+      backdrop-filter: blur(8px);
+    }
+
+    .side-menu.open {
+      transform: translateX(0);
+    }
+
+    .side-menu a {
+      display: block;
+      padding: 12px 10px;
+      color: var(--text-secondary);
+      font-weight: 600;
+      transition: all 0.25s ease;
+      border-radius: 6px;
+      margin-bottom: 4px;
+    }
+
+    .side-menu a:hover {
+      color: var(--gold);
+      padding-left: 16px;
+      background: rgba(255, 215, 0, 0.08);
+    }
+
+    .side-menu a.active {
+      color: var(--gold);
+      background: rgba(255, 215, 0, 0.12);
+      border-left: 3px solid var(--gold);
+      padding-left: 13px;
+    }
+
+    .side-menu h4 {
+      font-family: var(--font-title);
+      color: var(--gold);
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    main {
+      max-width: var(--max-width);
+      margin: 0 auto;
+      padding: 20px;
+    }
+
+    .breadcrumb {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+      margin-bottom: 30px;
+      font-size: 0.95rem;
+    }
+
+    .breadcrumb a {
+      color: var(--accent-1);
+    }
+
+    .breadcrumb span {
+      color: var(--text-secondary);
+    }
+
+    .page-hero {
+      position: relative;
+      padding: 50px 40px;
+      margin-bottom: 40px;
+      background: linear-gradient(180deg, rgba(255, 215, 0, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 16px;
+      box-shadow: 0 0 50px rgba(255, 215, 0, 0.1), inset 0 0 80px rgba(255, 215, 0, 0.02);
+      overflow: hidden;
+    }
+
+    .page-hero h1 {
+      font-family: var(--font-title);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      color: var(--gold);
+      margin-bottom: 16px;
+      letter-spacing: 1px;
+    }
+
+    .page-hero p {
+      font-size: 1.05rem;
+      line-height: 1.7;
+      color: var(--text-secondary);
+      max-width: 700px;
+    }
+
+    section {
+      margin-bottom: 40px;
+      padding: 40px;
+      background: linear-gradient(135deg, rgba(15, 15, 15, 0.8), rgba(20, 20, 35, 0.6));
+      border: 1px solid rgba(255, 215, 0, 0.06);
+      border-radius: 14px;
+      box-shadow: 0 6px 30px rgba(0, 0, 0, 0.6);
+    }
+
+    section h2 {
+      font-family: var(--font-title);
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      color: var(--gold);
+      margin-bottom: 28px;
+      letter-spacing: 0.5px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    section h2 i {
+      font-size: 2rem;
+    }
+
+    .mentor-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .mentor-card {
+      padding: 28px;
+      background: linear-gradient(145deg, rgba(0, 255, 209, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      transition: all 0.35s ease;
+      text-align: center;
+    }
+
+    .mentor-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 12px 40px rgba(255, 215, 0, 0.15);
+    }
+
+    .mentor-avatar {
+      width: 180px;
+      height: 180px;
+      margin: 0 auto 16px;
+      display: block;
+      border-radius: 12px;
+      object-fit: cover;
+      border: 3px solid rgba(255, 215, 0, 0.3);
+      transition: all 0.3s ease;
+    }
+
+    .mentor-card:hover .mentor-avatar {
+      border-color: rgba(255, 215, 0, 0.6);
+      box-shadow: 0 0 20px rgba(255, 215, 0, 0.2);
+    }
+
+    .mentor-avatar-fallback {
+      font-size: 3.5rem;
+      line-height: 180px;
+      text-align: center;
+    }
+
+    .mentor-photo-upload {
+      display: none;
+      margin-bottom: 16px;
+      padding: 16px;
+      background: rgba(255, 215, 0, 0.08);
+      border: 2px dashed rgba(255, 215, 0, 0.3);
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .mentor-photo-upload.show {
+      display: block;
+    }
+
+    .photo-upload-btn {
+      padding: 10px 16px;
+      background: rgba(255, 215, 0, 0.2);
+      color: var(--gold);
+      border: 1px solid rgba(255, 215, 0, 0.4);
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 600;
+      transition: all 0.2s ease;
+    }
+
+    .photo-upload-btn:hover {
+      background: rgba(255, 215, 0, 0.35);
+      border-color: var(--gold);
+    }
+
+    .hidden-file-input {
+      display: none;
+    }
+
+    .mentor-name {
+      color: var(--gold);
+      font-size: 1.15rem;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+
+    .mentor-title {
+      color: var(--accent-1);
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+    }
+
+    .mentor-desc {
+      color: var(--text-secondary);
+      font-size: 0.95rem;
+      line-height: 1.6;
+      margin-bottom: 14px;
+    }
+
+    .mentor-spec {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      justify-content: center;
+    }
+
+    .spec-badge {
+      display: inline-block;
+      background: rgba(255, 215, 0, 0.15);
+      color: var(--gold);
+      padding: 3px 9px;
+      border-radius: 10px;
+      font-size: 0.7rem;
+      font-weight: 600;
+    }
+
+    .program-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      margin-top: 20px;
+    }
+
+    .program-box {
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 10px;
+      transition: all 0.25s ease;
+    }
+
+    .program-box:hover {
+      background: rgba(255, 215, 0, 0.08);
+      border-color: rgba(255, 215, 0, 0.25);
+      transform: translateY(-4px);
+    }
+
+    .program-box i {
+      font-size: 2.2rem;
+      color: var(--gold);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .program-box h4 {
+      color: var(--gold);
+      margin-bottom: 8px;
+      font-size: 1.05rem;
+    }
+
+    .program-box p {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      line-height: 1.5;
+    }
+
+    .info-box {
+      padding: 24px;
+      background: rgba(0, 255, 209, 0.08);
+      border-left: 4px solid var(--accent-1);
+      border-radius: 8px;
+      margin-bottom: 20px;
+      color: var(--text-secondary);
+    }
+
+    .info-box strong {
+      color: var(--accent-1);
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .content-box {
+      padding: 24px;
+      background: rgba(0, 0, 0, 0.3);
+      border: 1px solid rgba(255, 215, 0, 0.1);
+      border-radius: 10px;
+      margin-bottom: 20px;
+    }
+
+    .content-box h4 {
+      color: var(--gold);
+      margin-bottom: 12px;
+      font-size: 1.05rem;
+    }
+
+    .content-box p {
+      color: var(--text-secondary);
+      line-height: 1.6;
+      margin-bottom: 10px;
+    }
+
+    .content-box ul {
+      margin-left: 20px;
+      color: var(--text-secondary);
+      line-height: 1.8;
+    }
+
+    .content-box li {
+      margin-bottom: 8px;
+    }
+
+    .pricing-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 24px;
+      margin-top: 20px;
+    }
+
+    .pricing-card {
+      padding: 32px;
+      background: linear-gradient(145deg, rgba(0, 255, 209, 0.08), rgba(0, 170, 255, 0.06));
+      border: 1px solid rgba(255, 215, 0, 0.12);
+      border-radius: 12px;
+      text-align: center;
+      transition: all 0.35s ease;
+    }
+
+    .pricing-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 215, 0, 0.3);
+      box-shadow: 0 12px 40px rgba(255, 215, 0, 0.15);
+    }
+
+    .pricing-title {
+      color: var(--gold);
+      font-size: 1.3rem;
+      margin-bottom: 10px;
+      font-weight: 700;
+    }
+
+    .pricing-price {
+      color: var(--accent-1);
+      font-size: 2.2rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+      font-family: var(--font-title);
+    }
+
+    .pricing-desc {
+      color: var(--text-secondary);
+      font-size: 0.9rem;
+      margin-bottom: 20px;
+    }
+
+    .pricing-features {
+      text-align: left;
+      margin: 20px 0;
+    }
+
+    .pricing-features li {
+      color: var(--text-secondary);
+      margin-bottom: 8px;
+      font-size: 0.9rem;
+    }
+
+    .btn-primary {
+      display: inline-block;
+      padding: 12px 28px;
+      background: var(--gold);
+      color: #000;
+      border: none;
+      border-radius: 10px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      font-size: 0.95rem;
+      margin-right: 10px;
+      margin-top: 10px;
+      width: 100%;
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
+    }
+
+    footer {
+      background: rgba(0, 0, 0, 0.6);
+      border-top: 2px solid rgba(255, 215, 0, 0.08);
+      padding: 30px 20px;
+      text-align: center;
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      max-width: var(--max-width);
+      margin: 0 auto;
+    }
+
+    .social-links {
+      margin: 14px 0;
+      display: flex;
+      gap: 16px;
+      justify-content: center;
+    }
+
+    .social-links a {
+      padding: 8px 14px;
+      border: 1px solid rgba(255, 215, 0, 0.2);
+      border-radius: 6px;
+      transition: all 0.25s ease;
+    }
+
+    .social-links a:hover {
+      background: rgba(255, 215, 0, 0.1);
+      border-color: var(--gold);
+    }
+
+    footer p {
+      margin: 8px 0;
+      font-size: 0.9rem;
+      color: var(--text-secondary);
+    }
+
+    @media (max-width: 768px) {
+      main { padding: 14px; }
+      section { padding: 24px; }
+      .page-hero { padding: 30px 20px; }
+      .mentor-grid { grid-template-columns: 1fr; }
+      .pricing-grid { grid-template-columns: 1fr; }
+      .program-grid { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 480px) {
+      header { padding: 10px 14px; }
+      .site-title { font-size: 1.1rem; }
+      section h2 { font-size: 1.3rem; }
+      .btn-primary { width: 100%; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">
+      <img src="images/karma-logo.jpeg" alt="KARMA FX-T Logo" />
+      <h1><span class="site-title">KARMA FX-T</span></h1>
+    </div>
+    <button class="menu-toggle" aria-label="Toggle Menu">☰</button>
+  </header>
+
+  <div class="menu-overlay" id="menu-overlay"></div>
+  <nav class="side-menu" id="sidebar-menu">
+    <div style="padding-bottom: 20px; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+    </div>
+    
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Trading</h4>
+      <a href="forex.html"><i class="fas fa-chart-line"></i> Forex Markets</a>
+      <a href="bot.html"><i class="fas fa-robot"></i> Trading Bot</a>
+      <a href="platform.html"><i class="fas fa-layer-group"></i> Trading Platform</a>
+      <a href="platform-features.html"><i class="fas fa-star"></i> Platform Features</a>
+      <a href="platform-tools.html"><i class="fas fa-wrench"></i> Trading Tools</a>
+      <a href="analysis.html"><i class="fas fa-chart-bar"></i> Market Analysis</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Education</h4>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education Center</a>
+      <a href="education-basics.html"><i class="fas fa-seedling"></i> Trading Basics</a>
+      <a href="education-advanced.html"><i class="fas fa-rocket"></i> Advanced Strategies</a>
+      <a href="education-mentorship.html" class="active"><i class="fas fa-users"></i> Mentorship Program</a>
+    </div>
+
+    <div style="padding: 20px 0; border-bottom: 1px solid rgba(255, 215, 0, 0.1);">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Community</h4>
+      <a href="community.html"><i class="fas fa-comments"></i> Community</a>
+    </div>
+
+    <div style="padding: 20px 0;">
+      <h4 style="color: var(--gold); font-size: 0.85rem; letter-spacing: 1px; margin-bottom: 12px; text-transform: uppercase;">Premium</h4>
+      <a href="luxury.html"><i class="fas fa-gem"></i> KARMA Premium</a>
+      <a href="contact.html"><i class="fas fa-envelope"></i> Contact Us</a>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Breadcrumb -->
+    <div class="breadcrumb">
+      <a href="index.html"><i class="fas fa-home"></i> Home</a>
+      <span>→</span>
+      <a href="education.html"><i class="fas fa-book-open"></i> Education</a>
+      <span>→</span>
+      <span><i class="fas fa-users"></i> Mentorship</span>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="page-hero">
+      <h1><i class="fas fa-users"></i> Professional Mentorship Program</h1>
+      <p>
+        Accelerate your trading career with personalized coaching from professional traders. Get direct access to experienced mentors,
+        real-time trading sessions, and one-on-one strategy review. Transform your trading in 12 weeks.
+      </p>
+    </section>
+
+    <!-- Meet Your Mentors -->
+    <section>
+      <h2><i class="fas fa-star"></i> Meet Your Expert Mentors</h2>
+      <p style="color: var(--text-secondary); margin-bottom: 30px;">
+        Learn from institutional traders with 10-25 years of experience across forex, crypto, and commodity markets.
+      </p>
+      
+      <div class="mentor-grid">
+        <div class="mentor-card" data-mentor-id="1">
+          <img class="mentor-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect fill='%23172d4d' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='60' fill='%23FFD700' text-anchor='middle' dy='.3em'%3E👨‍💼%3C/text%3E%3C/svg%3E" alt="Marcus Johnson" />
+          <div class="mentor-photo-upload" id="mentor-upload-1">
+            <input type="file" class="hidden-file-input" accept="image/*" id="file-input-1" />
+            <button class="photo-upload-btn" onclick="document.getElementById('file-input-1').click()">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </button>
+          </div>
+          <div class="mentor-name">Marcus Johnson</div>
+          <div class="mentor-title">Senior Forex Mentor</div>
+          <div class="mentor-desc">15+ years at JPMorgan. Expert in currency trading, macro analysis, and institutional strategies.</div>
+          <div class="mentor-spec">
+            <span class="spec-badge">Forex</span>
+            <span class="spec-badge">Macro</span>
+            <span class="spec-badge">Risk Mgmt</span>
+          </div>
+        </div>
+
+        <div class="mentor-card" data-mentor-id="2">
+          <img class="mentor-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect fill='%23172d4d' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='60' fill='%23FFD700' text-anchor='middle' dy='.3em'%3E👩‍💼%3C/text%3E%3C/svg%3E" alt="Sarah Chen" />
+          <div class="mentor-photo-upload" id="mentor-upload-2">
+            <input type="file" class="hidden-file-input" accept="image/*" id="file-input-2" />
+            <button class="photo-upload-btn" onclick="document.getElementById('file-input-2').click()">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </button>
+          </div>
+          <div class="mentor-name">Sarah Chen</div>
+          <div class="mentor-title">Crypto & Blockchain Expert</div>
+          <div class="mentor-desc">10+ years in crypto trading. Former hedge fund manager specializing in digital assets and NFTs.</div>
+          <div class="mentor-spec">
+            <span class="spec-badge">Crypto</span>
+            <span class="spec-badge">Blockchain</span>
+            <span class="spec-badge">Altcoins</span>
+          </div>
+        </div>
+
+        <div class="mentor-card" data-mentor-id="3">
+          <img class="mentor-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect fill='%23172d4d' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='60' fill='%23FFD700' text-anchor='middle' dy='.3em'%3E👨‍💻%3C/text%3E%3C/svg%3E" alt="David Rodriguez" />
+          <div class="mentor-photo-upload" id="mentor-upload-3">
+            <input type="file" class="hidden-file-input" accept="image/*" id="file-input-3" />
+            <button class="photo-upload-btn" onclick="document.getElementById('file-input-3').click()">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </button>
+          </div>
+          <div class="mentor-name">David Rodriguez</div>
+          <div class="mentor-title">Algorithmic Trading Specialist</div>
+          <div class="mentor-desc">12+ years in quantitative trading. Develops automated trading systems with machine learning.</div>
+          <div class="mentor-spec">
+            <span class="spec-badge">Algorithms</span>
+            <span class="spec-badge">ML</span>
+            <span class="spec-badge">Automation</span>
+          </div>
+        </div>
+
+        <div class="mentor-card" data-mentor-id="4">
+          <img class="mentor-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect fill='%23172d4d' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='60' fill='%23FFD700' text-anchor='middle' dy='.3em'%3E👩‍💻%3C/text%3E%3C/svg%3E" alt="Emma Williams" />
+          <div class="mentor-photo-upload" id="mentor-upload-4">
+            <input type="file" class="hidden-file-input" accept="image/*" id="file-input-4" />
+            <button class="photo-upload-btn" onclick="document.getElementById('file-input-4').click()">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </button>
+          </div>
+          <div class="mentor-name">Emma Williams</div>
+          <div class="mentor-title">Technical Analysis Master</div>
+          <div class="mentor-desc">20+ years of pattern recognition and chart analysis. Consistently profitable swing trader.</div>
+          <div class="mentor-spec">
+            <span class="spec-badge">Technicals</span>
+            <span class="spec-badge">Swing Trade</span>
+            <span class="spec-badge">Patterns</span>
+          </div>
+        </div>
+
+        <div class="mentor-card" data-mentor-id="5">
+          <img class="mentor-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect fill='%23172d4d' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='60' fill='%23FFD700' text-anchor='middle' dy='.3em'%3E👨‍🎓%3C/text%3E%3C/svg%3E" alt="James Mitchell" />
+          <div class="mentor-photo-upload" id="mentor-upload-5">
+            <input type="file" class="hidden-file-input" accept="image/*" id="file-input-5" />
+            <button class="photo-upload-btn" onclick="document.getElementById('file-input-5').click()">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </button>
+          </div>
+          <div class="mentor-name">James Mitchell</div>
+          <div class="mentor-title">Risk Management Coach</div>
+          <div class="mentor-desc">Former risk officer at Goldman Sachs. Teaches portfolio optimization and capital preservation.</div>
+          <div class="mentor-spec">
+            <span class="spec-badge">Risk</span>
+            <span class="spec-badge">Portfolio</span>
+            <span class="spec-badge">Hedging</span>
+          </div>
+        </div>
+
+        <div class="mentor-card" data-mentor-id="6">
+          <img class="mentor-avatar" src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Crect fill='%23172d4d' width='180' height='180'/%3E%3Ctext x='50%' y='50%' font-size='60' fill='%23FFD700' text-anchor='middle' dy='.3em'%3E👩‍🎓%3C/text%3E%3C/svg%3E" alt="Lisa Anderson" />
+          <div class="mentor-photo-upload" id="mentor-upload-6">
+            <input type="file" class="hidden-file-input" accept="image/*" id="file-input-6" />
+            <button class="photo-upload-btn" onclick="document.getElementById('file-input-6').click()">
+              <i class="fas fa-cloud-upload-alt"></i> Upload Photo
+            </button>
+          </div>
+          <div class="mentor-name">Lisa Anderson</div>
+          <div class="mentor-title">Psychology & Discipline Coach</div>
+          <div class="mentor-desc">Behavioral finance expert and sports psychologist. Specializes in trading psychology and mindset.</div>
+          <div class="mentor-spec">
+            <span class="spec-badge">Psychology</span>
+            <span class="spec-badge">Mindset</span>
+            <span class="spec-badge">Discipline</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Program Structure -->
+    <section>
+      <h2><i class="fas fa-calendar"></i> Mentorship Program Structure</h2>
+      <div class="info-box">
+        <strong>⏱️ Duration & Commitment</strong>
+        12-week intensive program | 8-10 hours per week | Flexible scheduling
+      </div>
+
+      <div class="program-grid">
+        <div class="program-box">
+          <i class="fas fa-handshake"></i>
+          <h4>Weekly 1-on-1 Sessions</h4>
+          <p>60-minute personalized coaching with your assigned mentor covering your specific goals and challenges.</p>
+        </div>
+
+        <div class="program-box">
+          <i class="fas fa-video"></i>
+          <h4>Live Trading Sessions</h4>
+          <p>Join mentors trading in real-time. See decisions made on the fly and learn from actual market conditions.</p>
+        </div>
+
+        <div class="program-box">
+          <i class="fas fa-chart-bar"></i>
+          <h4>Trade Review & Analysis</h4>
+          <p>Submit your trades for detailed analysis. Get feedback on entries, exits, and risk management.</p>
+        </div>
+
+        <div class="program-box">
+          <i class="fas fa-book"></i>
+          <h4>Custom Study Materials</h4>
+          <p>Personalized curriculum based on your level and trading goals. Exclusive research and trading setups.</p>
+        </div>
+
+        <div class="program-box">
+          <i class="fas fa-users"></i>
+          <h4>Group Workshops</h4>
+          <p>Bi-weekly group sessions on advanced topics, market analysis, and strategy development.</p>
+        </div>
+
+        <div class="program-box">
+          <i class="fas fa-trophy"></i>
+          <h4>Performance Tracking</h4>
+          <p>Dashboard to track your progress, trade statistics, and achievement milestones throughout the program.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- What's Included -->
+    <section>
+      <h2><i class="fas fa-gift"></i> What's Included in Your Mentorship</h2>
+      
+      <div class="content-box">
+        <h4><i class="fas fa-check-circle"></i> Complete Package</h4>
+        <ul>
+          <li>✓ 12 one-on-one mentoring sessions (60 min each)</li>
+          <li>✓ 24 live trading sessions with different mentors</li>
+          <li>✓ Unlimited trade review and feedback</li>
+          <li>✓ Custom trading plan development</li>
+          <li>✓ Access to exclusive research and analysis</li>
+          <li>✓ Trading psychology coaching</li>
+          <li>✓ Risk management framework setup</li>
+          <li>✓ Trading journal templates and tracking</li>
+          <li>✓ Private Slack community access</li>
+          <li>✓ Lifetime access to recorded sessions</li>
+          <li>✓ Professional mentorship certificate</li>
+          <li>✓ Job placement assistance (top performers)</li>
+        </ul>
+      </div>
+
+      <div class="content-box">
+        <h4><i class="fas fa-star"></i> Bonus Resources</h4>
+        <ul>
+          <li>🎁 Advanced TradingView indicator package</li>
+          <li>🎁 Automated alert system setup</li>
+          <li>🎁 Trading bot templates (Python/JavaScript)</li>
+          <li>🎁 50+ professional trading setups</li>
+          <li>🎁 Risk management calculators</li>
+          <li>🎁 Market analysis templates</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Program Options -->
+    <section>
+      <h2><i class="fas fa-layer-group"></i> Mentorship Tiers</h2>
+      
+      <div class="pricing-grid">
+        <div class="pricing-card">
+          <div class="pricing-title">Essentials</div>
+          <div class="pricing-price">$299<span style="font-size: 1rem;">/mo</span></div>
+          <div class="pricing-desc">Perfect for beginners</div>
+          <ul class="pricing-features">
+            <li>✓ 4 x 1-on-1 sessions/month</li>
+            <li>✓ 8 live trading sessions/month</li>
+            <li>✓ Trade review (5/month)</li>
+            <li>✓ Group workshops</li>
+            <li>✓ Community access</li>
+          </ul>
+          <button class="btn-primary" onclick="startPaymentFlow('essentials', 299)">Get Started</button>
+        </div>
+
+        <div class="pricing-card" style="border: 2px solid var(--gold); position: relative;">
+          <div style="position: absolute; top: -12px; left: 50%; transform: translateX(-50%); background: var(--gold); color: #000; padding: 4px 12px; border-radius: 20px; font-size: 0.75rem; font-weight: 700;">MOST POPULAR</div>
+          <div class="pricing-title" style="color: #FFD700;">Professional</div>
+          <div class="pricing-price">$699<span style="font-size: 1rem;">/mo</span></div>
+          <div class="pricing-desc">Most Popular ⭐</div>
+          <ul class="pricing-features">
+            <li>✓ 12 x 1-on-1 sessions/month</li>
+            <li>✓ 24 live trading sessions/month</li>
+            <li>✓ Unlimited trade review</li>
+            <li>✓ Custom strategy development</li>
+            <li>✓ Priority support</li>
+            <li>✓ All bonuses included</li>
+          </ul>
+          <button class="btn-primary" onclick="startPaymentFlow('professional', 699)">Get Started</button>
+        </div>
+
+        <div class="pricing-card">
+          <div class="pricing-title">Elite</div>
+          <div class="pricing-price">$1,499<span style="font-size: 1rem;">/mo</span></div>
+          <div class="pricing-desc">For serious traders</div>
+          <ul class="pricing-features">
+            <li>✓ Daily 1-on-1 sessions</li>
+            <li>✓ Access to all mentors</li>
+            <li>✓ Unlimited everything</li>
+            <li>✓ Private Telegram group</li>
+            <li>✓ Co-trading opportunities</li>
+            <li>✓ Fund management track</li>
+          </ul>
+          <button class="btn-primary" onclick="startPaymentFlow('elite', 1499)">Get Started</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Success Stories -->
+    <section>
+      <h2><i class="fas fa-trophy"></i> Mentorship Success Stories</h2>
+      
+      <div class="content-box">
+        <h4>📈 From Struggling Beginner to 45% Annual Return</h4>
+        <p>
+          "Before mentorship, I was losing money consistently. After 3 months with Marcus, I implemented proper risk management 
+          and started making $2,000-3,000 per month. The mentorship paid for itself in the first week!" - Alex Chen
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4>🚀 Crypto Trader Became Fund Manager</h4>
+        <p>
+          "Sarah's mentorship transformed my crypto trading. I went from trading with my own capital to managing a $500K fund. 
+          The connections and skills I learned were invaluable." - Michael Rodriguez
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4>💻 Built Profitable Trading Bot</h4>
+        <p>
+          "David taught me how to develop algorithmic trading systems. I now have 3 automated bots generating consistent monthly returns. 
+          Life-changing education!" - Jessica Wong
+        </p>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section>
+      <h2><i class="fas fa-question-circle"></i> Frequently Asked Questions</h2>
+      
+      <div class="content-box">
+        <h4>What if I'm a complete beginner?</h4>
+        <p>
+          No problem! We have mentors specializing in beginners. We'll start with fundamentals and build your skills progressively. 
+          However, completing Trading Basics first is recommended.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4>What's the refund policy?</h4>
+        <p>
+          We offer a 14-day money-back guarantee. If you're not satisfied, get a full refund. However, most mentees continue for 
+          the full 12 weeks or beyond.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4>Can I schedule sessions around my work?</h4>
+        <p>
+          Absolutely! We offer sessions across all timezones. Book your 1-on-1s at times that work for you. Live trading sessions 
+          are recorded if you can't attend live.
+        </p>
+      </div>
+
+      <div class="content-box">
+        <h4>Will I make money immediately?</h4>
+        <p>
+          The goal is consistent, sustainable trading profits. Most mentees start seeing positive results within 4-6 weeks as they 
+          implement strategies correctly. Focus on learning first, profits follow.
+        </p>
+      </div>
+    </section>
+
+    <!-- Next Steps -->
+    <section style="background: linear-gradient(145deg, rgba(255, 215, 0, 0.1), rgba(255, 100, 0, 0.08)); text-align: center;">
+      <h2 style="justify-content: center;"><i class="fas fa-rocket"></i> Begin Your Mentorship Journey</h2>
+      <p style="text-align: center; font-size: 1.05rem; margin-bottom: 24px; color: var(--text-secondary);">
+        Take the next step in your trading career with personalized professional mentorship.
+      </p>
+      <button class="btn-primary" style="width: auto; margin-right: 10px;" onclick="window.location.href='contact.html?type=consultation'">
+        <i class="fas fa-calendar"></i> Book Free Consultation
+      </button>
+      <button class="btn-primary" style="width: auto;" onclick="document.querySelector('.pricing-grid').scrollIntoView({behavior: 'smooth'})">
+        <i class="fas fa-crown"></i> Explore Premium Tiers
+      </button>
+    </section>
+  </main>
+
+  <footer>
+    <div class="footer-content">
+      <p>© 2025 KARMA FX-T. All rights reserved. | Education Center</p>
+      <div class="social-links">
+        <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a>
+      </div>
+      <p>Contact: <a href="mailto:karmafx-t001@gmail.com">karmafx-t001@gmail.com</a> | Learn Trading Since 2025</p>
+    </div>
+  </footer>
+
+  <script src="https://js.stripe.com/v3/"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Navigation menu logic
+      const menuToggle = document.querySelector('.menu-toggle');
+      const sideMenu = document.getElementById('sidebar-menu');
+      const menuOverlay = document.getElementById('menu-overlay');
+
+      const openMenu = () => {
+        sideMenu?.classList.add('open');
+        menuOverlay?.classList.add('open');
+      };
+
+      const closeMenu = () => {
+        sideMenu?.classList.remove('open');
+        menuOverlay?.classList.remove('open');
+      };
+
+      menuToggle?.addEventListener('click', (e) => {
+        e.stopPropagation();
+        sideMenu?.classList.contains('open') ? closeMenu() : openMenu();
+      });
+
+      menuOverlay?.addEventListener('click', closeMenu);
+
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
+      });
+
+      sideMenu?.querySelectorAll('a').forEach(link => {
+        link.addEventListener('click', closeMenu);
+      });
+
+      // Mentor photo upload functionality
+      document.querySelectorAll('.hidden-file-input').forEach(input => {
+        input.addEventListener('change', function(e) {
+          const file = e.target.files[0];
+          if (file) {
+            const reader = new FileReader();
+            reader.onload = function(event) {
+              const mentorId = this.getAttribute('data-mentor-id');
+              const img = document.querySelector(`[data-mentor-id="${mentorId}"] .mentor-avatar`);
+              if (img) {
+                img.src = event.target.result;
+                localStorage.setItem(`mentor-photo-${mentorId}`, event.target.result);
+              }
+            }.bind(input.closest('.mentor-card'));
+            reader.readAsDataURL(file);
+          }
+        });
+      });
+
+      // Load saved mentor photos
+      document.querySelectorAll('.mentor-card').forEach(card => {
+        const mentorId = card.getAttribute('data-mentor-id');
+        const savedPhoto = localStorage.getItem(`mentor-photo-${mentorId}`);
+        if (savedPhoto) {
+          const img = card.querySelector('.mentor-avatar');
+          if (img) {
+            img.src = savedPhoto;
+          }
+        }
+      });
+    });
+
+    // Payment flow handler - Real Stripe Integration
+    async function startPaymentFlow(tier, amount) {
+      const tierNames = {
+        'essentials': 'KARMA Mentorship - Essentials',
+        'professional': 'KARMA Mentorship - Professional',
+        'elite': 'KARMA Mentorship - Elite'
+      };
+
+      // Show professional enrollment modal
+      showEnrollmentModal(tier, amount, tierNames[tier]);
+    }
+
+    function showEnrollmentModal(tier, amount, tierName) {
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed; inset: 0; z-index: 9999; background: rgba(0,0,0,0.85);
+        display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);
+      `;
+
+      modal.innerHTML = `
+        <div style="background: linear-gradient(180deg, rgba(11,19,32,0.98), rgba(6,10,18,0.98));
+                    border: 2px solid rgba(255,215,0,0.2); border-radius: 16px; padding: 40px;
+                    max-width: 500px; width: 94%; box-shadow: 0 20px 60px rgba(0,0,0,0.8);">
+          <h2 style="color: #FFD700; font-family: 'Orbitron', sans-serif; margin-top: 0; text-align: center;">
+            Confirm Your Enrollment
+          </h2>
+          <p style="color: #eefaff; text-align: center; margin-bottom: 24px;">
+            You're about to join: <strong>${tierName}</strong>
+          </p>
+
+          <div style="background: rgba(255,215,0,0.08); padding: 16px; border-radius: 10px; margin-bottom: 24px; border-left: 4px solid #FFD700;">
+            <div style="color: #eefaff; display: flex; justify-content: space-between; margin-bottom: 8px;">
+              <span>Tier:</span>
+              <strong style="color: #FFD700;">${tierName}</strong>
+            </div>
+            <div style="color: #eefaff; display: flex; justify-content: space-between;">
+              <span>Monthly Cost:</span>
+              <strong style="color: #FFD700; font-size: 1.3rem;">$${amount}</strong>
+            </div>
+          </div>
+
+          <form id="enrollment-form" style="margin-bottom: 16px;">
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; color: #eefaff; margin-bottom: 6px; font-weight: 600;">Full Name *</label>
+              <input type="text" id="user-name" required style="width: 100%; padding: 12px; border-radius: 8px; 
+                     background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.2); color: #eefaff;" />
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; color: #eefaff; margin-bottom: 6px; font-weight: 600;">Email *</label>
+              <input type="email" id="user-email" required style="width: 100%; padding: 12px; border-radius: 8px;
+                     background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.2); color: #eefaff;" />
+            </div>
+
+            <div style="margin-bottom: 12px;">
+              <label style="display: block; color: #eefaff; margin-bottom: 6px; font-weight: 600;">Trading Experience *</label>
+              <select id="experience" required style="width: 100%; padding: 12px; border-radius: 8px;
+                      background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.2); color: #eefaff;">
+                <option value="">Select experience level</option>
+                <option value="beginner">Beginner (0-1 years)</option>
+                <option value="intermediate">Intermediate (1-3 years)</option>
+                <option value="advanced">Advanced (3+ years)</option>
+              </select>
+            </div>
+
+            <div style="margin-bottom: 16px;">
+              <label style="display: block; color: #eefaff; margin-bottom: 6px; font-weight: 600;">Card Details *</label>
+              <div id="card-element" style="padding: 12px; border-radius: 8px; background: rgba(0,0,0,0.5); border: 1px solid rgba(255,215,0,0.2);"></div>
+            </div>
+
+            <div id="card-errors" style="color: #ff6868; margin-bottom: 12px; font-weight: 600;"></div>
+
+            <button type="button" onclick="processPayment('${tier}', ${amount}, this)" 
+                    style="width: 100%; padding: 14px; background: #FFD700; color: #000; border: none;
+                           border-radius: 10px; font-weight: 800; cursor: pointer; font-size: 1rem;
+                           transition: all 0.3s ease;">
+              Pay $${amount} & Enroll Now
+            </button>
+          </form>
+
+          <p style="color: #b0c4de; font-size: 0.85rem; text-align: center; margin-bottom: 0;">
+            💳 Secure payment powered by Stripe | 14-day money-back guarantee
+          </p>
+
+          <button onclick="this.closest('div').parentElement.remove()" 
+                  style="position: absolute; top: 16px; right: 16px; background: none; border: none;
+                         color: #eefaff; font-size: 1.8rem; cursor: pointer; padding: 0; width: 32px; height: 32px;
+                         display: flex; align-items: center; justify-content: center;">×</button>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+
+      // Initialize Stripe
+      const stripe = Stripe('pk_test_51234567890'); // Replace with your real Stripe key
+      const elements = stripe.elements();
+      const cardElement = elements.create('card', {
+        style: {
+          base: {
+            color: '#eefaff',
+            fontFamily: 'Roboto, sans-serif',
+            fontSize: '15px',
+            '::placeholder': { color: '#b0c4de' }
+          }
+        }
+      });
+      cardElement.mount('#card-element');
+
+      cardElement.addEventListener('change', (event) => {
+        const errorDiv = document.getElementById('card-errors');
+        if (event.error) {
+          errorDiv.textContent = event.error.message;
+        } else {
+          errorDiv.textContent = '';
+        }
+      });
+
+      window.currentStripe = stripe;
+      window.currentCardElement = cardElement;
+    }
+
+    async function processPayment(tier, amount, button) {
+      const name = document.getElementById('user-name').value;
+      const email = document.getElementById('user-email').value;
+      const experience = document.getElementById('experience').value;
+
+      if (!name || !email || !experience) {
+        alert('Please fill in all required fields');
+        return;
+      }
+
+      button.disabled = true;
+      button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing...';
+
+      try {
+        // Create payment method
+        const { paymentMethod, error } = await window.currentStripe.createPaymentMethod({
+          type: 'card',
+          card: window.currentCardElement,
+          billing_details: { name, email }
+        });
+
+        if (error) {
+          document.getElementById('card-errors').textContent = error.message;
+          button.disabled = false;
+          button.innerHTML = 'Pay $' + amount + ' & Enroll Now';
+          return;
+        }
+
+        // Send to backend for processing
+        const response = await fetch('http://localhost:3001/api/mentorship/enroll', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            paymentMethodId: paymentMethod.id,
+            tier,
+            amount: Math.round(amount * 100),
+            name,
+            email,
+            experience
+          })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+          // Show success message
+          showSuccessModal(tier, amount, name, email);
+          // Close the enrollment modal
+          document.querySelector('[style*="position: fixed"]').remove();
+        } else {
+          throw new Error(result.message || 'Payment failed');
+        }
+      } catch (error) {
+        document.getElementById('card-errors').textContent = error.message;
+        button.disabled = false;
+        button.innerHTML = 'Pay $' + amount + ' & Enroll Now';
+      }
+    }
+
+    function showSuccessModal(tier, amount, name, email) {
+      const modal = document.createElement('div');
+      modal.style.cssText = `
+        position: fixed; inset: 0; z-index: 10000; background: rgba(0,0,0,0.85);
+        display: flex; align-items: center; justify-content: center; backdrop-filter: blur(4px);
+      `;
+
+      const tierNames = { 'essentials': 'Essentials', 'professional': 'Professional', 'elite': 'Elite' };
+
+      modal.innerHTML = `
+        <div style="background: linear-gradient(180deg, rgba(11,19,32,0.98), rgba(6,10,18,0.98));
+                    border: 2px solid rgba(0,255,209,0.3); border-radius: 16px; padding: 40px;
+                    max-width: 500px; width: 94%; box-shadow: 0 20px 60px rgba(0,0,0,0.8); text-align: center;">
+          <div style="font-size: 3rem; margin-bottom: 16px;">✅</div>
+          <h2 style="color: #00ff9d; font-family: 'Orbitron', sans-serif; margin-top: 0;">
+            Enrollment Confirmed!
+          </h2>
+          <p style="color: #eefaff; margin-bottom: 20px; font-size: 1.05rem;">
+            Welcome to the <strong>${tierNames[tier]}</strong> Mentorship Program!
+          </p>
+
+          <div style="background: rgba(0,255,209,0.1); padding: 16px; border-radius: 10px; margin-bottom: 24px; border-left: 4px solid #00ff9d;">
+            <p style="color: #b0c4de; margin: 0 0 12px 0; font-size: 0.9rem;">
+              Confirmation details have been sent to:
+            </p>
+            <p style="color: #eefaff; margin: 0; font-weight: 600;">${email}</p>
+          </div>
+
+          <div style="text-align: left; background: rgba(255,255,255,0.02); padding: 16px; border-radius: 10px; margin-bottom: 24px; border: 1px solid rgba(255,215,0,0.1);">
+            <p style="color: #FFD700; font-weight: 700; margin: 0 0 8px 0;">Next Steps:</p>
+            <ul style="color: #b0c4de; margin: 0; padding-left: 20px;">
+              <li>Check your email for login credentials</li>
+              <li>Complete your profile setup</li>
+              <li>Schedule your first mentoring session</li>
+              <li>Access exclusive resources & community</li>
+            </ul>
+          </div>
+
+          <button onclick="window.location.href='education-mentorship.html'" 
+                  style="width: 100%; padding: 12px; background: #FFD700; color: #000; border: none;
+                         border-radius: 10px; font-weight: 800; cursor: pointer;">
+            Return to Mentorship Page
+          </button>
+
+          <p style="color: #b0c4de; font-size: 0.85rem; margin-top: 16px; margin-bottom: 0;">
+            Questions? Email <a href="mailto:mentors@karmafx-t.com" style="color: #00ff9d;">mentors@karmafx-t.com</a>
+          </p>
+        </div>
+      `;
+
+      document.body.appendChild(modal);
+    }
+  </script>
+</body>
+</html>
